@@ -203,10 +203,12 @@ def download_media(urls, format_type='mp4', quality='best', output_dir='download
             }],
         })
     else:  # mp4
+        ydl_opts['merge_output_format'] = 'mp4'  # merged video+audio always ends up as .mp4
         if quality == 'best':
             ydl_opts['format'] = 'bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best'
         elif quality == 'worst':
-            ydl_opts['format'] = 'worst[ext=mp4]/worst'
+            # 'worst' alone needs a combined video+audio format, which YouTube often no longer offers
+            ydl_opts['format'] = 'worst[ext=mp4]/worstvideo[ext=mp4]+worstaudio[ext=m4a]/worstvideo+worstaudio/worst*'
         else:
             # Specific quality (e.g., '720p')
             height = quality.replace('p', '')
@@ -286,8 +288,8 @@ def progress_hook(d):
 def get_urls_from_file(file_path):
     """Read URLs from a text file (one URL per line)"""
     try:
-        with open(file_path, 'r') as f:
-            urls = [line.strip() for line in f if line.strip() and not line.startswith('#')]
+        with open(file_path, 'r', encoding='utf-8-sig') as f:  # utf-8-sig: tolerate a BOM (Notepad)
+            urls = [line.strip() for line in f if line.strip() and not line.strip().startswith('#')]
         return urls
     except Exception as e:
         print(f"Error reading file {file_path}: {e}")
@@ -295,6 +297,13 @@ def get_urls_from_file(file_path):
 
 
 def main():
+    # Don't crash on ✓/✗/💡 when the console or a redirect can't encode them
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(errors='replace')
+        except (AttributeError, ValueError):
+            pass
+
     parser = argparse.ArgumentParser(
         description='Download MP3/MP4 from YouTube and other media sites',
         formatter_class=argparse.RawDescriptionHelpFormatter,
