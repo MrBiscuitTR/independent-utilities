@@ -1,7 +1,7 @@
 /* credit-card.js — Luhn algorithm, pure JS, no dependencies */
 "use strict";
 
-// ── Luhn algorithm ────────────────────────────────────────────────────────────
+// -- Luhn algorithm ------------------------------------------------------------
 function luhn(digits) {
     let sum = 0;
     let alternate = false;
@@ -17,7 +17,7 @@ function luhn(digits) {
     return sum % 10 === 0;
 }
 
-// ── Network detection ─────────────────────────────────────────────────────────
+// -- Network detection ---------------------------------------------------------
 function detectNetwork(digits) {
     if (/^4/.test(digits) && (digits.length === 13 || digits.length === 16 || digits.length === 19))
         return { name: "Visa", cls: "visa" };
@@ -40,7 +40,7 @@ function detectNetwork(digits) {
     return null;
 }
 
-// ── Format for display (groups of 4, except Amex 4-6-5) ──────────────────────
+// -- Format for display (groups of 4, except Amex 4-6-5) ----------------------
 function formatNumber(digits, network) {
     if (network && network.cls === "amex" && digits.length >= 4) {
         return [digits.slice(0, 4), digits.slice(4, 10), digits.slice(10)].filter(Boolean).join(" ");
@@ -51,7 +51,7 @@ function formatNumber(digits, network) {
     return digits.match(/.{1,4}/g)?.join(" ") || digits;
 }
 
-// ── DOM ──────────────────────────────────────────────────────────────────────
+// -- DOM ----------------------------------------------------------------------
 const inputEl  = document.getElementById("ccInput");
 const resultEl = document.getElementById("ccResult");
 const badgeEl  = document.getElementById("ccNetworkBadge");

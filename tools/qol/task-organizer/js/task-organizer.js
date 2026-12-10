@@ -6,18 +6,18 @@
 */
 "use strict";
 
-// ── Storage keys ─────────────────────────────────────────────────────────────
+// -- Storage keys -------------------------------------------------------------
 const LS_KEY      = "to_board_v1";
 const LS_LABEL_KEY= "to_labels_v1";
 const LS_TS_KEY   = "to_board_ts";   // last-save timestamp
 
-// ── State ─────────────────────────────────────────────────────────────────────
+// -- State ---------------------------------------------------------------------
 let state = {
     columns: [],   // [ { id, name, tasks: [ { id, title, desc, due, priority, color, timeLimit, labels } ] } ]
 };
 let labels = [];  // [ { id, name, color } ]
 
-// ── Helpers ──────────────────────────────────────────────────────────────────
+// -- Helpers ------------------------------------------------------------------
 function uid() {
     return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 }
@@ -83,7 +83,7 @@ function isOverdue(due) {
     return new Date(due) < new Date(new Date().toDateString());
 }
 
-// ── Render ────────────────────────────────────────────────────────────────────
+// -- Render --------------------------------------------------------------------
 function renderAll() {
     renderLabelBar();
     renderBoard();
@@ -194,7 +194,7 @@ function escHtml(str) {
         .replace(/"/g, "&quot;");
 }
 
-// ── Drag & Drop ───────────────────────────────────────────────────────────────
+// -- Drag & Drop ---------------------------------------------------------------
 let dragTaskId = null;
 let dragColId  = null;
 
@@ -270,7 +270,7 @@ function getDragAfterElement(container, y) {
     return closest;
 }
 
-// ── Task Modal ────────────────────────────────────────────────────────────────
+// -- Task Modal ----------------------------------------------------------------
 function openTaskModal(taskId, colId) {
     const modal  = document.getElementById("taskModal");
     const title  = document.getElementById("modalTitle");
@@ -391,7 +391,7 @@ document.getElementById("taskModal").addEventListener("click", e => {
     if (e.target === e.currentTarget) e.currentTarget.classList.add("hidden");
 });
 
-// ── Column Modal ──────────────────────────────────────────────────────────────
+// -- Column Modal --------------------------------------------------------------
 function openColumnModal(colId) {
     const modal    = document.getElementById("colModal");
     const delBtn   = document.getElementById("deleteColBtn");
@@ -448,7 +448,7 @@ document.getElementById("colModal").addEventListener("click", e => {
     if (e.target === e.currentTarget) e.currentTarget.classList.add("hidden");
 });
 
-// ── Label Modal ───────────────────────────────────────────────────────────────
+// -- Label Modal ---------------------------------------------------------------
 function openLabelModal(labelId) {
     const modal  = document.getElementById("labelModal");
     const delBtn = document.getElementById("deleteLabelBtn");
@@ -511,7 +511,7 @@ document.getElementById("labelModal").addEventListener("click", e => {
     if (e.target === e.currentTarget) e.currentTarget.classList.add("hidden");
 });
 
-// ── Toolbar buttons ───────────────────────────────────────────────────────────
+// -- Toolbar buttons -----------------------------------------------------------
 document.getElementById("addTaskBtn").addEventListener("click", () => {
     const firstCol = state.columns[0];
     if (!firstCol) { alert("Add a column first."); return; }
@@ -521,7 +521,7 @@ document.getElementById("addTaskBtn").addEventListener("click", () => {
 document.getElementById("addColumnBtn").addEventListener("click", () => openColumnModal(null));
 document.getElementById("addLabelBtn").addEventListener("click", () => openLabelModal(null));
 
-// ── Export ────────────────────────────────────────────────────────────────────
+// -- Export --------------------------------------------------------------------
 document.getElementById("exportBtn").addEventListener("click", () => {
     const payload = JSON.stringify({ labels, state }, null, 2);
     const blob = new Blob([payload], { type: "application/json" });
@@ -532,7 +532,7 @@ document.getElementById("exportBtn").addEventListener("click", () => {
     URL.revokeObjectURL(a.href);
 });
 
-// ── Import ────────────────────────────────────────────────────────────────────
+// -- Import --------------------------------------------------------------------
 document.getElementById("importFile").addEventListener("change", e => {
     const file = e.target.files[0];
     if (!file) return;
@@ -557,7 +557,7 @@ document.getElementById("importFile").addEventListener("change", e => {
     e.target.value = "";
 });
 
-// ── Clear All ─────────────────────────────────────────────────────────────────
+// -- Clear All -----------------------------------------------------------------
 document.getElementById("clearBtn").addEventListener("click", () => {
     if (!confirm("Clear ALL tasks, columns, and labels? This cannot be undone.")) return;
     state = {
@@ -572,7 +572,7 @@ document.getElementById("clearBtn").addEventListener("click", () => {
     renderAll();
 });
 
-// ── Keyboard support ──────────────────────────────────────────────────────────
+// -- Keyboard support ----------------------------------------------------------
 document.addEventListener("keydown", e => {
     if (e.key === "Escape") {
         ["taskModal", "colModal", "labelModal"].forEach(id => {
@@ -581,6 +581,6 @@ document.addEventListener("keydown", e => {
     }
 });
 
-// ── Init ──────────────────────────────────────────────────────────────────────
+// -- Init ----------------------------------------------------------------------
 load();
 renderAll();

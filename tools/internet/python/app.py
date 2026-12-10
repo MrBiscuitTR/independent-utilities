@@ -27,20 +27,20 @@ from html.parser import HTMLParser
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 
-# ── Import existing ip-tools helpers ──────────────────────────────────────────
+# -- Import existing ip-tools helpers ------------------------------------------
 from ip_tools import get_public_ipv4, get_public_ipv6
 
 app = Flask(__name__)
 CORS(app, origins=["http://localhost:*", "http://127.0.0.1:*", "null"])
 
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
 # External API endpoints — stored here for easy auditing
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
 _API_MAC_LOOKUP = "https://api.maclookup.app/v2/macs/{mac}"
 
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
 # Helpers
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
 
 def _fetch_json(url, timeout=8):
     """Simple HTTP GET → parsed JSON dict. Raises on error."""
@@ -67,9 +67,9 @@ def _is_valid_host(host):
     return True
 
 
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
 # /api/my-ip  — returns caller's IPv4 and IPv6 as seen by the server
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
 @app.route("/api/my-ip")
 def api_my_ip():
     ipv4 = get_public_ipv4()
@@ -77,10 +77,10 @@ def api_my_ip():
     return jsonify({"ipv4": ipv4, "ipv6": ipv6})
 
 
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
 # /api/mac-lookup?mac=<address>
 # Uses maclookup.app (free, no key)
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
 @app.route("/api/mac-lookup")
 def api_mac_lookup():
     mac = request.args.get("mac", "").strip()
@@ -103,13 +103,13 @@ def api_mac_lookup():
     return jsonify(data)
 
 
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
 # /api/port-check  POST
 # { "host": "...", "ports": [{"port":80,"proto":"tcp"}, ...] }
 # TCP: connect scan.  UDP: send empty datagram, listen for ICMP unreachable.
 # (UDP is best-effort — firewalls silently drop → shown as "open|filtered")
 # Cap: 30 ports total.
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
 
 def _check_tcp(host, port, timeout=2):
     try:
@@ -194,10 +194,10 @@ def api_port_check():
     return jsonify({"host": host, "results": results})
 
 
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
 # /api/http-headers?url=<url>
 # Fetches the response headers of a URL and returns them (no body)
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
 @app.route("/api/http-headers")
 def api_http_headers():
     url = request.args.get("url", "").strip()
@@ -228,10 +228,10 @@ def api_http_headers():
     return jsonify({"url": final_url, "status": status, "headers": headers})
 
 
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
 # /api/ssl-cert?host=<hostname>
 # Retrieves SSL certificate details (no external API — pure socket/ssl)
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
 @app.route("/api/ssl-cert")
 def api_ssl_cert():
     host = request.args.get("host", "").strip().rstrip("/")
@@ -281,10 +281,10 @@ def api_ssl_cert():
     })
 
 
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
 # /api/ping  POST  { "host": "...", "count": 4 }
 # Runs system ping; returns RTT lines (Windows & Unix compatible)
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
 @app.route("/api/ping", methods=["POST"])
 def api_ping():
     body  = request.get_json(force=True, silent=True) or {}
@@ -314,10 +314,10 @@ def api_ping():
     return jsonify({"host": host, "output": output, "returncode": proc.returncode})
 
 
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
 # /api/traceroute  POST  { "host": "..." }
 # Runs tracert (Windows) or traceroute (Unix)
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
 @app.route("/api/traceroute", methods=["POST"])
 def api_traceroute():
     body = request.get_json(force=True, silent=True) or {}
@@ -344,9 +344,9 @@ def api_traceroute():
     return jsonify({"host": host, "output": output})
 
 
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
 # /api/hostname?ip=<ip>  — reverse DNS
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
 @app.route("/api/hostname")
 def api_hostname():
     ip = request.args.get("ip", "").strip()
@@ -365,12 +365,12 @@ def api_hostname():
     return jsonify({"ip": ip, "hostname": hostname})
 
 
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
 # /api/link-analyzer  POST
 # { "url": "https://example.com", "max_links": 100 }
 # Fetches the page, extracts all <a href> links, classifies internal/external,
 # and generates a basic XML sitemap for internal links.
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
 
 class _LinkParser(HTMLParser):
     """Minimal HTML parser — collects <a href> and <title> text."""
@@ -510,12 +510,12 @@ def api_link_analyzer():
     })
 
 
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
 # /api/smtp-test  POST
 # { "host": "mail.example.com", "port": 587, "tls": "starttls"|"ssl"|"none", "ehlo": "test.local" }
 # Connects to the SMTP server, reads the banner, sends EHLO, optionally
 # upgrades to TLS via STARTTLS, and returns the conversation.
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
 @app.route("/api/smtp-test", methods=["POST"])
 def api_smtp_test():
     body = request.get_json(force=True, silent=True) or {}
@@ -652,9 +652,9 @@ def api_smtp_test():
     return jsonify(result)
 
 
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
 # /api/health  — quick liveness check used by the frontend to grey tools
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
 @app.route("/api/health")
 def api_health():
     return jsonify({"ok": True})

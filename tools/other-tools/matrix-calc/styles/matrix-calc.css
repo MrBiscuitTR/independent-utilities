@@ -2,7 +2,7 @@
 
 .mx-main { max-width: 960px; }
 
-/* ── Section ────────────────────────────────────────────────────────────────── */
+/* -- Section ------------------------------------------------------------------ */
 .mx-section {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -21,7 +21,7 @@
     gap: 0.4rem;
 }
 
-/* ── Config row ─────────────────────────────────────────────────────────────── */
+/* -- Config row --------------------------------------------------------------- */
 .mx-config-row {
     display: flex;
     flex-wrap: wrap;
@@ -49,7 +49,7 @@
 .mx-toggle-label input { flex-shrink: 0; }
 .mx-build-btn { align-self: flex-end; padding: 0.55rem 1.4rem; }
 
-/* ── Presets ────────────────────────────────────────────────────────────────── */
+/* -- Presets ------------------------------------------------------------------ */
 .mx-presets {
     display: flex;
     flex-wrap: wrap;
@@ -81,7 +81,7 @@
 }
 .mx-preset-btn:hover { background: #d8eafc; }
 
-/* ── Matrix input grid ──────────────────────────────────────────────────────── */
+/* -- Matrix input grid -------------------------------------------------------- */
 .mx-hint-row {
     display: flex;
     justify-content: space-between;
@@ -219,7 +219,7 @@
     font-size: 0.98rem;
 }
 
-/* ── Summary grid ───────────────────────────────────────────────────────────── */
+/* -- Summary grid ------------------------------------------------------------- */
 .mx-summary-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
@@ -255,7 +255,7 @@
 .mx-summary-val.warn  { color: #856404; }
 .mx-summary-val.bad   { color: #721c24; }
 
-/* ── Matrix display (result / steps) ───────────────────────────────────────── */
+/* -- Matrix display (result / steps) ----------------------------------------- */
 .mx-matrix-display {
     overflow-x: auto;
     padding: 0.3rem 0;
@@ -304,7 +304,7 @@
     border-right: 2px solid #666 !important;
 }
 
-/* ── Steps ──────────────────────────────────────────────────────────────────── */
+/* -- Steps -------------------------------------------------------------------- */
 .mx-steps-header {
     display: flex;
     justify-content: space-between;
@@ -328,7 +328,7 @@
 .mx-steps-body { display: none; padding-top: 0.8rem; }
 .mx-steps-body.open { display: block; }
 
-/* ── Individual step ────────────────────────────────────────────────────────── */
+/* -- Individual step ---------------------------------------------------------- */
 .mx-step {
     margin-bottom: 1rem;
     padding-bottom: 1rem;
@@ -377,7 +377,7 @@
 .mx-op-desc .op-pivot   { color: #cba6f7; }  /* purple */
 .mx-op-desc .op-done    { color: #a6e3a1; }  /* green */
 
-/* ── Solution body ──────────────────────────────────────────────────────────── */
+/* -- Solution body ------------------------------------------------------------ */
 .mx-solution {
     font-size: 0.9rem;
     line-height: 1.65;
@@ -415,7 +415,7 @@
 .mx-solution .sol-unique { color: #155724; font-weight: 700; }
 .mx-solution .sol-infinite { color: #1a3c6e; font-weight: 700; }
 
-/* ── Tooltip ────────────────────────────────────────────────────────────────── */
+/* -- Tooltip ------------------------------------------------------------------ */
 .mx-info-icon { cursor: pointer; font-size: 0.8rem; opacity: 0.65; user-select: none; }
 .mx-info-icon:hover { opacity: 1; }
 
@@ -435,7 +435,7 @@
 }
 .mx-tooltip.visible { display: block; }
 
-/* ── Responsive ─────────────────────────────────────────────────────────────── */
+/* -- Responsive --------------------------------------------------------------- */
 @media (max-width: 640px) {
     .mx-config-row { flex-direction: column; align-items: flex-start; }
     .mx-build-btn { width: 100%; }

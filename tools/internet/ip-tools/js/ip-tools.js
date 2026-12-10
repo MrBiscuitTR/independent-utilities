@@ -2,7 +2,7 @@
 
 "use strict";
 
-// ── Tab switching ─────────────────────────────────────────────────────────────
+// -- Tab switching -------------------------------------------------------------
 document.querySelectorAll(".ttab").forEach(btn => {
     btn.addEventListener("click", () => {
         document.querySelectorAll(".ttab").forEach(b => b.classList.remove("active"));
@@ -12,7 +12,7 @@ document.querySelectorAll(".ttab").forEach(btn => {
     });
 });
 
-// ── Helpers ──────────────────────────────────────────────────────────────────
+// -- Helpers ------------------------------------------------------------------
 function showError(id, msg) {
     const el = document.getElementById(id);
     el.textContent = msg;
@@ -36,9 +36,9 @@ function intToIPv4(n) {
     return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join(".");
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
 // Panel 1: IP ↔ Decimal
-// ─────────────────────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
 document.getElementById("ipDecConv").addEventListener("click", () => {
     clearError("ipDecError");
     const ipv4Val = document.getElementById("ipv4Dec").value.trim();
@@ -74,9 +74,9 @@ document.getElementById("ipDecClear").addEventListener("click", () => {
     clearError("ipDecError");
 });
 
-// ─────────────────────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
 // Panel 2: IPv4 ↔ IPv6
-// ─────────────────────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
 document.getElementById("v4v6Conv").addEventListener("click", () => {
     clearError("v4v6Error");
     const v4in = document.getElementById("v4in").value.trim();
@@ -111,9 +111,9 @@ document.getElementById("v4v6Clear").addEventListener("click", () => {
     clearError("v4v6Error");
 });
 
-// ─────────────────────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
 // Panel 3: IPv6 Compress / Expand
-// ─────────────────────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
 
 // Expand an IPv6 address to 8 full 16-bit groups
 function expandIPv6(addr) {
@@ -188,10 +188,10 @@ document.getElementById("v6CompClear").addEventListener("click", () => {
     hideBlock("v6CompResult");
 });
 
-// ─────────────────────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
 // Panel 4: IPv6 CIDR ↔ Range
 // BigInt is used because IPv6 addresses are 128-bit
-// ─────────────────────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
 
 function ipv6ToBigInt(addr) {
     const exp = expandIPv6(addr.toLowerCase());

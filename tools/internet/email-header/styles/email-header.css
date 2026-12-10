@@ -2,7 +2,7 @@
 
 .eh-main { max-width: 860px; }
 
-/* ── Input section ──────────────────────────────────────────────────────────── */
+/* -- Input section ------------------------------------------------------------ */
 .eh-input-section {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -57,10 +57,10 @@
     font-size: 0.95rem;
 }
 
-/* ── Result section ─────────────────────────────────────────────────────────── */
+/* -- Result section ----------------------------------------------------------- */
 .eh-result-section.hidden { display: none; }
 
-/* ── Cards ──────────────────────────────────────────────────────────────────── */
+/* -- Cards -------------------------------------------------------------------- */
 .eh-card {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -80,7 +80,7 @@
     gap: 0.5rem;
 }
 
-/* ── Summary grid ───────────────────────────────────────────────────────────── */
+/* -- Summary grid ------------------------------------------------------------- */
 .eh-summary-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -119,7 +119,7 @@
     font-family: var(--font-main);
 }
 
-/* ── Auth badges ────────────────────────────────────────────────────────────── */
+/* -- Auth badges -------------------------------------------------------------- */
 .eh-auth-row {
     display: flex;
     flex-wrap: wrap;
@@ -146,7 +146,7 @@
 
 .eh-auth-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.75; }
 
-/* ── Hop table ──────────────────────────────────────────────────────────────── */
+/* -- Hop table ---------------------------------------------------------------- */
 .eh-hop-table {
     width: 100%;
     border-collapse: collapse;
@@ -214,7 +214,7 @@
     margin-left: 0.3rem;
 }
 
-/* ── Anomalies ──────────────────────────────────────────────────────────────── */
+/* -- Anomalies ---------------------------------------------------------------- */
 .eh-anomaly-list {
     padding: 0.5rem 1rem 0.7rem;
 }
@@ -244,7 +244,7 @@
     border-top: 1px solid var(--color-border);
 }
 
-/* ── All headers table ──────────────────────────────────────────────────────── */
+/* -- All headers table -------------------------------------------------------- */
 .eh-all-table {
     width: 100%;
     border-collapse: collapse;
@@ -274,7 +274,7 @@
     color: var(--color-text);
 }
 
-/* ── Error box ──────────────────────────────────────────────────────────────── */
+/* -- Error box ---------------------------------------------------------------- */
 .eh-error {
     background: #fff0f0;
     border: 1px solid #f5c2c2;
@@ -285,7 +285,7 @@
     margin-bottom: 1rem;
 }
 
-/* ── Responsive ─────────────────────────────────────────────────────────────── */
+/* -- Responsive --------------------------------------------------------------- */
 @media (max-width: 600px) {
     .eh-summary-grid { grid-template-columns: 1fr; }
     .eh-hop-date { display: none; }

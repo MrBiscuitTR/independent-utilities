@@ -62,7 +62,7 @@
     });
   }
 
-  /* ── "What is my public IP" sources ────────────────────────────────────────
+  /* -- "What is my public IP" sources ----------------------------------------
      family: "v4" | "v6" | "any" — which address the endpoint reports back. */
   var ECHO = [
     {
@@ -107,7 +107,7 @@
     }
   ];
 
-  /* ── IP → location sources ─────────────────────────────────────────────────
+  /* -- IP → location sources -------------------------------------------------
      Each returns the same normalised shape, so the tools do not care which one
      answered. Fields a provider does not carry are simply absent. */
   var GEO = [
@@ -169,7 +169,7 @@
     }
   ];
 
-  /* ── Chain runner ───────────────────────────────────────────────────────
+  /* -- Chain runner -------------------------------------------------------
      Tries each provider in order. Resolves { value, provider } on the first
      success; rejects with every collected reason if all of them fail. */
   function chain(providers, invoke) {
@@ -216,7 +216,7 @@
   }
 
 
-  /* ── Local sanity check ─────────────────────────────────────────────────
+  /* -- Local sanity check -------------------------------------------------
      Runs before anything is sent anywhere, so an address that cannot possibly
      resolve to a public location — a typo, or a machine on your own LAN — is
      rejected here rather than handed to a third party. */

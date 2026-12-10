@@ -34,14 +34,14 @@ function showError(html) {
     resultArea.innerHTML = '<div class="loc-error">' + html + "</div>";
 }
 
-// ── Country code → flag emoji ─────────────────────────────────────────────
+// -- Country code → flag emoji ---------------------------------------------
 function flagEmoji(cc) {
     if (!cc || cc.length !== 2) return "🌐";
     // Regional indicator letters: 'A'=U+1F1E6 … 'Z'=U+1F1FF
     return [...cc.toUpperCase()].map(c => String.fromCodePoint(0x1F1E6 - 65 + c.charCodeAt(0))).join("");
 }
 
-// ── Main lookup ───────────────────────────────────────────────────────────
+// -- Main lookup -----------------------------------------------------------
 async function doLookup() {
     const typed = ipInput.value.trim();
     if (idleNote) idleNote.classList.add("hidden");

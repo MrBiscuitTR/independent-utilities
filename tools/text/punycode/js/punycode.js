@@ -44,7 +44,7 @@ function toUnicode(puny) {
     }
 }
 
-// ── Punycode decoder (RFC 3492) ───────────────────────────────────────────────
+// -- Punycode decoder (RFC 3492) -----------------------------------------------
 // Minimal pure-JS Punycode decoder for labels (no encoder needed — URL API handles that)
 const BASE = 36, TMIN = 1, TMAX = 26, SKEW = 38, DAMP = 700, INITIAL_BIAS = 72, INITIAL_N = 128;
 
@@ -94,7 +94,7 @@ function decodePunycodeHostname(hostname) {
     return hostname.split(".").map(decodeLabel).join(".");
 }
 
-// ── Events ────────────────────────────────────────────────────────────────────
+// -- Events --------------------------------------------------------------------
 document.getElementById("toPunyBtn").addEventListener("click", () => {
     const domain = unicodeEl.value.trim();
     if (!domain) return;

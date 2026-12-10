@@ -8,7 +8,7 @@
         marked.setOptions({ breaks: true, gfm: true });
     }
 
-    // ── Default workspace (always visible initially) ──────────────────────
+    // -- Default workspace (always visible initially) ----------------------
     const defaultWorkspace = document.getElementById('default-workspace');
     const inputArea = document.getElementById('inputArea');
     const renderedView = document.getElementById('renderedView');
@@ -26,7 +26,7 @@
     let mode = 'md-to-html';
     let view = 'rendered';
 
-    // ── Tab state (for loaded files) ──────────────────────────────────────
+    // -- Tab state (for loaded files) --------------------------------------
     const tabs = new Map();
     let tabOrder = [];
     let activeId = null;
@@ -38,7 +38,7 @@
     const dropArea = document.getElementById('drop-area');
     const fileInput = document.getElementById('file-input');
 
-    // ── Default workspace logic ───────────────────────────────────────────
+    // -- Default workspace logic -------------------------------------------
     modeTabs.forEach(tab => {
         tab.addEventListener('click', () => {
             modeTabs.forEach(t => t.classList.remove('active'));
@@ -162,7 +162,7 @@
         document.removeEventListener('touchend', stopDrag);
     }
 
-    // ── Tab management (for loaded files) ────────────────────────────────
+    // -- Tab management (for loaded files) --------------------------------
     function addTab(fileName, content) {
         const id = nextId();
         tabs.set(id, {
@@ -441,7 +441,7 @@
         applyView();
     }
 
-    // ── File loading ──────────────────────────────────────────────────────
+    // -- File loading ------------------------------------------------------
     function loadFile(file) {
         const reader = new FileReader();
         reader.onload = (e) => {
@@ -480,7 +480,7 @@
         }
     }, { passive: false });
 
-    // ── HTML → Markdown converter ─────────────────────────────────────────
+    // -- HTML → Markdown converter -----------------------------------------
     function htmlToMarkdown(html) {
         // DOMParser builds an inert document: unlike assigning innerHTML on a
         // live element, it never fetches <img>/<iframe> sources or fires inline
@@ -587,7 +587,7 @@
         return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
-    // ── Init ──────────────────────────────────────────────────────────────
+    // -- Init --------------------------------------------------------------
     applyView();
     inputArea.value = `# Hello, Markdown!
 

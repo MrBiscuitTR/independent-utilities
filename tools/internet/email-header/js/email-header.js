@@ -4,7 +4,7 @@
 */
 "use strict";
 
-// ── Sample headers ────────────────────────────────────────────────────────────
+// -- Sample headers ------------------------------------------------------------
 const SAMPLE_HEADERS = `Delivered-To: user@example.com
 Received: by 2002:a17:906:f14a:b0:9e2:3b0d:b6c3 with SMTP id gn10csp2345678oab;
         Mon, 20 Jan 2025 09:12:34 -0800 (PST)
@@ -36,7 +36,7 @@ Content-Type: text/plain; charset=UTF-8
 X-Mailer: Thunderbird 115.0
 X-Spam-Status: No, score=-2.4`;
 
-// ── Parse headers into key-value pairs ────────────────────────────────────────
+// -- Parse headers into key-value pairs ----------------------------------------
 function parseHeaders(raw) {
     // Unfold multi-line headers (continuation lines start with whitespace)
     const unfolded = raw.replace(/\r\n/g, "\n").replace(/\r/g, "\n")
@@ -67,7 +67,7 @@ function getAllHeaders(headers, name) {
     return headers.filter(h => h.key.toLowerCase() === n).map(h => h.val);
 }
 
-// ── Parse Received headers (delivery hops) ────────────────────────────────────
+// -- Parse Received headers (delivery hops) ------------------------------------
 function parseReceived(val) {
     const hop = { from: "", by: "", with: "", date: null, raw: val };
 
@@ -100,7 +100,7 @@ function parseReceived(val) {
     return hop;
 }
 
-// ── Parse Authentication-Results ─────────────────────────────────────────────
+// -- Parse Authentication-Results ---------------------------------------------
 function parseAuthResults(val) {
     const result = { spf: null, dkim: null, dmarc: null, raw: val };
     const spfMatch  = val.match(/spf=(\S+)/i);
@@ -112,7 +112,7 @@ function parseAuthResults(val) {
     return result;
 }
 
-// ── Main analyze function ─────────────────────────────────────────────────────
+// -- Main analyze function -----------------------------------------------------
 function analyze() {
     const raw = document.getElementById("headerInput").value.trim();
     if (!raw) {
@@ -168,7 +168,7 @@ function analyze() {
     showResult(html);
 }
 
-// ── Summary card ──────────────────────────────────────────────────────────────
+// -- Summary card --------------------------------------------------------------
 function buildSummaryCard(from, to, subject, date, messageId, replyTo, returnPath, xMailer, xSpam, contentType) {
     const rows = [
         { k: "From",         v: from },
@@ -195,7 +195,7 @@ function buildSummaryCard(from, to, subject, date, messageId, replyTo, returnPat
     </div>`;
 }
 
-// ── Auth card ─────────────────────────────────────────────────────────────────
+// -- Auth card -----------------------------------------------------------------
 function buildAuthCard(auth) {
     function badge(label, result) {
         if (!result) return `<div class="eh-auth-badge eh-badge-unknown"><span class="eh-auth-label">${label}</span> not found</div>`;
@@ -220,7 +220,7 @@ function buildAuthCard(auth) {
     </div>`;
 }
 
-// ── Hops card ─────────────────────────────────────────────────────────────────
+// -- Hops card -----------------------------------------------------------------
 function buildHopsCard(hops) {
     if (hops.length === 0) {
         return `<div class="eh-card">
@@ -268,7 +268,7 @@ function buildHopsCard(hops) {
     </div>`;
 }
 
-// ── Anomaly detection ─────────────────────────────────────────────────────────
+// -- Anomaly detection ---------------------------------------------------------
 function detectAnomalies(headers, from, replyTo, returnPath, auth, hops, messageId) {
     const issues = [];
 
@@ -356,7 +356,7 @@ function buildCleanCard() {
     </div>`;
 }
 
-// ── All headers card ──────────────────────────────────────────────────────────
+// -- All headers card ----------------------------------------------------------
 function buildAllHeadersCard(headers) {
     const rows = headers.map(h => `
         <tr>
@@ -374,7 +374,7 @@ function buildAllHeadersCard(headers) {
     </div>`;
 }
 
-// ── Helpers ───────────────────────────────────────────────────────────────────
+// -- Helpers -------------------------------------------------------------------
 function extractDomain(str) {
     const emailMatch = str.match(/<([^>]+)>/) || str.match(/\S+@(\S+)/);
     if (emailMatch) {
@@ -396,7 +396,7 @@ function showResult(html) {
     section.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
-// ── Wiring ────────────────────────────────────────────────────────────────────
+// -- Wiring --------------------------------------------------------------------
 document.getElementById("analyzeBtn").addEventListener("click", analyze);
 
 document.getElementById("loadSample").addEventListener("click", () => {

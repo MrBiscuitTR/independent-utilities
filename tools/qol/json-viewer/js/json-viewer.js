@@ -4,14 +4,14 @@
 
 (function () {
 
-    // ── State ─────────────────────────────────────────────────────────────
+    // -- State -------------------------------------------------------------
     let tabs = [];          // Array of { id, name, json, parsed, dirty }
     let activeTab = null;
     let contextTarget = null; // { node, path, key, parentRef, parentKey }
     let searchResults = [];
     let searchIdx = 0;
 
-    // ── DOM refs ──────────────────────────────────────────────────────────
+    // -- DOM refs ----------------------------------------------------------
     const tabBar       = document.getElementById('tabBar');
     const addTabBtn    = document.getElementById('addTabBtn');
     const rawEditor    = document.getElementById('rawEditor');
@@ -27,7 +27,7 @@
     const splitHandle  = document.getElementById('splitHandle');
     const fileInput    = document.getElementById('fileInput');
 
-    // ── Tab management ────────────────────────────────────────────────────
+    // -- Tab management ----------------------------------------------------
     function createTab(name, json) {
         const id = Date.now() + Math.random();
         const tab = { id, name: name || 'Untitled', json: json || '', parsed: null, dirty: false };
@@ -78,7 +78,7 @@
         createTab('Untitled', '');
     });
 
-    // ── Parse & sync ──────────────────────────────────────────────────────
+    // -- Parse & sync ------------------------------------------------------
     let parseTimer = null;
     rawEditor.addEventListener('input', () => {
         if (!activeTab) return;
@@ -105,7 +105,7 @@
         }
     }
 
-    // ── Tree rendering ────────────────────────────────────────────────────
+    // -- Tree rendering ----------------------------------------------------
     function renderTree(data) {
         treeRoot.innerHTML = '';
         treeRoot.appendChild(buildNode(data, null, null, [], true));
@@ -229,7 +229,7 @@
         return container;
     }
 
-    // ── Drag reorder ──────────────────────────────────────────────────────
+    // -- Drag reorder ------------------------------------------------------
     function reorderNodes(fromPath, toPath) {
         if (!activeTab.parsed) return;
         // Only allow reorder within same parent
@@ -264,7 +264,7 @@
         syncFromParsed();
     }
 
-    // ── Context menu ──────────────────────────────────────────────────────
+    // -- Context menu ------------------------------------------------------
     function showContextMenu(x, y) {
         contextMenu.style.display = 'block';
         const rect = contextMenu.getBoundingClientRect();
@@ -345,7 +345,7 @@
         }
     }
 
-    // ── Expand / Collapse all ─────────────────────────────────────────────
+    // -- Expand / Collapse all ---------------------------------------------
     document.getElementById('expandAllBtn').addEventListener('click', () => {
         treeRoot.querySelectorAll('.tree-children').forEach(el => el.classList.remove('collapsed'));
         treeRoot.querySelectorAll('.tree-toggle').forEach(el => { if (el.textContent !== ' ') el.textContent = '▾'; });
@@ -356,7 +356,7 @@
         treeRoot.querySelectorAll('.tree-toggle').forEach(el => { if (el.textContent !== ' ') el.textContent = '▸'; });
     });
 
-    // ── View tabs (editor / info) ─────────────────────────────────────────
+    // -- View tabs (editor / info) -----------------------------------------
     editorPane.querySelectorAll('.view-tab').forEach(tab => {
         tab.addEventListener('click', () => {
             editorPane.querySelectorAll('.view-tab').forEach(t => t.classList.remove('active'));
@@ -407,7 +407,7 @@
         return s;
     }
 
-    // ── Toolbar actions ───────────────────────────────────────────────────
+    // -- Toolbar actions ---------------------------------------------------
     document.getElementById('prettifyBtn').addEventListener('click', () => {
         if (!activeTab || !activeTab.parsed) return;
         const pretty = JSON.stringify(activeTab.parsed, null, 2);
@@ -456,7 +456,7 @@
         });
     });
 
-    // ── File import ───────────────────────────────────────────────────────
+    // -- File import -------------------------------------------------------
     document.getElementById('importBtn').addEventListener('click', () => fileInput.click());
 
     fileInput.addEventListener('change', () => {
@@ -471,7 +471,7 @@
         fileInput.value = '';
     });
 
-    // ── Search ────────────────────────────────────────────────────────────
+    // -- Search ------------------------------------------------------------
     searchInput.addEventListener('input', doSearch);
 
     function doSearch() {
@@ -511,7 +511,7 @@
         }
     }
 
-    // ── Resizable split handle ────────────────────────────────────────────
+    // -- Resizable split handle --------------------------------------------
     let splitDragging = false;
     splitHandle.addEventListener('mousedown', startSplit);
     splitHandle.addEventListener('touchstart', startSplit, { passive: true });
@@ -543,7 +543,7 @@
         document.removeEventListener('touchend',  stopSplit);
     }
 
-    // ── Sync parsed → editor + tree ───────────────────────────────────────
+    // -- Sync parsed → editor + tree ---------------------------------------
     function syncFromParsed() {
         if (!activeTab) return;
         const pretty = JSON.stringify(activeTab.parsed, null, 2);
@@ -554,7 +554,7 @@
         doSearch();
     }
 
-    // ── Utilities ─────────────────────────────────────────────────────────
+    // -- Utilities ---------------------------------------------------------
     function getType(v) {
         if (v === null)           return 'null';
         if (Array.isArray(v))     return 'array';
@@ -607,7 +607,7 @@
         return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
     }
 
-    // ── Init ──────────────────────────────────────────────────────────────
+    // -- Init --------------------------------------------------------------
     createTab('example.json', JSON.stringify({
         "name": "JSON Viewer",
         "version": "1.0",

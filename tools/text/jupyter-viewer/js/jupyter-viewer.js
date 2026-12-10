@@ -3,14 +3,14 @@
 
 (function () {
 
-  /* ── Tab state ───────────────────────────────────────────────────── */
+  /* -- Tab state ----------------------------------------------------- */
   const notebooks = new Map(); // id → { id, fileName, frontMatter, cells, editMode }
   let tabOrder    = [];
   let activeId    = null;
   let idCounter   = 0;
   function nextId() { return ++idCounter; }
 
-  /* ── DOM refs ────────────────────────────────────────────────────── */
+  /* -- DOM refs ------------------------------------------------------ */
   const nbLanding         = document.getElementById('nb-landing');
   const nbWorkspace       = document.getElementById('nb-workspace');
   const nbTabbar          = document.getElementById('nb-tabbar');
@@ -34,7 +34,7 @@
   const overlayPasteFilename = document.getElementById('overlay-paste-filename');
   const btnOverlayPaste   = document.getElementById('btn-overlay-paste-open');
 
-  /* ── Helpers ─────────────────────────────────────────────────────── */
+  /* -- Helpers ------------------------------------------------------- */
   function escapeHtml(s) {
     return String(s)
       .replace(/&/g, '&amp;')
@@ -66,7 +66,7 @@
     });
   }
 
-  /* ── Math rendering (temml) ──────────────────────────────────────── */
+  /* -- Math rendering (temml) ---------------------------------------- */
   function renderMath(latex, display) {
     try {
       return temml.renderToString(latex.trim(), { displayMode: display });
@@ -75,7 +75,7 @@
     }
   }
 
-  /* ── MyST Parser ─────────────────────────────────────────────────── */
+  /* -- MyST Parser --------------------------------------------------- */
   function parseMyST(source) {
     let content = source;
     let frontMatter = '';
@@ -157,7 +157,7 @@
     return { frontMatter, cells };
   }
 
-  /* ── Serialize notebook back to MyST .md ────────────────────────── */
+  /* -- Serialize notebook back to MyST .md -------------------------- */
   function serializeMyST(nb) {
     const parts = [];
     if (nb.frontMatter) {
@@ -180,7 +180,7 @@
     return parts.join('\n');
   }
 
-  /* ── Admonition converter (line-by-line, reliable) ──────────────── */
+  /* -- Admonition converter (line-by-line, reliable) ---------------- */
   function convertAdmonitions(source) {
     const lines  = source.split('\n');
     const out    = [];
@@ -210,7 +210,7 @@
     return out.join('\n');
   }
 
-  /* ── Markdown renderer ───────────────────────────────────────────── */
+  /* -- Markdown renderer --------------------------------------------- */
   function renderMarkdownSource(source) {
     const mathStore = [];
 
@@ -243,7 +243,7 @@
     return html;
   }
 
-  /* ── Tab management ──────────────────────────────────────────────── */
+  /* -- Tab management ------------------------------------------------ */
   function addNotebook(parsed, fileName) {
     const id = nextId();
     notebooks.set(id, { id, fileName, frontMatter: parsed.frontMatter, cells: parsed.cells, editMode: false });
@@ -324,7 +324,7 @@
     nbTabbar.appendChild(addBtn);
   }
 
-  /* ── Show / hide views ───────────────────────────────────────────── */
+  /* -- Show / hide views --------------------------------------------- */
   function showLanding() {
     nbLanding.style.display = '';
     nbWorkspace.style.display = 'none';
@@ -337,7 +337,7 @@
     nbWorkspace.style.display = '';
   }
 
-  /* ── Build notebook DOM ──────────────────────────────────────────── */
+  /* -- Build notebook DOM -------------------------------------------- */
   function buildNotebook(nb) {
     nbCells.innerHTML = '';
 
@@ -391,7 +391,7 @@
     wrapper.className = 'nb-cell';
     wrapper.dataset.idx = idx;
 
-    // ── Cell header ──────────────────────────────────────────────────
+    // -- Cell header --------------------------------------------------
     const header  = document.createElement('div');
     header.className = 'cell-header';
 
@@ -432,7 +432,7 @@
     header.appendChild(actions);
     wrapper.appendChild(header);
 
-    // ── Cell body ────────────────────────────────────────────────────
+    // -- Cell body ----------------------------------------------------
     if (isCode) {
       const body  = document.createElement('div');
       body.className = 'code-cell-body';
@@ -455,7 +455,7 @@
       wrapper.appendChild(body);
     }
 
-    // ── Edit textarea ────────────────────────────────────────────────
+    // -- Edit textarea ------------------------------------------------
     const textarea = document.createElement('textarea');
     textarea.className = 'cell-editor';
     textarea.value = cell.source;
@@ -475,7 +475,7 @@
     });
     wrapper.appendChild(textarea);
 
-    // ── Tags row ─────────────────────────────────────────────────────
+    // -- Tags row -----------------------------------------------------
     const tags = (cell.meta && cell.meta.tags) || [];
     if (tags.length) {
       const tagRow = document.createElement('div');
@@ -492,7 +492,7 @@
     return wrapper;
   }
 
-  /* ── Cell edit helpers ───────────────────────────────────────────── */
+  /* -- Cell edit helpers --------------------------------------------- */
   function openCellEdit(cell, wrapper, editBtn, textarea) {
     textarea.value = cell.source;
     textarea.style.height = 'auto';
@@ -521,7 +521,7 @@
     editBtn.classList.remove('active');
   }
 
-  /* ── Global Edit Mode toggle ─────────────────────────────────────── */
+  /* -- Global Edit Mode toggle --------------------------------------- */
   btnEditAll.addEventListener('click', () => {
     const nb = activeId && notebooks.get(activeId);
     if (!nb) return;
@@ -538,14 +538,14 @@
     });
   });
 
-  /* ── Copy source button ──────────────────────────────────────────── */
+  /* -- Copy source button -------------------------------------------- */
   btnCopySource.addEventListener('click', () => {
     const nb = activeId && notebooks.get(activeId);
     if (!nb) return;
     copyToClipboard(serializeMyST(nb), btnCopySource, '✓ Copied');
   });
 
-  /* ── Download button ─────────────────────────────────────────────── */
+  /* -- Download button ----------------------------------------------- */
   btnDownload.addEventListener('click', () => {
     const nb = activeId && notebooks.get(activeId);
     if (!nb) return;
@@ -560,7 +560,7 @@
     setTimeout(() => URL.revokeObjectURL(url), 30000);
   });
 
-  /* ── Load helpers ────────────────────────────────────────────────── */
+  /* -- Load helpers -------------------------------------------------- */
   function loadFile(file) {
     const reader = new FileReader();
     reader.onload = (e) => { addNotebook(parseMyST(e.target.result), file.name); };
@@ -576,7 +576,7 @@
     Array.from(fileList).forEach(loadFile);
   }
 
-  /* ── Landing drop zone ───────────────────────────────────────────── */
+  /* -- Landing drop zone --------------------------------------------- */
   function setupDropZone(zone, input) {
     zone.addEventListener('click', () => input.click());
     zone.addEventListener('keydown', (e) => {
@@ -615,7 +615,7 @@
     closeAddOverlay();
   });
 
-  /* ── Add overlay ─────────────────────────────────────────────────── */
+  /* -- Add overlay --------------------------------------------------- */
   function openAddOverlay() {
     addOverlay.style.display = '';
     overlayPasteInput.value = '';
@@ -635,7 +635,7 @@
     if (e.key === 'Escape' && addOverlay.style.display !== 'none') closeAddOverlay();
   });
 
-  /* ── Global paste event (auto-fill paste textarea on landing) ────── */
+  /* -- Global paste event (auto-fill paste textarea on landing) ------ */
   document.addEventListener('paste', (e) => {
     // Only auto-fill if the landing is visible and the paste target isn't already an input
     const target = e.target;
@@ -652,7 +652,7 @@
     pasteInput.scrollTop = 0;
   });
 
-  /* ── Allow drag-and-drop anywhere on the document ───────────────── */
+  /* -- Allow drag-and-drop anywhere on the document ----------------- */
   document.addEventListener('dragover', (e) => e.preventDefault());
   document.addEventListener('drop', (e) => {
     e.preventDefault();
@@ -662,7 +662,7 @@
     }
   });
 
-  /* ── Tab bar horizontal scrolling with mouse wheel ──────────────── */
+  /* -- Tab bar horizontal scrolling with mouse wheel ---------------- */
   nbTabbar.addEventListener('wheel', (e) => {
     // Enable horizontal scrolling with mouse wheel when cursor is in tab bar
     if (e.deltaY !== 0) {
@@ -671,7 +671,7 @@
     }
   }, { passive: false });
 
-  /* ── Initial state ───────────────────────────────────────────────── */
+  /* -- Initial state ------------------------------------------------- */
   showLanding();
 
 })();

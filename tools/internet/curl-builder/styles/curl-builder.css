@@ -27,7 +27,7 @@ code {
     font-size: 0.9rem;
 }
 
-/* ── Two-column layout: builder | sticky command ──────────────────────────── */
+/* -- Two-column layout: builder | sticky command ---------------------------- */
 .cb-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
@@ -48,7 +48,7 @@ code {
     min-width: 0;
 }
 
-/* ── Cards ─────────────────────────────────────────────────────────────────── */
+/* -- Cards ------------------------------------------------------------------- */
 .section-card {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -86,7 +86,7 @@ code {
 
 .cb-help:empty { display: none; }
 
-/* ── Shell picker ──────────────────────────────────────────────────────────── */
+/* -- Shell picker ------------------------------------------------------------ */
 .cb-shell-row {
     display: flex;
     align-items: center;
@@ -147,7 +147,7 @@ code {
     color: var(--color-text-muted);
 }
 
-/* ── URL bar ───────────────────────────────────────────────────────────────── */
+/* -- URL bar ----------------------------------------------------------------- */
 .cb-url-bar {
     display: flex;
     gap: 0.5rem;
@@ -189,7 +189,7 @@ code {
 
 .url-input:focus, .method-custom:focus, .method-select:focus { outline: none; border-color: var(--color-primary); }
 
-/* ── Tabs ──────────────────────────────────────────────────────────────────── */
+/* -- Tabs -------------------------------------------------------------------- */
 .section-tabs {
     display: flex;
     background: #f0f4fa;
@@ -224,7 +224,7 @@ code {
     100%    { box-shadow: 0 0 0 3px rgba(74, 144, 226, 0); }
 }
 
-/* ── Key-value rows ────────────────────────────────────────────────────────── */
+/* -- Key-value rows ---------------------------------------------------------- */
 .kv-list, .mp-list {
     display: flex;
     flex-direction: column;
@@ -293,7 +293,7 @@ code {
 
 .add-row-btn:hover { border-color: var(--color-primary); color: var(--color-primary); }
 
-/* ── Body / auth ───────────────────────────────────────────────────────────── */
+/* -- Body / auth ------------------------------------------------------------- */
 .body-type-row {
     display: flex;
     gap: 0.5rem 1rem;
@@ -375,7 +375,7 @@ code {
 .cb-grid .tool-input, .cb-grid .tool-select { font-family: var(--font-mono); font-size: 0.9rem; }
 .cb-grid .tool-select { font-family: var(--font-main); }
 
-/* ── Options: chips, selected list ─────────────────────────────────────────── */
+/* -- Options: chips, selected list ------------------------------------------- */
 .cb-pane { padding: 0.85rem 1rem; }
 
 .quick-chips {
@@ -479,7 +479,7 @@ select.sel-input { font-family: var(--font-main); }
     font-size: 0.8rem;
 }
 
-/* ── Options: search ──────────────────────────────────────────────────────── */
+/* -- Options: search -------------------------------------------------------- */
 .cb-search-area {
     padding: 0.85rem 1rem 1rem;
     border-top: 1px solid var(--color-border);
@@ -605,7 +605,7 @@ select.sel-input { font-family: var(--font-main); }
 
 .cb-more { margin-top: 0.6rem; text-align: center; }
 
-/* ── Output ───────────────────────────────────────────────────────────────── */
+/* -- Output ----------------------------------------------------------------- */
 .copy-btn {
     padding: 0.35rem 0.9rem;
     background: var(--color-primary);
@@ -715,7 +715,7 @@ select.sel-input { font-family: var(--font-main); }
 
 .cb-reset { width: auto; }
 
-/* ── Responsive ───────────────────────────────────────────────────────────── */
+/* -- Responsive ------------------------------------------------------------- */
 @media (max-width: 980px) {
     .cb-layout { grid-template-columns: minmax(0, 1fr); }
     .cb-output { position: static; }
@@ -740,7 +740,7 @@ select.sel-input { font-family: var(--font-main); }
     .opt-add { margin-left: 0; }
 }
 
-/* ── Temp-file option & warning actions ───────────────────────────────────── */
+/* -- Temp-file option & warning actions ------------------------------------- */
 .cb-check-top { align-items: flex-start; }
 .cb-check-top input { margin-top: 0.2rem; }
 .cb-check small {
@@ -767,7 +767,7 @@ select.sel-input { font-family: var(--font-main); }
 
 .cmd-warn-action:hover { background: rgba(255, 255, 255, 0.6); }
 
-/* ── Small screens: floating copy bar + stacked shell picker ─────────────── */
+/* -- Small screens: floating copy bar + stacked shell picker --------------- */
 .cb-mobile-bar { display: none; }
 
 @media (max-width: 980px) {

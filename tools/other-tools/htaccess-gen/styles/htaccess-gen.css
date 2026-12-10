@@ -2,7 +2,7 @@
 
 .ht-main { max-width: 860px; }
 
-/* ── Sections ───────────────────────────────────────────────────────────────── */
+/* -- Sections ----------------------------------------------------------------- */
 .ht-section {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -33,7 +33,7 @@
     font-size: 0.82rem;
 }
 
-/* ── Fields row ─────────────────────────────────────────────────────────────── */
+/* -- Fields row --------------------------------------------------------------- */
 .ht-fields-row {
     display: flex;
     gap: 0.6rem;
@@ -58,7 +58,7 @@
 
 .ht-sel { min-width: 180px; }
 
-/* ── Textarea ───────────────────────────────────────────────────────────────── */
+/* -- Textarea ----------------------------------------------------------------- */
 .ht-textarea {
     width: 100%;
     height: 110px;
@@ -70,7 +70,7 @@
     display: block;
 }
 
-/* ── Add button ─────────────────────────────────────────────────────────────── */
+/* -- Add button --------------------------------------------------------------- */
 .ht-add-btn {
     background: var(--color-surface);
     color: var(--color-primary);
@@ -84,7 +84,7 @@
     color: #fff;
 }
 
-/* ── Pattern grid ───────────────────────────────────────────────────────────── */
+/* -- Pattern grid ------------------------------------------------------------- */
 .ht-patterns-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -123,7 +123,7 @@
     margin-top: 0.8rem;
 }
 
-/* ── Output section ─────────────────────────────────────────────────────────── */
+/* -- Output section ----------------------------------------------------------- */
 .ht-output-section {
     margin: 0.5rem 0 1rem;
 }
@@ -201,7 +201,7 @@
     color: #dc3545;
 }
 
-/* ── Guide ──────────────────────────────────────────────────────────────────── */
+/* -- Guide -------------------------------------------------------------------- */
 .ht-guide {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -245,7 +245,7 @@
 .ht-guide-body p { margin: 0.3rem 0; }
 .ht-guide-body code { font-family: var(--font-mono); background: #f0f4fa; padding: 0.1rem 0.35rem; border-radius: 3px; font-size: 0.82rem; }
 
-/* ── Responsive ─────────────────────────────────────────────────────────────── */
+/* -- Responsive --------------------------------------------------------------- */
 @media (max-width: 600px) {
     .ht-fields-row { flex-direction: column; }
     .ht-sel { width: 100%; }

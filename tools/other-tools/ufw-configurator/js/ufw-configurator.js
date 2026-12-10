@@ -4,7 +4,7 @@
 */
 "use strict";
 
-// ── App profile definitions ──────────────────────────────────────────────────
+// -- App profile definitions --------------------------------------------------
 const APP_PROFILES = [
     { name: "OpenSSH",       ports: "22/tcp" },
     { name: "Nginx HTTP",    ports: "80/tcp" },
@@ -21,7 +21,7 @@ const APP_PROFILES = [
 
 let ruleCount = 0;
 
-// ── Render app profiles ───────────────────────────────────────────────────────
+// -- Render app profiles -------------------------------------------------------
 function renderAppProfiles() {
     const container = document.getElementById("appProfiles");
     container.innerHTML = APP_PROFILES.map((p, i) => `
@@ -38,7 +38,7 @@ function renderAppProfiles() {
     `).join("");
 }
 
-// ── Add rule row ──────────────────────────────────────────────────────────────
+// -- Add rule row --------------------------------------------------------------
 function addRule() {
     ruleCount++;
     const id = `rule_${ruleCount}`;
@@ -105,7 +105,7 @@ function removeRule(id) {
     }
 }
 
-// ── Generate ──────────────────────────────────────────────────────────────────
+// -- Generate ------------------------------------------------------------------
 function generate() {
     const defIn      = document.getElementById("defIncoming").value;
     const defOut     = document.getElementById("defOutgoing").value;
@@ -236,7 +236,7 @@ function generate() {
     outputSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
-// ── Copy buttons ──────────────────────────────────────────────────────────────
+// -- Copy buttons --------------------------------------------------------------
 document.querySelectorAll(".ufw-copy-btn").forEach(btn => {
     btn.addEventListener("click", () => {
         const target = document.getElementById(btn.dataset.target);
@@ -249,7 +249,7 @@ document.querySelectorAll(".ufw-copy-btn").forEach(btn => {
     });
 });
 
-// ── Guide toggle ──────────────────────────────────────────────────────────────
+// -- Guide toggle --------------------------------------------------------------
 document.getElementById("ufwGuideToggle").addEventListener("click", () => {
     const body  = document.getElementById("ufwGuideBody");
     const arrow = document.querySelector(".ufw-guide-arrow");
@@ -257,7 +257,7 @@ document.getElementById("ufwGuideToggle").addEventListener("click", () => {
     arrow.classList.toggle("open");
 });
 
-// ── Tooltip ───────────────────────────────────────────────────────────────────
+// -- Tooltip -------------------------------------------------------------------
 const tooltip = document.getElementById("ufwTooltip");
 let tooltipTimeout = null;
 
@@ -304,7 +304,7 @@ document.addEventListener("click", e => {
     }
 });
 
-// ── Init ──────────────────────────────────────────────────────────────────────
+// -- Init ----------------------------------------------------------------------
 document.getElementById("addRuleBtn").addEventListener("click", addRule);
 document.getElementById("generateBtn").addEventListener("click", generate);
 

@@ -2,7 +2,7 @@
 
 .smtp-main { max-width: 760px; }
 
-/* ── Form ───────────────────────────────────────────────────────────────────── */
+/* -- Form --------------------------------------------------------------------- */
 .smtp-form {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -37,7 +37,7 @@
 
 .smtp-test-btn { width: 100%; padding: 0.8rem; font-size: 0.95rem; }
 
-/* ── Warning ────────────────────────────────────────────────────────────────── */
+/* -- Warning ------------------------------------------------------------------ */
 .smtp-warn {
     background: #fff8e1;
     border: 1px solid #f0c040;
@@ -59,7 +59,7 @@
     font-size: 0.82rem;
 }
 
-/* ── Result ─────────────────────────────────────────────────────────────────── */
+/* -- Result ------------------------------------------------------------------- */
 .smtp-result.hidden { display: none; }
 
 .smtp-result-card {
@@ -95,7 +95,7 @@
 .smtp-badge-fail  { background: #f8d7da; color: #721c24; }
 .smtp-badge-warn  { background: #fff3cd; color: #856404; }
 
-/* ── Info rows ──────────────────────────────────────────────────────────────── */
+/* -- Info rows ---------------------------------------------------------------- */
 .smtp-info-table {
     width: 100%;
     border-collapse: collapse;
@@ -125,7 +125,7 @@
     word-break: break-all;
 }
 
-/* ── Raw output box ─────────────────────────────────────────────────────────── */
+/* -- Raw output box ----------------------------------------------------------- */
 .smtp-raw-header {
     display: flex;
     justify-content: space-between;
@@ -163,7 +163,7 @@
     min-height: 60px;
 }
 
-/* ── EHLO capabilities ──────────────────────────────────────────────────────── */
+/* -- EHLO capabilities -------------------------------------------------------- */
 .smtp-cap-list {
     padding: 0.6rem 1rem;
     display: flex;
@@ -184,7 +184,7 @@
 .smtp-cap-starttls { background: #d4edda; color: #155724; font-weight: 700; }
 .smtp-cap-auth     { background: #fff3cd; color: #856404; }
 
-/* ── Guide ──────────────────────────────────────────────────────────────────── */
+/* -- Guide -------------------------------------------------------------------- */
 .smtp-guide {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -231,7 +231,7 @@
     font-size: 0.82rem;
 }
 
-/* ── Responsive ─────────────────────────────────────────────────────────────── */
+/* -- Responsive --------------------------------------------------------------- */
 @media (max-width: 600px) {
     .smtp-fields-row { flex-direction: column; }
     .smtp-sel { width: 100%; }

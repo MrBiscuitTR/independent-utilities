@@ -6,7 +6,7 @@ const cidrInput = document.getElementById("cidrInput");
 const calcBtn   = document.getElementById("calcBtn");
 const resultArea= document.getElementById("resultArea");
 
-// ── Parse input ───────────────────────────────────────────────────────────────
+// -- Parse input ---------------------------------------------------------------
 function parseInput(raw) {
     raw = raw.trim();
     let ip, prefix;
@@ -57,17 +57,17 @@ function maskToCidr(mask) {
     return bits;
 }
 
-// ── Convert IP string to 32-bit integer ───────────────────────────────────────
+// -- Convert IP string to 32-bit integer ---------------------------------------
 function ipToInt(ip) {
     return ip.split(".").reduce((acc, octet) => (acc << 8) | parseInt(octet), 0) >>> 0;
 }
 
-// ── Convert 32-bit integer to IP string ──────────────────────────────────────
+// -- Convert 32-bit integer to IP string --------------------------------------
 function intToIp(n) {
     return [(n >>> 24), (n >>> 16 & 0xFF), (n >>> 8 & 0xFF), (n & 0xFF)].join(".");
 }
 
-// ── Main calculation ──────────────────────────────────────────────────────────
+// -- Main calculation ----------------------------------------------------------
 function calculate() {
     const raw = cidrInput.value.trim();
     if (!raw) { cidrInput.focus(); return; }

@@ -15,7 +15,7 @@
 
 const $ = id => document.getElementById(id);
 
-// ── Helpers ───────────────────────────────────────────────────────────────────
+// -- Helpers -------------------------------------------------------------------
 const gcd = (a, b) => b ? gcd(b, a % b) : a;
 const fmtInt = n => String(Math.round(n));
 const dims = (w, h) => `${Math.round(w)} × ${Math.round(h)}`;
@@ -79,7 +79,7 @@ function knownName(w, h) {
     return NAMES[`${L}x${S}`] || "";
 }
 
-// ── Refresh rate via requestAnimationFrame ────────────────────────────────────
+// -- Refresh rate via requestAnimationFrame ------------------------------------
 const COMMON_HZ = [24, 25, 30, 48, 50, 60, 72, 75, 85, 90, 100, 110, 120, 144, 160, 165, 170, 175, 180, 200, 240, 280, 300, 360, 480, 500, 540];
 let hz = null, hzMeasuring = false;
 
@@ -110,7 +110,7 @@ function measureHz() {
     requestAnimationFrame(frame);
 }
 
-// ── State snapshot ────────────────────────────────────────────────────────────
+// -- State snapshot ------------------------------------------------------------
 function read() {
     const dpr = window.devicePixelRatio || 1;
     const zoom = estimateZoom();
@@ -142,7 +142,7 @@ function read() {
     };
 }
 
-// ── Diagonal / PPI ────────────────────────────────────────────────────────────
+// -- Diagonal / PPI ------------------------------------------------------------
 const diagIn = $("diagInput"), diagUnit = $("diagUnit");
 const STORE_KEY = "screenRes.diagonal";
 
@@ -152,7 +152,7 @@ function diagonalInches() {
     return diagUnit.value === "cm" ? v / 2.54 : v;
 }
 
-// ── Render ────────────────────────────────────────────────────────────────────
+// -- Render --------------------------------------------------------------------
 let last = null;
 
 function setText(id, txt) { const e = $(id); if (e && e.textContent !== txt) e.textContent = txt; }
@@ -312,7 +312,7 @@ function renderDetails(s) {
     });
 }
 
-// ── Copy ──────────────────────────────────────────────────────────────────────
+// -- Copy ----------------------------------------------------------------------
 function summary() {
     const s = last;
     const lines = [
@@ -341,7 +341,7 @@ function copy(btn, text) {
 $("copyAll").addEventListener("click", e => copy(e.currentTarget, summary()));
 $("copyPill").addEventListener("click", e => copy(e.currentTarget, `${dims(last.pw, last.ph)}`));
 
-// ── Events ────────────────────────────────────────────────────────────────────
+// -- Events --------------------------------------------------------------------
 try {
     const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
     if (saved && saved.v) { diagIn.value = saved.v; diagUnit.value = saved.u === "cm" ? "cm" : "in"; }

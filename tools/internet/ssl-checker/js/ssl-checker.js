@@ -4,11 +4,11 @@
 
 "use strict";
 
-// ── External API endpoints ──────────────────────────────────────────────────
+// -- External API endpoints --------------------------------------------------
 const API_BASE    = "http://localhost:5501";
 const API_SSL     = `${API_BASE}/api/ssl-cert`;
 
-// ── DOM ──────────────────────────────────────────────────────────────────────
+// -- DOM ----------------------------------------------------------------------
 const hostInput     = document.getElementById("hostInput");
 const checkBtn      = document.getElementById("checkBtn");
 const resultArea    = document.getElementById("resultArea");

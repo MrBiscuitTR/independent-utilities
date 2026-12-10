@@ -6,7 +6,7 @@
     padding: 1.5rem 1rem 2rem;
 }
 
-/* ── Search bar ───────────────────────────────────────────────────── */
+/* -- Search bar ----------------------------------------------------- */
 .svg-search-bar {
     display: flex;
     flex-direction: column;
@@ -62,14 +62,14 @@
     cursor: pointer;
 }
 
-/* ── Count ────────────────────────────────────────────────────────── */
+/* -- Count ---------------------------------------------------------- */
 .svg-count {
     font-size: 0.85rem;
     color: var(--color-text-muted);
     margin-bottom: 1rem;
 }
 
-/* ── Grid ─────────────────────────────────────────────────────────── */
+/* -- Grid ----------------------------------------------------------- */
 .svg-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
@@ -133,7 +133,7 @@
     margin-top: 0.25rem;
 }
 
-/* ── Toast ────────────────────────────────────────────────────────── */
+/* -- Toast ---------------------------------------------------------- */
 .copied-toast {
     position: fixed;
     bottom: 2rem;
@@ -157,7 +157,7 @@
     opacity: 1;
 }
 
-/* ── Category headers ─────────────────────────────────────────────── */
+/* -- Category headers ----------------------------------------------- */
 .category-header {
     grid-column: 1 / -1;
     padding: 0.75rem 0 0.5rem;
@@ -172,7 +172,7 @@
     margin-top: 0;
 }
 
-/* ── Responsive ───────────────────────────────────────────────────── */
+/* -- Responsive ----------------------------------------------------- */
 @media (max-width: 640px) {
     .svg-grid {
         grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));

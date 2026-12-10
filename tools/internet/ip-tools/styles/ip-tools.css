@@ -2,7 +2,7 @@
 
 .ipt-main { max-width: 800px; }
 
-/* ── Tab bar ─────────────────────────────────────────────────────────────── */
+/* -- Tab bar --------------------------------------------------------------- */
 .tool-tabs {
     display: flex;
     gap: 0.35rem;
@@ -29,7 +29,7 @@
     border-color: var(--color-primary);
 }
 
-/* ── Panels ─────────────────────────────────────────────────────────────── */
+/* -- Panels --------------------------------------------------------------- */
 .tool-panel { display: none; }
 .tool-panel.active { display: block; }
 
@@ -74,7 +74,7 @@
 }
 .conv-error.hidden { display: none; }
 
-/* ── Result block ─────────────────────────────────────────────────────────── */
+/* -- Result block ----------------------------------------------------------- */
 .result-block {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -110,7 +110,7 @@
     word-break: break-all;
 }
 
-/* ── Panel sections ─────────────────────────────────────────────────────── */
+/* -- Panel sections ------------------------------------------------------- */
 .panel-section {
     background: var(--color-surface);
     border: 1px solid var(--color-border);

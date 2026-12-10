@@ -1,7 +1,7 @@
 /* user-agent.js — pure JS, no dependencies */
 "use strict";
 
-// ── Parser ────────────────────────────────────────────────────────────────────
+// -- Parser --------------------------------------------------------------------
 function parseUA(ua) {
     const result = {
         raw:        ua,
@@ -18,13 +18,13 @@ function parseUA(ua) {
 
     if (!ua) return result;
 
-    // ── Bot detection ──
+    // -- Bot detection --
     if (/bot|crawl|spider|slurp|search|headless|prerender/i.test(ua)) {
         result.bot    = true;
         result.device = "Bot/Crawler";
     }
 
-    // ── Mobile / Tablet ──
+    // -- Mobile / Tablet --
     if (/tablet|ipad|playbook|silk/i.test(ua)) {
         result.mobile = false;
         result.device = "Tablet";
@@ -33,7 +33,7 @@ function parseUA(ua) {
         result.device = "Mobile";
     }
 
-    // ── OS ──
+    // -- OS --
     const osPatterns = [
         [/Windows NT 10\.0/,         "Windows 10/11"],
         [/Windows NT 6\.3/,          "Windows 8.1"],
@@ -59,7 +59,7 @@ function parseUA(ua) {
         }
     }
 
-    // ── Engine ──
+    // -- Engine --
     let em;
     if ((em = ua.match(/Gecko\/(\S+).*rv:([\d.]+)/))) {
         result.engine    = "Gecko";
@@ -75,7 +75,7 @@ function parseUA(ua) {
         result.engineVer = em[1];
     }
 
-    // ── Browser ──
+    // -- Browser --
     const browserPatterns = [
         [/Edg\/([\d.]+)/,               "Edge (Chromium)"],
         [/EdgA\/([\d.]+)/,              "Edge Android"],
@@ -109,7 +109,7 @@ function parseUA(ua) {
     return result;
 }
 
-// ── Render ────────────────────────────────────────────────────────────────────
+// -- Render --------------------------------------------------------------------
 function renderDetails(parsed, container) {
     const fields = [
         ["Browser",        parsed.browser + (parsed.browserVer ? " " + parsed.browserVer : "")],
@@ -126,7 +126,7 @@ function renderDetails(parsed, container) {
         </div>`).join("");
 }
 
-// ── Init ──────────────────────────────────────────────────────────────────────
+// -- Init ----------------------------------------------------------------------
 const ua      = navigator.userAgent;
 const parsed  = parseUA(ua);
 

@@ -71,7 +71,7 @@
 
     <main class="tool-main cvss-main">
 
-        <!-- ── Version selector ──────────────────────────────────────────── -->
+        <!-- -- Version selector -------------------------------------------- -->
         <div class="cvss-version-bar">
             <span class="cvss-version-label" id="versionLabel">CVSS version</span>
             <div class="cvss-vtabs" role="tablist" aria-labelledby="versionLabel">
@@ -83,7 +83,7 @@
             <p class="cvss-version-note" id="versionNote"></p>
         </div>
 
-        <!-- ── Score card (sticky) ───────────────────────────────────────── -->
+        <!-- -- Score card (sticky) ----------------------------------------- -->
         <section class="cvss-score-card" id="scoreCard" aria-live="polite">
             <div class="cvss-score-main">
                 <div class="cvss-score-num" id="scoreValue">0.0</div>
@@ -105,7 +105,7 @@
 
         <div class="cvss-breakdown" id="scoreBreakdown"></div>
 
-        <!-- ── Paste a vector ────────────────────────────────────────────── -->
+        <!-- -- Paste a vector ---------------------------------------------- -->
         <div class="cvss-parse">
             <label class="tool-label" for="vectorIn">Decode a vector string</label>
             <div class="cvss-parse-row">
@@ -116,7 +116,7 @@
             <p class="cvss-status" id="vectorStatus" aria-live="polite"></p>
         </div>
 
-        <!-- ── Metric groups (rendered by JS) ────────────────────────────── -->
+        <!-- -- Metric groups (rendered by JS) ------------------------------ -->
         <div id="cvssGroups"></div>
 
         <div class="cvss-footer-actions">

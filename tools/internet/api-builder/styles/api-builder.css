@@ -7,7 +7,7 @@
     gap: 1rem;
 }
 
-/* ── URL bar ───────────────────────────────────────────────────────────────── */
+/* -- URL bar ----------------------------------------------------------------- */
 .url-bar {
     display: flex;
     gap: 0.5rem;
@@ -47,7 +47,7 @@
     padding: 0.7rem 1.4rem;
 }
 
-/* ── Cards ─────────────────────────────────────────────────────────────────── */
+/* -- Cards ------------------------------------------------------------------- */
 .section-card {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -74,7 +74,7 @@
     flex: 1;
 }
 
-/* ── Tabs ───────────────────────────────────────────────────────────────────── */
+/* -- Tabs --------------------------------------------------------------------- */
 .section-tabs, .resp-tabs {
     display: flex;
     background: #f0f4fa;
@@ -102,7 +102,7 @@
 .tab-pane { display: none; padding: 0.85rem 1rem; }
 .tab-pane.active { display: block; }
 
-/* ── Key-value rows ────────────────────────────────────────────────────────── */
+/* -- Key-value rows ---------------------------------------------------------- */
 .kv-list {
     display: flex;
     flex-direction: column;
@@ -165,7 +165,7 @@
 
 .add-row-btn:hover { border-color: var(--color-primary); color: var(--color-primary); }
 
-/* ── Body ───────────────────────────────────────────────────────────────────── */
+/* -- Body --------------------------------------------------------------------- */
 .body-type-row, .auth-type-row {
     display: flex;
     gap: 1rem;
@@ -212,7 +212,7 @@
 
 .body-error.hidden { display: none; }
 
-/* ── Auth fields ────────────────────────────────────────────────────────────── */
+/* -- Auth fields -------------------------------------------------------------- */
 .auth-field-group {
     display: flex;
     flex-direction: column;
@@ -239,7 +239,7 @@
 
 .auth-field-group input:focus { outline: none; border-color: var(--color-primary); }
 
-/* ── Code blocks ────────────────────────────────────────────────────────────── */
+/* -- Code blocks -------------------------------------------------------------- */
 .code-block {
     margin: 0;
     padding: 0.9rem 1rem;
@@ -255,7 +255,7 @@
     overflow-y: auto;
 }
 
-/* ── Status / time badges ───────────────────────────────────────────────────── */
+/* -- Status / time badges ----------------------------------------------------- */
 .status-badge {
     font-size: 0.82rem;
     font-weight: 700;
@@ -273,7 +273,7 @@
     color: var(--color-text-muted);
 }
 
-/* ── Snippet tabs ───────────────────────────────────────────────────────────── */
+/* -- Snippet tabs ------------------------------------------------------------- */
 .snippet-tabs {
     display: flex;
     gap: 0.3rem;
@@ -293,7 +293,7 @@
 
 .snippet-tab.active { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
 
-/* ── Snippet footer (link to the cURL builder) ─────────────────────────────── */
+/* -- Snippet footer (link to the cURL builder) ------------------------------- */
 .snippet-tabs { flex-wrap: wrap; }
 
 .snippet-foot {
@@ -307,7 +307,7 @@
 .snippet-foot a { color: var(--color-primary-dk); font-weight: 600; text-decoration: none; }
 .snippet-foot a:hover { text-decoration: underline; }
 
-/* ── Copy button ────────────────────────────────────────────────────────────── */
+/* -- Copy button -------------------------------------------------------------- */
 .copy-btn {
     padding: 0.3rem 0.8rem;
     background: var(--color-primary);
@@ -324,19 +324,19 @@
 .copy-btn:hover { background: var(--color-primary-dk); }
 .copy-btn.copied { background: #28a745; }
 
-/* ── Extractor ──────────────────────────────────────────────────────────────── */
+/* -- Extractor ---------------------------------------------------------------- */
 .extractor-row {
     padding: 0.75rem 1rem;
     border-top: 1px solid var(--color-border);
 }
 
-/* ── Loading spinner ────────────────────────────────────────────────────────── */
+/* -- Loading spinner ---------------------------------------------------------- */
 .send-btn.loading {
     opacity: 0.7;
     cursor: not-allowed;
 }
 
-/* ── Responsive ─────────────────────────────────────────────────────────────── */
+/* -- Responsive --------------------------------------------------------------- */
 @media (max-width: 600px) {
     .url-bar { flex-wrap: wrap; }
     .url-input { width: 100%; }

@@ -1,6 +1,6 @@
 /* qr-scanner.css — tool-specific styles */
 
-/* ── Main layout ─────────────────────────────────────────────────────────── */
+/* -- Main layout ----------------------------------------------------------- */
 .qrs-main {
     max-width: 600px;
     display: flex;
@@ -8,7 +8,7 @@
     gap: 1.25rem;
 }
 
-/* ── Tab switcher ────────────────────────────────────────────────────────── */
+/* -- Tab switcher ---------------------------------------------------------- */
 .qrs-tabs {
     display: flex;
     gap: 0.4rem;
@@ -38,14 +38,14 @@
     color: var(--color-primary);
 }
 
-/* ── Panel container ─────────────────────────────────────────────────────── */
+/* -- Panel container ------------------------------------------------------- */
 .qrs-panel {
     display: flex;
     flex-direction: column;
     gap: 0.85rem;
 }
 
-/* ── Video / webcam area ─────────────────────────────────────────────────── */
+/* -- Video / webcam area --------------------------------------------------- */
 .qrs-video-wrap {
     position: relative;
     width: 100%;
@@ -76,7 +76,7 @@
     pointer-events: none;
 }
 
-/* ── Corner crosshair overlay ────────────────────────────────────────────── */
+/* -- Corner crosshair overlay ---------------------------------------------- */
 .qrs-crosshair {
     position: absolute;
     inset: 0;
@@ -119,7 +119,7 @@
     border-bottom-right-radius: 3px;
 }
 
-/* ── Animated scan line ──────────────────────────────────────────────────── */
+/* -- Animated scan line ---------------------------------------------------- */
 .qrs-scan-line {
     position: absolute;
     left: 14%;
@@ -150,7 +150,7 @@
     display: block;
 }
 
-/* ── Camera controls ─────────────────────────────────────────────────────── */
+/* -- Camera controls ------------------------------------------------------- */
 .qrs-cam-controls {
     display: flex;
     gap: 0.5rem;
@@ -174,7 +174,7 @@
     font-size: 0.9rem;
 }
 
-/* ── Hint text below camera ──────────────────────────────────────────────── */
+/* -- Hint text below camera ------------------------------------------------ */
 .qrs-hint {
     margin: 0;
     font-size: 0.88rem;
@@ -182,7 +182,7 @@
     text-align: center;
 }
 
-/* ── Upload drop zone ────────────────────────────────────────────────────── */
+/* -- Upload drop zone ------------------------------------------------------ */
 .qrs-drop {
     display: flex;
     flex-direction: column;
@@ -221,7 +221,7 @@
     pointer-events: none;
 }
 
-/* ── Uploaded image preview ──────────────────────────────────────────────── */
+/* -- Uploaded image preview ------------------------------------------------ */
 .qrs-upload-preview {
     display: flex;
     justify-content: center;
@@ -235,7 +235,7 @@
     object-fit: contain;
 }
 
-/* ── Result box ──────────────────────────────────────────────────────────── */
+/* -- Result box ------------------------------------------------------------ */
 .qrs-result-wrap {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -296,7 +296,7 @@
 .qrs-type-phone { background: #cff4fc; color: #0c5460; border: 1px solid #9eeaf9; }
 .qrs-type-text  { background: #f8f9fa; color: var(--color-text-muted); border: 1px solid var(--color-border); }
 
-/* ── Action buttons under result ─────────────────────────────────────────── */
+/* -- Action buttons under result ------------------------------------------- */
 .qrs-result-actions {
     display: flex;
     gap: 0.5rem;
@@ -330,7 +330,7 @@
     border-color: #28a745;
 }
 
-/* ── Flash effect when a new QR code is detected ─────────────────────────── */
+/* -- Flash effect when a new QR code is detected --------------------------- */
 @keyframes qrs-flash {
     0%   { box-shadow: inset 0 0 0 3px rgba(74, 144, 226, 0); }
     30%  { box-shadow: inset 0 0 0 3px rgba(74, 144, 226, 0.8); }
@@ -341,13 +341,13 @@
     animation: qrs-flash 0.5s ease-out;
 }
 
-/* ── Success indicator (corner highlight when QR detected) ───────────────── */
+/* -- Success indicator (corner highlight when QR detected) ----------------- */
 .qrs-video-wrap.detected .crosshair-corner {
     border-color: #28a745;
     transition: border-color 0.2s;
 }
 
-/* ── Status / error message ──────────────────────────────────────────────── */
+/* -- Status / error message ------------------------------------------------ */
 .qrs-message {
     padding: 0.7rem 1rem;
     border-radius: var(--radius-md);
@@ -374,7 +374,7 @@
     color: #155724;
 }
 
-/* ── Responsive ──────────────────────────────────────────────────────────── */
+/* -- Responsive ------------------------------------------------------------ */
 @media (max-width: 480px) {
     .qrs-video-wrap {
         aspect-ratio: 1 / 1;

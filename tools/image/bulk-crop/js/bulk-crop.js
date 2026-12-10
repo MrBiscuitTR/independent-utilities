@@ -13,7 +13,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
-  // ── Global settings DOM refs ──────────────────────────────────────────────
+  // -- Global settings DOM refs ----------------------------------------------
   const gWidth       = document.getElementById('g-width');
   const gHeight      = document.getElementById('g-height');
   const gFormat      = document.getElementById('g-format');
@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const clamp   = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const normDeg = d => ((d + 180) % 360 + 360) % 360 - 180;
 
-  // ── Global settings reactive updates ─────────────────────────────────────
+  // -- Global settings reactive updates -------------------------------------
   gFormat.addEventListener('change', () => {
     gQualityWrap.style.display = gFormat.value === 'image/png' ? 'none' : '';
     updateCirclePanel();
@@ -116,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
     cards.forEach(c => c.applyGlobalAR());
   }
 
-  // ── File ingestion ────────────────────────────────────────────────────────
+  // -- File ingestion --------------------------------------------------------
   dropZone.addEventListener('click', () => fileInput.click());
   dropZone.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') fileInput.click(); });
 
@@ -153,7 +153,7 @@ document.addEventListener('DOMContentLoaded', () => {
     toolbar.style.display = cards.length ? 'flex' : 'none';
   }
 
-  // ── Toolbar buttons ───────────────────────────────────────────────────────
+  // -- Toolbar buttons -------------------------------------------------------
   document.getElementById('reset-all-crops-btn').addEventListener('click', () => {
     cards.forEach(c => c.resetCrop());
   });
@@ -165,7 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('export-all-btn').addEventListener('click', () => exportCards(true));
   document.getElementById('export-individuals-btn').addEventListener('click', () => exportCards(false));
 
-  // ── Export ────────────────────────────────────────────────────────────────
+  // -- Export ----------------------------------------------------------------
   async function exportCards(asZip) {
     if (!cards.length) return;
 
@@ -204,7 +204,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => URL.revokeObjectURL(url), 60000);
   }
 
-  // ── Global settings helpers ───────────────────────────────────────────────
+  // -- Global settings helpers -----------------------------------------------
   function getGlobalAR() {
     const mode = gArLock.value;
     if (mode === 'free')   return null;
@@ -218,7 +218,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return null;
   }
 
-  // ── Canvas helpers (circle mode) ──────────────────────────────────────────
+  // -- Canvas helpers (circle mode) ------------------------------------------
   // ctx.filter is missing or a no-op in some browsers (older Safari), so test
   // that a blur actually spreads a pixel before relying on it.
   const CANVAS_FILTER = (() => {
@@ -320,7 +320,7 @@ document.addEventListener('DOMContentLoaded', () => {
       this._loadImage();
     }
 
-    // ── DOM ─────────────────────────────────────────────────────────────────
+    // -- DOM -----------------------------------------------------------------
     _buildDOM() {
       const el = document.createElement('div');
       el.className = 'bc-card';
@@ -538,7 +538,7 @@ document.addEventListener('DOMContentLoaded', () => {
       el.appendChild(overridePanel);
     }
 
-    // ── Image load ───────────────────────────────────────────────────────────
+    // -- Image load -----------------------------------------------------------
     _loadImage() {
       const url = URL.createObjectURL(this.file);
       this.imgUrl = url;
@@ -560,7 +560,7 @@ document.addEventListener('DOMContentLoaded', () => {
       img.src = url;
     }
 
-    // ── Canvas init ──────────────────────────────────────────────────────────
+    // -- Canvas init ----------------------------------------------------------
     _initCanvas() {
       if (this._isCircle()) {
         this.canvas.width = this.canvas.height = VIEW;
@@ -577,7 +577,7 @@ document.addEventListener('DOMContentLoaded', () => {
       this.canvas.height = Math.round(ih * this.scale);
     }
 
-    // ── Crop helpers ─────────────────────────────────────────────────────────
+    // -- Crop helpers ---------------------------------------------------------
     _getAR() {
       // Returns {w,h} ratio or null (free)
       const mode = this.ovArMode !== null ? this.ovArMode : gArLock.value;
@@ -662,7 +662,7 @@ document.addEventListener('DOMContentLoaded', () => {
       this.crop.y = Math.max(0, Math.min(this.crop.y, ih - this.crop.h));
     }
 
-    // ── Draw ─────────────────────────────────────────────────────────────────
+    // -- Draw -----------------------------------------------------------------
     _draw() {
       if (this._isCircle()) this._drawCircle();
       else this._drawRect();
@@ -744,7 +744,7 @@ document.addEventListener('DOMContentLoaded', () => {
         `Crop: ${this.crop.w} × ${this.crop.h} px  →  Output: ${ow} × ${oh} px`;
     }
 
-    // ── Pointer interaction ───────────────────────────────────────────────────
+    // -- Pointer interaction ---------------------------------------------------
     _bindEvents() {
       const c = this.canvas;
       c.addEventListener('mousedown',  e => this._onDown(e));
@@ -1001,7 +1001,7 @@ document.addEventListener('DOMContentLoaded', () => {
       this.cFitBtn.disabled = this._circOpts().inside;
     }
 
-    // ── Circle geometry ──────────────────────────────────────────────────────
+    // -- Circle geometry ------------------------------------------------------
     // view = C + k·R(rot)·F·(img − center), F = horizontal flip.
     _viewK(r = this.circ.r) { return FRAME_PX / 2 / r; }
 
@@ -1043,7 +1043,7 @@ document.addEventListener('DOMContentLoaded', () => {
       this._afterCircleChange();
     }
 
-    // ── Fill sources (low-res copies, cached) ────────────────────────────────
+    // -- Fill sources (low-res copies, cached) --------------------------------
     _bgSource() {
       if (!this._bg) {
         const iw = this.img.naturalWidth, ih = this.img.naturalHeight;
@@ -1101,7 +1101,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return this._edge;
     }
 
-    // ── Compositing ──────────────────────────────────────────────────────────
+    // -- Compositing ----------------------------------------------------------
     /**
      * Renders the circle-mode result into ctx (tw × th). `frame` is where the
      * output square sits in target px; anything beyond it is rendered too
@@ -1278,7 +1278,7 @@ document.addEventListener('DOMContentLoaded', () => {
         (this._isOutside() ? '  ·  extends past image' : '');
     }
 
-    // ── Circle interaction ───────────────────────────────────────────────────
+    // -- Circle interaction ---------------------------------------------------
     // Pointer events: one pointer pans, two pointers pinch-zoom + rotate + pan.
     _bindCircleEvents() {
       const cv = this.canvas;
@@ -1380,7 +1380,7 @@ document.addEventListener('DOMContentLoaded', () => {
       this._afterCircleChange();
     }
 
-    // ── Export ───────────────────────────────────────────────────────────────
+    // -- Export ---------------------------------------------------------------
     async export() {
       const fmt = this._fmt();
       const q   = Math.min(1, Math.max(0.01, (this.ovQuality ?? +gQuality.value) / 100));

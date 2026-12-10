@@ -1,11 +1,11 @@
 /* text-art.js — text art & emoticon clipboard, pure JS */
 "use strict";
 
-// ── Data ──────────────────────────────────────────────────────────────────────
+// -- Data ----------------------------------------------------------------------
 // Format: { name, art, tags (optional), cat }
 const ART_DATA = [
     //EDIT THIS TO ADD/removE/CHANGE ART — just add new objects to the list. Try to keep it sorted by category, then name. Tags are optional but help searchability (e.g. "happy" or "sad" for smileys, "cat" or "dog" for animals, etc). Categories are auto-generated from the data, so just use whatever categories you want!
-    // ── Smileys & Emotions ───────────────────────────────────────────────────
+    // -- Smileys & Emotions ---------------------------------------------------
     { cat:"Smileys", name:"Shrug",           art:"¯\\_(ツ)_/¯",  tags:["dunno","idk"] },
     { cat:"Smileys", name:"Lenny Face",      art:"( ͡° ͜ʖ ͡°)",   tags:["lenny"] },
     { cat:"Smileys", name:"Tableflip",       art:"(╯°□°）╯︵ ┻━┻", tags:["flip","rage","angry"] },
@@ -37,7 +37,7 @@ const ART_DATA = [
     { cat:"Smileys", name:"Bow",             art:"m(_ _)m",      tags:["bow","sorry","please"] },
     { cat:"Smileys", name:"Domo",            art:"(ΘεΘ;)",       tags:["domo","face"] },
 
-    // ── Animals ──────────────────────────────────────────────────────────────
+    // -- Animals --------------------------------------------------------------
     { cat:"Animals", name:"Dog",             art:"(・∀・)",       tags:["dog","shibe"] },
     { cat:"Animals", name:"Bunny",           art:"(\\_/)  (='.'=)  (\")(\")",  tags:["bunny","rabbit"] },
     { cat:"Animals", name:"Penguin",         art:"(>'-')>",       tags:["penguin","bird"] },
@@ -45,7 +45,7 @@ const ART_DATA = [
     { cat:"Animals", name:"Shark",           art:"/\\___/\\",     tags:["shark"] },
     { cat:"Animals", name:"Elephant",        art:"(❍ᴥ❍ʋ)",       tags:["elephant"] },
 
-    // ── Symbols & Arrows ─────────────────────────────────────────────────────
+    // -- Symbols & Arrows -----------------------------------------------------
     { cat:"Symbols", name:"Arrow right",     art:"→",            tags:["arrow","right"] },
     { cat:"Symbols", name:"Arrow left",      art:"←",            tags:["arrow","left"] },
     { cat:"Symbols", name:"Arrow up",        art:"↑",            tags:["arrow","up"] },
@@ -80,7 +80,7 @@ const ART_DATA = [
     { cat:"Symbols", name:"Peace",           art:"☮",            tags:["peace","hippie"] },
     { cat:"Symbols", name:"Yin yang",        art:"☯",            tags:["yin yang","balance"] },
 
-    // ── Gestures ──────────────────────────────────────────────────────────────
+    // -- Gestures --------------------------------------------------------------
     { cat:"Gestures", name:"Thumbs up",     art:"👍",            tags:["thumbs","up","like"] },
     { cat:"Gestures", name:"Thumbs down",   art:"👎",            tags:["thumbs","down","dislike"] },
     { cat:"Gestures", name:"Wave",          art:"(  ﾟヮﾟ)/",      tags:["wave","hello","hi"] },
@@ -90,13 +90,13 @@ const ART_DATA = [
     { cat:"Gestures", name:"High five",     art:"(o゜▽゜)o☆",    tags:["hi5","high five"] },
     { cat:"Gestures", name:"Clap",          art:"(^_^)ｲｪｰｲ",    tags:["clap","applause"] },
 
-    // ── ASCII Art ─────────────────────────────────────────────────────────────
+    // -- ASCII Art -------------------------------------------------------------
     { cat:"ASCII Art", name:"Rocket",       art:"|\\  /|\n| \\/ |\n| /\\ |\n|/ \\ |",   tags:["rocket","space"] },
     { cat:"ASCII Art", name:"Diamond",      art:"  *\n * *\n*   *\n * *\n  *",          tags:["diamond","shape"] },
     { cat:"ASCII Art", name:"Skull",        art:" ░░░░░░░\n░░(o)(o)░\n░░(  oo  )░\n░░ \\  / ░\n░░  \\/  ░", tags:["skull","death"] },
     { cat:"ASCII Art", name:"Trophy",       art:"   ___\n  |   |\n  |   |\n  |___|\n   | |\n  _|_|_", tags:["trophy","award"] },
 
-    // ── Dividers ──────────────────────────────────────────────────────────────
+    // -- Dividers --------------------------------------------------------------
     { cat:"Dividers", name:"Simple line",   art:"─────────",     tags:["line","separator","rule"] },
     { cat:"Dividers", name:"Double line",   art:"═════════",     tags:["double","line"] },
     { cat:"Dividers", name:"Wave line",     art:"～～～～～",    tags:["wave","line"] },
@@ -107,7 +107,7 @@ const ART_DATA = [
     { cat:"Dividers", name:"Bullet list",   art:"• Item 1\n• Item 2\n• Item 3", tags:["list","bullets"] },
     { cat:"Dividers", name:"Arrow list",    art:"→ Item 1\n→ Item 2\n→ Item 3", tags:["list","arrows"] },
 
-    // ── Weather ───────────────────────────────────────────────────────────────
+    // -- Weather ---------------------------------------------------------------
     { cat:"Weather", name:"Sun",            art:"☀",             tags:["sun","hot","sunny"] },
     { cat:"Weather", name:"Cloud",          art:"☁",             tags:["cloud","cloudy"] },
     { cat:"Weather", name:"Rain",           art:"🌧",            tags:["rain","rainy"] },
@@ -117,14 +117,14 @@ const ART_DATA = [
     { cat:"Weather", name:"Rainbow",        art:"🌈",            tags:["rainbow","colorful"] },
     { cat:"Weather", name:"Moon",           art:"🌙",            tags:["moon","night","crescent"] },
 
-    // ── Food ──────────────────────────────────────────────────────────────────
+    // -- Food ------------------------------------------------------------------
     { cat:"Food", name:"Coffee",            art:"c[_]",          tags:["coffee","drink","cup"] },
     { cat:"Food", name:"Pizza",             art:"🍕",            tags:["pizza","food"] },
     { cat:"Food", name:"Cookie",            art:"🍪",            tags:["cookie","food","snack"] },
     { cat:"Food", name:"Birthday cake",     art:"🎂",            tags:["cake","birthday","party"] },
 ];
 
-// ── Build category list ───────────────────────────────────────────────────────
+// -- Build category list -------------------------------------------------------
 const CATEGORIES = [...new Set(ART_DATA.map(a => a.cat))];
 
 const catSelect = document.getElementById("taCat");
@@ -134,7 +134,7 @@ CATEGORIES.forEach(cat => {
     catSelect.appendChild(opt);
 });
 
-// ── Render ────────────────────────────────────────────────────────────────────
+// -- Render --------------------------------------------------------------------
 const searchEl  = document.getElementById("taSearch");
 const maxLenEl  = document.getElementById("taMaxLen");
 const grid      = document.getElementById("taGrid");

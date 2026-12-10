@@ -6,7 +6,7 @@
 (function () {
     'use strict';
 
-    // ── DOM refs ──────────────────────────────────────────────────────────────
+    // -- DOM refs --------------------------------------------------------------
     const tabWebcam     = document.getElementById('tab-webcam');
     const tabUpload     = document.getElementById('tab-upload');
     const panelWebcam   = document.getElementById('panel-webcam');
@@ -31,13 +31,13 @@
     const resultActions = document.getElementById('resultActions');
     const qrsMessage    = document.getElementById('qrsMessage');
 
-    // ── State ─────────────────────────────────────────────────────────────────
+    // -- State -----------------------------------------------------------------
     let stream          = null;
     let animFrameId     = null;
     let lastResult      = null;    // debounce — avoid re-rendering same result
     let scanningActive  = false;
 
-    // ── Utility: classify QR content type ────────────────────────────────────
+    // -- Utility: classify QR content type ------------------------------------
     function classifyContent(text) {
         const trimmed = text.trim();
         if (/^https?:\/\//i.test(trimmed))             return 'url';
@@ -48,7 +48,7 @@
         return 'text';
     }
 
-    // ── Utility: build the result display HTML ────────────────────────────────
+    // -- Utility: build the result display HTML --------------------------------
     function buildResultHTML(text) {
         const type = classifyContent(text);
         const badgeLabels = { url: 'URL', email: 'Email', phone: 'Phone', text: 'Text' };
@@ -77,7 +77,7 @@
         return contentHTML;
     }
 
-    // ── Utility: build action buttons ─────────────────────────────────────────
+    // -- Utility: build action buttons -----------------------------------------
     function buildActions(text) {
         const type = classifyContent(text);
         resultActions.innerHTML = '';
@@ -134,7 +134,7 @@
         }
     }
 
-    // ── Utility: show result ──────────────────────────────────────────────────
+    // -- Utility: show result --------------------------------------------------
     function showResult(text) {
         if (text === lastResult) return; // no-op if same QR already shown
         lastResult = text;
@@ -153,7 +153,7 @@
         }
     }
 
-    // ── Utility: show message banner ──────────────────────────────────────────
+    // -- Utility: show message banner ------------------------------------------
     function showMessage(text, type = 'info') {
         qrsMessage.textContent = text;
         qrsMessage.className = `qrs-message ${type}`;
@@ -165,7 +165,7 @@
         qrsMessage.className = 'qrs-message';
     }
 
-    // ── Utility: HTML escape ──────────────────────────────────────────────────
+    // -- Utility: HTML escape --------------------------------------------------
     function escapeHTML(str) {
         return str
             .replace(/&/g, '&amp;')
@@ -175,7 +175,7 @@
             .replace(/'/g, '&#39;');
     }
 
-    // ── Tab switching ─────────────────────────────────────────────────────────
+    // -- Tab switching ---------------------------------------------------------
     function switchTab(tab) {
         if (tab === 'webcam') {
             tabWebcam.classList.add('active');
@@ -204,7 +204,7 @@
         hideMessage();
     }
 
-    // ── Camera enumeration & selection ───────────────────────────────────────
+    // -- Camera enumeration & selection ---------------------------------------
     async function enumerateCameras() {
         try {
             const devices = await navigator.mediaDevices.enumerateDevices();
@@ -233,7 +233,7 @@
         }
     });
 
-    // ── Camera start / stop ───────────────────────────────────────────────────
+    // -- Camera start / stop ---------------------------------------------------
     async function startCamera() {
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
             showMessage('Camera access is not supported in this browser.', 'error');
@@ -305,7 +305,7 @@
     startCamBtn.addEventListener('click', startCamera);
     stopCamBtn.addEventListener('click', stopCamera);
 
-    // ── Real-time scan loop ───────────────────────────────────────────────────
+    // -- Real-time scan loop ---------------------------------------------------
     function scanFrame() {
         if (!scanningActive) return;
 
@@ -333,7 +333,7 @@
         animFrameId = requestAnimationFrame(scanFrame);
     }
 
-    // ── Upload: drag-and-drop & file input ────────────────────────────────────
+    // -- Upload: drag-and-drop & file input ------------------------------------
     uploadDrop.addEventListener('dragover', (e) => {
         e.preventDefault();
         uploadDrop.classList.add('dragover');
@@ -401,7 +401,7 @@
         reader.readAsDataURL(file);
     }
 
-    // ── Clean up on page unload ───────────────────────────────────────────────
+    // -- Clean up on page unload -----------------------------------------------
     window.addEventListener('beforeunload', stopCamera);
 
 })();

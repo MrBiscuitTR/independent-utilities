@@ -20,7 +20,7 @@
 
 "use strict";
 
-// ── External API endpoints ──────────────────────────────────────────────────
+// -- External API endpoints --------------------------------------------------
 const RDAP_BOOTSTRAP_IP4 = "https://data.iana.org/rdap/ipv4.json";
 const RDAP_BOOTSTRAP_IP6 = "https://data.iana.org/rdap/ipv6.json";
 const RDAP_BOOTSTRAP_ASN = "https://data.iana.org/rdap/asn.json";
@@ -34,12 +34,12 @@ const RIR_BASES = {
     afrinic: "https://rdap.afrinic.net/rdap",
 };
 
-// ── DOM ─────────────────────────────────────────────────────────────────────
+// -- DOM ---------------------------------------------------------------------
 const whoisInput  = document.getElementById("whoisInput");
 const whoisBtn    = document.getElementById("whoisBtn");
 const whoisResult = document.getElementById("whoisResult");
 
-// ── Helpers ──────────────────────────────────────────────────────────────────
+// -- Helpers ------------------------------------------------------------------
 function esc(s) {
     return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
@@ -61,7 +61,7 @@ function isDomain(s) {
     return !isIPv4(s) && !isIPv6(s) && !isASN(s) && /^[a-zA-Z0-9][a-zA-Z0-9\-\.]+\.[a-zA-Z]{2,}$/.test(s);
 }
 
-// ── Resolve domain → IP via Cloudflare DoH ───────────────────────────────────
+// -- Resolve domain → IP via Cloudflare DoH -----------------------------------
 const DOH_FOR_DOMAIN = "https://cloudflare-dns.com/dns-query";
 
 async function resolveToIP(domain) {
@@ -89,14 +89,14 @@ async function resolveToIP(domain) {
     throw new Error(`Could not resolve "${domain}" to an IP address.`);
 }
 
-// ── RDAP fetch with timeout ───────────────────────────────────────────────────
+// -- RDAP fetch with timeout ---------------------------------------------------
 async function rdapFetch(url) {
     const resp = await fetch(url, { signal: AbortSignal.timeout(10000) });
     if (!resp.ok) throw new Error(`HTTP ${resp.status} from ${url}`);
     return resp.json();
 }
 
-// ── Bootstrap lookup (IANA RDAP bootstrap to find correct RIR) ───────────────
+// -- Bootstrap lookup (IANA RDAP bootstrap to find correct RIR) ---------------
 async function getBootstrapUrl(type, query) {
     const bootstrapUrl = type === "asn" ? RDAP_BOOTSTRAP_ASN
         : type === "ipv6" ? RDAP_BOOTSTRAP_IP6
@@ -141,7 +141,7 @@ function ipMatchesCidr(ip, prefix, bits) {
     } catch(_) { return false; }
 }
 
-// ── RDAP data renderers ───────────────────────────────────────────────────────
+// -- RDAP data renderers -------------------------------------------------------
 function renderKV(rows) {
     const trs = rows.filter(([,v]) => v !== null && v !== undefined && v !== "")
         .map(([k, v]) => `<tr><td class="wh-key">${esc(k)}</td><td class="wh-val">${esc(v)}</td></tr>`)
@@ -201,7 +201,7 @@ function renderRemarks(remarks) {
     return lines.length ? `<div class="wh-remarks">${lines.join("")}</div>` : "";
 }
 
-// ── IP / IPv6 WHOIS ───────────────────────────────────────────────────────────
+// -- IP / IPv6 WHOIS -----------------------------------------------------------
 async function lookupIP(ip, ctx) {
     // ctx = optional { resolvedFrom: domain, allIPs: [ip,...] }
     if (!ctx) loading();
@@ -263,7 +263,7 @@ async function lookupIP(ip, ctx) {
     }
 }
 
-// ── ASN WHOIS ─────────────────────────────────────────────────────────────────
+// -- ASN WHOIS -----------------------------------------------------------------
 async function lookupASN(input) {
     loading();
     const asn = parseInt(input.replace(/^AS/i, ""), 10);
@@ -300,7 +300,7 @@ async function lookupASN(input) {
     }
 }
 
-// ── Main dispatch ─────────────────────────────────────────────────────────────
+// -- Main dispatch -------------------------------------------------------------
 async function doLookup() {
     let raw = whoisInput.value.trim();
     // Strip scheme/path if user pasted a URL

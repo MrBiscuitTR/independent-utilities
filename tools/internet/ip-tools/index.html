@@ -21,7 +21,7 @@
 
     <main class="tool-main ipt-main">
 
-        <!-- ── Tool selector ───────────────────────────────────────────── -->
+        <!-- -- Tool selector --------------------------------------------- -->
         <div class="tool-tabs" id="toolTabs">
             <button class="ttab active" data-tool="ip-dec">IP ↔ Decimal</button>
             <button class="ttab" data-tool="v4-v6">IPv4 ↔ IPv6</button>
@@ -32,7 +32,7 @@
             <button class="ttab" data-tool="mac-gen">MAC Generator</button>
         </div>
 
-        <!-- ── IP ↔ Decimal ─────────────────────────────────────────────── -->
+        <!-- -- IP ↔ Decimal ----------------------------------------------- -->
         <div class="tool-panel active" id="panel-ip-dec">
             <div class="conv-row">
                 <div class="conv-col">
@@ -62,7 +62,7 @@
             <div id="ipDecError" class="conv-error hidden"></div>
         </div>
 
-        <!-- ── IPv4 ↔ IPv6 ──────────────────────────────────────────────── -->
+        <!-- -- IPv4 ↔ IPv6 ------------------------------------------------ -->
         <div class="tool-panel" id="panel-v4-v6">
             <div class="conv-row">
                 <div class="conv-col">
@@ -93,7 +93,7 @@
             <div id="v4v6Error" class="conv-error hidden"></div>
         </div>
 
-        <!-- ── IPv6 Compress / Expand ───────────────────────────────────── -->
+        <!-- -- IPv6 Compress / Expand ------------------------------------- -->
         <div class="tool-panel" id="panel-v6-compress">
             <div class="conv-row">
                 <div class="conv-col">
@@ -113,7 +113,7 @@
             </div>
         </div>
 
-        <!-- ── IPv6 CIDR ↔ Range ─────────────────────────────────────────── -->
+        <!-- -- IPv6 CIDR ↔ Range ------------------------------------------- -->
         <div class="tool-panel" id="panel-cidr-range">
             <div class="panel-section">
                 <h3 class="section-heading">CIDR → Range</h3>
@@ -147,7 +147,7 @@
         </div>
 
 
-        <!-- ── IPv6 Compatibility Checker ─────────────────────────── -->
+        <!-- -- IPv6 Compatibility Checker --------------------------- -->
         <div class="tool-panel" id="panel-v6-compat">
             <p class="panel-desc">Check if a domain has AAAA records (supports IPv6). Resolves via DNS-over-HTTPS.</p>
             <div class="conv-row">
@@ -164,7 +164,7 @@
             <div id="v6compatResult" class="result-block hidden"></div>
         </div>
 
-        <!-- ── Local IPv6 Generator ───────────────────────────────── -->
+        <!-- -- Local IPv6 Generator --------------------------------- -->
         <div class="tool-panel" id="panel-v6-gen">
             <p class="panel-desc">Generate ULA (Unique Local Address, fc00::/7) IPv6 addresses for private/local networks. Compliant with RFC 4193.</p>
             <div class="conv-row">
@@ -188,7 +188,7 @@
             <div id="v6genResult" class="result-block hidden"></div>
         </div>
 
-        <!-- ── MAC Address Generator ──────────────────────────────── -->
+        <!-- -- MAC Address Generator -------------------------------- -->
         <div class="tool-panel" id="panel-mac-gen">
             <p class="panel-desc">Generate random MAC addresses. Optionally specify an OUI prefix. Supports colon, dash, and dot notation.</p>
             <div class="conv-row">

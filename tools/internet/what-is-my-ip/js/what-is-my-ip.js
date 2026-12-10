@@ -54,7 +54,7 @@ function esc(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-// ── Load IPs — only ever reached from a click ───────────────────────────────
+// -- Load IPs — only ever reached from a click -------------------------------
 async function loadIPs() {
     showBtn.disabled = true;
     showBtn.textContent = "Looking up…";
@@ -123,7 +123,7 @@ function render(v4, v6) {
     lookupBtn.disabled = !currentIp;
 }
 
-// ── Copy buttons ─────────────────────────────────────────────────────────────
+// -- Copy buttons -------------------------------------------------------------
 document.querySelectorAll(".copy-btn").forEach(btn => {
     btn.addEventListener("click", () => {
         const val = document.getElementById(btn.dataset.target).textContent;
@@ -136,14 +136,14 @@ document.querySelectorAll(".copy-btn").forEach(btn => {
     });
 });
 
-// ── Country flag emoji ───────────────────────────────────────────────────────
+// -- Country flag emoji -------------------------------------------------------
 function flagEmoji(cc) {
     if (!cc || cc.length !== 2) return "";
     // Regional indicator letters: 'A'=U+1F1E6 … 'Z'=U+1F1FF
     return [...cc.toUpperCase()].map(c => String.fromCodePoint(0x1F1E6 - 65 + c.charCodeAt(0))).join("");
 }
 
-// ── Location lookup — a second, separate click ──────────────────────────────
+// -- Location lookup — a second, separate click ------------------------------
 lookupBtn.addEventListener("click", async () => {
     if (!currentIp) return;
 
@@ -194,7 +194,7 @@ function renderLocation(d, provider) {
         '<p class="net-source">Answered by <code>' + esc(provider.host) + "</code>.</p>";
 }
 
-// ── Wiring. There is deliberately no loadIPs() call here: the page must make
-//    no network request until the user asks for one. ─────────────────────────
+// -- Wiring. There is deliberately no loadIPs() call here: the page must make
+//    no network request until the user asks for one. -------------------------
 showBtn.addEventListener("click", loadIPs);
 lookupBtn.disabled = true;

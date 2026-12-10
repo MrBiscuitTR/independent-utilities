@@ -166,13 +166,13 @@ function escHtml(s) {
     return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
 
-// ── Guide toggle ──────────────────────────────────────────────────────────────
+// -- Guide toggle --------------------------------------------------------------
 document.getElementById("smtpGuideToggle").addEventListener("click", () => {
     document.getElementById("smtpGuideBody").classList.toggle("open");
     document.querySelector(".smtp-guide-arrow").classList.toggle("open");
 });
 
-// ── Wiring ────────────────────────────────────────────────────────────────────
+// -- Wiring --------------------------------------------------------------------
 document.getElementById("testBtn").addEventListener("click", runTest);
 document.getElementById("smtpHost").addEventListener("keydown", e => {
     if (e.key === "Enter") runTest();

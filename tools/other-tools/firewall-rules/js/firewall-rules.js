@@ -7,7 +7,7 @@
 let ruleCount = 0;
 let activeTab = "nft";
 
-// ── Tab switching ─────────────────────────────────────────────────────────────
+// -- Tab switching -------------------------------------------------------------
 document.getElementById("fwTabs").addEventListener("click", e => {
     const btn = e.target.closest(".fwtab");
     if (!btn) return;
@@ -19,7 +19,7 @@ document.getElementById("fwTabs").addEventListener("click", e => {
     if (outPanel) outPanel.classList.add("active");
 });
 
-// ── Add rule row ──────────────────────────────────────────────────────────────
+// -- Add rule row --------------------------------------------------------------
 function addRule() {
     ruleCount++;
     const id = `fwrule_${ruleCount}`;
@@ -92,7 +92,7 @@ function removeRule(id) {
     }
 }
 
-// ── Generate ──────────────────────────────────────────────────────────────────
+// -- Generate ------------------------------------------------------------------
 function generate() {
     const polInput   = document.getElementById("polInput").value;
     const polOutput  = document.getElementById("polOutput").value;
@@ -129,7 +129,7 @@ function generate() {
     outputSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
-// ── nftables builder ──────────────────────────────────────────────────────────
+// -- nftables builder ----------------------------------------------------------
 function buildNft(polIn, polOut, polFwd, conntrack, loopback, icmp, ipv6, rules) {
     const family = ipv6 ? "inet" : "ip";
     const lines = [
@@ -218,7 +218,7 @@ function buildNftRule(r) {
     return parts.join(" ");
 }
 
-// ── iptables builder ──────────────────────────────────────────────────────────
+// -- iptables builder ----------------------------------------------------------
 function buildIpt(polIn, polOut, polFwd, conntrack, loopback, icmp, ipv6, rules) {
     const pol = v => v.toUpperCase();
     const lines = [
@@ -334,7 +334,7 @@ function buildIptRule(r, ipv6 = false) {
     return parts.join(" ");
 }
 
-// ── Copy buttons ──────────────────────────────────────────────────────────────
+// -- Copy buttons --------------------------------------------------------------
 document.querySelectorAll(".fw-copy-btn").forEach(btn => {
     btn.addEventListener("click", () => {
         const target = document.getElementById(btn.dataset.target);
@@ -347,7 +347,7 @@ document.querySelectorAll(".fw-copy-btn").forEach(btn => {
     });
 });
 
-// ── Guide toggle ──────────────────────────────────────────────────────────────
+// -- Guide toggle --------------------------------------------------------------
 document.getElementById("fwGuideToggle").addEventListener("click", () => {
     const body  = document.getElementById("fwGuideBody");
     const arrow = document.querySelector(".fw-guide-arrow");
@@ -355,7 +355,7 @@ document.getElementById("fwGuideToggle").addEventListener("click", () => {
     arrow.classList.toggle("open");
 });
 
-// ── Tooltip ───────────────────────────────────────────────────────────────────
+// -- Tooltip -------------------------------------------------------------------
 const tooltip = document.getElementById("fwTooltip");
 
 document.addEventListener("mouseover", e => {
@@ -394,7 +394,7 @@ document.addEventListener("click", e => {
     }
 });
 
-// ── Init ──────────────────────────────────────────────────────────────────────
+// -- Init ----------------------------------------------------------------------
 document.getElementById("addRuleBtn").addEventListener("click", addRule);
 document.getElementById("generateBtn").addEventListener("click", generate);
 

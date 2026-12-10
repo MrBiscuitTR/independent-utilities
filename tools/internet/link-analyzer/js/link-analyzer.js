@@ -1,11 +1,11 @@
 /* link-analyzer.js */
 "use strict";
 
-// ── API endpoint ─────────────────────────────────────────────────────────────
+// -- API endpoint -------------------------------------------------------------
 const API_BASE          = "http://localhost:5501";
 const API_LINK_ANALYZER = `${API_BASE}/api/link-analyzer`;
 
-// ── DOM refs ─────────────────────────────────────────────────────────────────
+// -- DOM refs -----------------------------------------------------------------
 const urlInput         = document.getElementById("urlInput");
 const maxLinksInput    = document.getElementById("maxLinks");
 const analyzeBtn       = document.getElementById("analyzeBtn");
@@ -21,12 +21,12 @@ const countAll         = document.getElementById("countAll");
 const countInternal    = document.getElementById("countInternal");
 const countExternal    = document.getElementById("countExternal");
 
-// ── State ─────────────────────────────────────────────────────────────────────
+// -- State ---------------------------------------------------------------------
 let allLinks    = [];
 let currentFilter = "all";
 let sitemapContent = "";
 
-// ── Tab switching ─────────────────────────────────────────────────────────────
+// -- Tab switching -------------------------------------------------------------
 document.querySelectorAll(".la-tab").forEach(tab => {
     tab.addEventListener("click", () => {
         document.querySelectorAll(".la-tab").forEach(t => t.classList.remove("active"));
@@ -36,7 +36,7 @@ document.querySelectorAll(".la-tab").forEach(tab => {
     });
 });
 
-// ── Filter buttons ────────────────────────────────────────────────────────────
+// -- Filter buttons ------------------------------------------------------------
 document.querySelectorAll(".la-filter").forEach(btn => {
     btn.addEventListener("click", () => {
         document.querySelectorAll(".la-filter").forEach(b => b.classList.remove("active"));
@@ -46,7 +46,7 @@ document.querySelectorAll(".la-filter").forEach(btn => {
     });
 });
 
-// ── Analyze ───────────────────────────────────────────────────────────────────
+// -- Analyze -------------------------------------------------------------------
 analyzeBtn.addEventListener("click", runAnalysis);
 urlInput.addEventListener("keydown", e => { if (e.key === "Enter") runAnalysis(); });
 
@@ -159,7 +159,7 @@ function renderLinksTable(links, filter) {
     `).join("");
 }
 
-// ── Export CSV ────────────────────────────────────────────────────────────────
+// -- Export CSV ----------------------------------------------------------------
 exportCsvBtn.addEventListener("click", () => {
     if (!allLinks.length) return;
     const filtered = currentFilter === "all" ? allLinks : allLinks.filter(l => l.type === currentFilter);
@@ -169,13 +169,13 @@ exportCsvBtn.addEventListener("click", () => {
     downloadBlob(csv, "text/csv", "links.csv");
 });
 
-// ── Download Sitemap ──────────────────────────────────────────────────────────
+// -- Download Sitemap ----------------------------------------------------------
 downloadSitemapBtn.addEventListener("click", () => {
     if (!sitemapContent) return;
     downloadBlob(sitemapContent, "application/xml", "sitemap.xml");
 });
 
-// ── Helpers ───────────────────────────────────────────────────────────────────
+// -- Helpers -------------------------------------------------------------------
 function escHtml(str) {
     return String(str)
         .replace(/&/g, "&amp;")

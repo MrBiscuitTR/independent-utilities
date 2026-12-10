@@ -6,7 +6,7 @@
     padding: 1.5rem 1rem 2rem;
 }
 
-/* ── Mode tabs ─────────────────────────────────────────────────────── */
+/* -- Mode tabs ------------------------------------------------------- */
 .mode-tabs {
     display: flex;
     flex-wrap: wrap;
@@ -46,7 +46,7 @@
     margin: 0 0 1.25rem;
 }
 
-/* ── Drop zone ─────────────────────────────────────────────────────── */
+/* -- Drop zone ------------------------------------------------------- */
 .drop-zone {
     display: flex;
     flex-direction: column;
@@ -93,7 +93,7 @@
     color: var(--color-text-muted);
 }
 
-/* ── Upload preview ────────────────────────────────────────────────── */
+/* -- Upload preview -------------------------------------------------- */
 .upload-preview {
     margin-top: 1rem;
     padding: 1rem;
@@ -170,7 +170,7 @@
     text-overflow: ellipsis;
 }
 
-/* ── Settings panels ───────────────────────────────────────────────── */
+/* -- Settings panels ------------------------------------------------- */
 .settings-panel {
     margin-top: 1rem;
     padding: 1rem;
@@ -248,7 +248,7 @@
     cursor: pointer;
 }
 
-/* ── Process button ────────────────────────────────────────────────── */
+/* -- Process button -------------------------------------------------- */
 .process-row {
     margin-top: 1.25rem;
     text-align: center;
@@ -265,7 +265,7 @@
     cursor: not-allowed;
 }
 
-/* ── Meme preview ──────────────────────────────────────────────────── */
+/* -- Meme preview ---------------------------------------------------- */
 .meme-preview-area {
     position: relative;
     margin-top: 1.25rem;
@@ -312,7 +312,7 @@
     background: rgba(74, 144, 226, 0.2);
 }
 
-/* ── Editor tools ──────────────────────────────────────────────────── */
+/* -- Editor tools ---------------------------------------------------- */
 .editor-tools {
     display: flex;
     flex-wrap: wrap;
@@ -338,7 +338,7 @@
     max-width: 300px;
 }
 
-/* ── Results ───────────────────────────────────────────────────────── */
+/* -- Results --------------------------------------------------------- */
 .results-section {
     margin-top: 1.5rem;
     padding: 1rem;
@@ -453,12 +453,12 @@
     font-weight: 700;
 }
 
-/* ── SVG result special styling ────────────────────────────────────── */
+/* -- SVG result special styling -------------------------------------- */
 .result-preview.svg-preview {
     background: repeating-conic-gradient(#ddd 0% 25%, #fff 0% 50%) 50% / 16px 16px;
 }
 
-/* ── Small buttons ─────────────────────────────────────────────────── */
+/* -- Small buttons --------------------------------------------------- */
 .sm-btn {
     padding: 0.35rem 0.75rem;
     font-size: 0.82rem;
@@ -474,7 +474,7 @@
     background: var(--color-border, #e0e0e0);
 }
 
-/* ── Loading state ─────────────────────────────────────────────────── */
+/* -- Loading state --------------------------------------------------- */
 .processing {
     position: relative;
     pointer-events: none;
@@ -503,7 +503,7 @@
     animation: spin 0.8s linear infinite;
 }
 
-/* ── Responsive ────────────────────────────────────────────────────── */
+/* -- Responsive ------------------------------------------------------ */
 @media (max-width: 640px) {
     .mode-tabs {
         gap: 0.25rem;
@@ -543,7 +543,7 @@
     }
 }
 
-/* ── Preview area (shared for meme, watermark, blur) ─────────────── */
+/* -- Preview area (shared for meme, watermark, blur) --------------- */
 .preview-area {
     margin-top: 1.25rem;
     background: var(--color-surface, #fff);
@@ -586,7 +586,7 @@
     display: block;
 }
 
-/* ── Meme text handles ─────────────────────────────────────────────── */
+/* -- Meme text handles ----------------------------------------------- */
 #meme-handles {
     position: absolute;
     inset: 0;
@@ -639,7 +639,7 @@
     display: flex;
 }
 
-/* ── Watermark handles ─────────────────────────────────────────────── */
+/* -- Watermark handles ----------------------------------------------- */
 #watermark-handles {
     position: absolute;
     inset: 0;
@@ -687,7 +687,7 @@
     display: flex;
 }
 
-/* ── Blur overlay ──────────────────────────────────────────────────── */
+/* -- Blur overlay ---------------------------------------------------- */
 #blur-overlay {
     position: absolute;
     inset: 0;
@@ -727,7 +727,7 @@
     display: flex;
 }
 
-/* ── Meme text field rows ──────────────────────────────────────────── */
+/* -- Meme text field rows -------------------------------------------- */
 .meme-text-row {
     display: flex;
     align-items: center;
@@ -760,7 +760,7 @@
     background: #c0392b;
 }
 
-/* ── HTML input textarea ───────────────────────────────────────────── */
+/* -- HTML input textarea --------------------------------------------- */
 .html-input {
     width: 100%;
     min-height: 200px;
@@ -773,7 +773,7 @@
     resize: vertical;
 }
 
-/* ── Python helper ─────────────────────────────────────────────────── */
+/* -- Python helper --------------------------------------------------- */
 .python-ops-list {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -814,13 +814,13 @@
     max-height: 400px;
 }
 
-/* ── SVG preview fix ───────────────────────────────────────────────── */
+/* -- SVG preview fix ------------------------------------------------- */
 .result-preview.svg-preview svg {
     width: 100%;
     height: 100%;
 }
 
-/* ── Editor toolbar ───────────────────────────────────────────────── */
+/* -- Editor toolbar ------------------------------------------------- */
 .editor-toolbar {
     display: flex;
     flex-wrap: wrap;
@@ -887,7 +887,7 @@
     flex: 0 0 auto;
 }
 
-/* ── Editor layers panel ──────────────────────────────────────────── */
+/* -- Editor layers panel -------------------------------------------- */
 .editor-layers-panel {
     margin-top: 0.75rem;
     border: 1px solid var(--color-border, #ddd);
@@ -976,7 +976,7 @@
     color: #fff;
 }
 
-/* ── Editor layer handles (image overlays) ────────────────────────── */
+/* -- Editor layer handles (image overlays) -------------------------- */
 #editor-layers-container {
     position: absolute;
     inset: 0;
@@ -1062,7 +1062,7 @@
     display: flex;
 }
 
-/* ── Metadata display ─────────────────────────────────────────────── */
+/* -- Metadata display ----------------------------------------------- */
 .metadata-display {
     margin-top: 1rem;
     padding: 0.75rem;
@@ -1122,7 +1122,7 @@
     text-decoration: line-through;
 }
 
-/* ── Python preview ───────────────────────────────────────────────── */
+/* -- Python preview ------------------------------------------------- */
 .python-ops-list {
     display: flex;
     flex-direction: column;
@@ -1212,7 +1212,7 @@
     background: #000;
 }
 
-/* ── HTML preview ─────────────────────────────────────────────────── */
+/* -- HTML preview --------------------------------------------------- */
 .html-preview-area {
     margin-top: 1rem;
     border: 1px solid var(--color-border, #ddd);
@@ -1240,7 +1240,7 @@
     border-radius: var(--radius-md, 6px);
 }
 
-/* ── Responsive adjustments ───────────────────────────────────────── */
+/* -- Responsive adjustments ----------------------------------------- */
 @media (max-width: 640px) {
     .editor-toolbar {
         flex-direction: column;

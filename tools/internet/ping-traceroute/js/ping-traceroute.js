@@ -4,12 +4,12 @@
 
 "use strict";
 
-// ── External API endpoints ──────────────────────────────────────────────────
+// -- External API endpoints --------------------------------------------------
 const API_BASE       = "http://localhost:5501";
 const API_PING       = `${API_BASE}/api/ping`;
 const API_TRACEROUTE = `${API_BASE}/api/traceroute`;
 
-// ── DOM ──────────────────────────────────────────────────────────────────────
+// -- DOM ----------------------------------------------------------------------
 const hostInput     = document.getElementById("hostInput");
 const modeSelect    = document.getElementById("modeSelect");
 const pingOpts      = document.getElementById("pingOpts");

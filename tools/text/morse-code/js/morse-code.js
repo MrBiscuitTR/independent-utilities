@@ -1,7 +1,7 @@
 /* morse-code.js — pure JS, no dependencies */
 "use strict";
 
-// ── Morse code table ────────────────────────────────────────────────────────
+// -- Morse code table --------------------------------------------------------
 const MORSE = {
     "A":".-",    "B":"-...",  "C":"-.-.",  "D":"-..",   "E":".",
     "F":"..-.",  "G":"--.",   "H":"....",  "I":"..",    "J":".---",
@@ -22,7 +22,7 @@ const MORSE = {
 const REVERSE = {};
 for (const [ch, code] of Object.entries(MORSE)) REVERSE[code] = ch;
 
-// ── DOM ─────────────────────────────────────────────────────────────────────
+// -- DOM ---------------------------------------------------------------------
 const inputEl      = document.getElementById("morseInput");
 const outputEl     = document.getElementById("morseOutput");
 const translateBtn = document.getElementById("translateBtn");
@@ -35,7 +35,7 @@ const refGrid      = document.getElementById("morseRefGrid");
 
 let currentMode = "text-to-morse";
 
-// ── Reference chart ──────────────────────────────────────────────────────────
+// -- Reference chart ----------------------------------------------------------
 function buildRefChart() {
     const entries = [...Object.entries(MORSE)].filter(([ch]) => /[A-Z0-9]/.test(ch));
     refGrid.innerHTML = entries.map(([ch, code]) => `
@@ -46,7 +46,7 @@ function buildRefChart() {
 }
 buildRefChart();
 
-// ── Mode switching ───────────────────────────────────────────────────────────
+// -- Mode switching -----------------------------------------------------------
 modeTabs.forEach(tab => {
     tab.addEventListener("click", () => {
         modeTabs.forEach(t => t.classList.remove("active"));
@@ -67,7 +67,7 @@ modeTabs.forEach(tab => {
     });
 });
 
-// ── Translation ──────────────────────────────────────────────────────────────
+// -- Translation --------------------------------------------------------------
 function textToMorse(text) {
     return text.toUpperCase().split("").map(ch => {
         if (ch === " ") return "/";

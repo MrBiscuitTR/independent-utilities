@@ -29,18 +29,18 @@ const BLACKLISTS = [
     { name: "DroneBL",               host: "dnsbl.dronebl.org",         category: "Malware/Bot",  url: "https://dronebl.org/" },
 ];
 
-// ── Validate IPv4 ─────────────────────────────────────────────────────────────
+// -- Validate IPv4 -------------------------------------------------------------
 function isValidIPv4(ip) {
     return /^(\d{1,3}\.){3}\d{1,3}$/.test(ip) &&
            ip.split(".").every(n => parseInt(n) >= 0 && parseInt(n) <= 255);
 }
 
-// ── Reverse IP for DNSBL lookup ───────────────────────────────────────────────
+// -- Reverse IP for DNSBL lookup -----------------------------------------------
 function reverseIP(ip) {
     return ip.split(".").reverse().join(".");
 }
 
-// ── DoH DNSBL query ───────────────────────────────────────────────────────────
+// -- DoH DNSBL query -----------------------------------------------------------
 async function checkDNSBL(reversedIP, dnsbl) {
     const query = `${reversedIP}.${dnsbl.host}`;
     const url = `${DOH_URL}?name=${encodeURIComponent(query)}&type=A`;
@@ -65,7 +65,7 @@ async function checkDNSBL(reversedIP, dnsbl) {
     }
 }
 
-// ── Build initial table skeleton ──────────────────────────────────────────────
+// -- Build initial table skeleton ----------------------------------------------
 function buildSkeleton(ip) {
     const rows = BLACKLISTS.map((bl, i) => `
         <tr id="bl-row-${i}" class="row-checking">
@@ -96,7 +96,7 @@ function buildSkeleton(ip) {
         </div>`;
 }
 
-// ── Update a row live ─────────────────────────────────────────────────────────
+// -- Update a row live ---------------------------------------------------------
 function updateRow(i, result) {
     const row = document.getElementById(`bl-row-${i}`);
     const codeCell = document.getElementById(`bl-code-${i}`);
@@ -119,7 +119,7 @@ function updateRow(i, result) {
     }
 }
 
-// ── Main check function ───────────────────────────────────────────────────────
+// -- Main check function -------------------------------------------------------
 async function runCheck() {
     const ip = document.getElementById("ipInput").value.trim();
     if (!ip) return;
@@ -162,12 +162,12 @@ async function runCheck() {
     await Promise.allSettled(promises);
 }
 
-// ── Helpers ───────────────────────────────────────────────────────────────────
+// -- Helpers -------------------------------------------------------------------
 function escHtml(s) {
     return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
 
-// ── Wiring ────────────────────────────────────────────────────────────────────
+// -- Wiring --------------------------------------------------------------------
 document.getElementById("checkBtn").addEventListener("click", runCheck);
 document.getElementById("ipInput").addEventListener("keydown", e => {
     if (e.key === "Enter") runCheck();

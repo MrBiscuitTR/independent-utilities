@@ -5,24 +5,24 @@
 
 "use strict";
 
-// ── External API endpoints ──────────────────────────────────────────────────
+// -- External API endpoints --------------------------------------------------
 const API_BASE       = "http://localhost:5501";
 const API_MAC_LOOKUP = `${API_BASE}/api/mac-lookup`;
 
-// ── DOM ──────────────────────────────────────────────────────────────────────
+// -- DOM ----------------------------------------------------------------------
 const macInput     = document.getElementById("macInput");
 const lookupBtn    = document.getElementById("lookupBtn");
 const resultArea   = document.getElementById("resultArea");
 const backendBanner= document.getElementById("backendBanner");
 
-// ── Format MAC for display ────────────────────────────────────────────────────
+// -- Format MAC for display ----------------------------------------------------
 function formatMac(raw) {
     const hex = raw.replace(/[^0-9A-Fa-f]/g, "").toUpperCase();
     const pairs = hex.match(/.{1,2}/g) || [];
     return pairs.join(":").slice(0, 17);
 }
 
-// ── Main lookup ───────────────────────────────────────────────────────────────
+// -- Main lookup ---------------------------------------------------------------
 async function doLookup() {
     const raw = macInput.value.trim();
     if (!raw) { macInput.focus(); return; }

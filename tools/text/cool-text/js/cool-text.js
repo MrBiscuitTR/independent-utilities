@@ -1,7 +1,7 @@
 /* cool-text.js — Unicode stylized text transforms, pure JS */
 "use strict";
 
-// ── Unicode character maps ────────────────────────────────────────────────────
+// -- Unicode character maps ----------------------------------------------------
 // Each map: [normalChar] → unicodeReplacement (letters A-Z, a-z, 0-9)
 
 function makeMap(lowerStart, upperStart, digitStart) {
@@ -172,7 +172,7 @@ function applyPartialMap(str, map) {
     return [...str].map(ch => map[ch] || ch).join("");
 }
 
-// ── Styles list ───────────────────────────────────────────────────────────────
+// -- Styles list ---------------------------------------------------------------
 function buildStyles(input) {
     const styles = [];
 
@@ -199,7 +199,7 @@ function escHtml(str) {
     return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-// ── DOM ───────────────────────────────────────────────────────────────────────
+// -- DOM -----------------------------------------------------------------------
 const ctInput   = document.getElementById("ctInput");
 const ctResults = document.getElementById("ctResults");
 

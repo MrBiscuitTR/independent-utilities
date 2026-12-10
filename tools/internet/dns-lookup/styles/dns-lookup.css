@@ -2,7 +2,7 @@
 
 .dns-main { max-width: 800px; }
 
-/* ── Tabs ──────────────────────────────────────────────────────────────────── */
+/* -- Tabs -------------------------------------------------------------------- */
 .dns-tabs {
     display: flex;
     flex-wrap: wrap;
@@ -34,7 +34,7 @@
     color: var(--color-primary);
 }
 
-/* ── Panels ────────────────────────────────────────────────────────────────── */
+/* -- Panels ------------------------------------------------------------------ */
 .dns-panel { display: none; }
 .dns-panel.active { display: block; }
 
@@ -45,7 +45,7 @@
     line-height: 1.5;
 }
 
-/* ── DoH row ───────────────────────────────────────────────────────────────── */
+/* -- DoH row ----------------------------------------------------------------- */
 .doh-row {
     display: flex;
     align-items: center;
@@ -64,7 +64,7 @@
     color: var(--color-text);
 }
 
-/* ── Input row ─────────────────────────────────────────────────────────────── */
+/* -- Input row --------------------------------------------------------------- */
 .input-row {
     display: flex;
     gap: 0.5rem;
@@ -85,7 +85,7 @@
 }
 .dns-btn-sec:hover { background: #545b62; }
 
-/* ── DKIM row ──────────────────────────────────────────────────────────────── */
+/* -- DKIM row ---------------------------------------------------------------- */
 .dkim-row {
     display: flex;
     align-items: center;
@@ -95,7 +95,7 @@
 }
 .dkim-row.hidden { display: none; }
 
-/* ── Record sections ───────────────────────────────────────────────────────── */
+/* -- Record sections --------------------------------------------------------- */
 .dns-section {
     margin-bottom: 1.2rem;
     background: var(--color-surface);
@@ -183,7 +183,7 @@
     margin: 0;
 }
 
-/* ── DMARC key-value box ───────────────────────────────────────────────────── */
+/* -- DMARC key-value box ----------------------------------------------------- */
 .dns-kv-box {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -233,7 +233,7 @@
     width: 40%;
 }
 
-/* ── Badges ────────────────────────────────────────────────────────────────── */
+/* -- Badges ------------------------------------------------------------------ */
 .dns-badge {
     font-size: 0.72rem;
     font-weight: 700;
@@ -246,7 +246,7 @@
 .dns-badge-warn { background: #fff3cd; color: #856404; }
 .dns-badge-info { background: #cff4fc; color: #0c5460; }
 
-/* ── Health check ──────────────────────────────────────────────────────────── */
+/* -- Health check ------------------------------------------------------------ */
 .health-card {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -290,7 +290,7 @@
     word-break: break-all;
 }
 
-/* ── SPF table ─────────────────────────────────────────────────────────────── */
+/* -- SPF table --------------------------------------------------------------- */
 .spf-table {
     width: 100%;
     border-collapse: collapse;
@@ -335,7 +335,7 @@
 .spf-q-\~ { background: #fff3cd; color: #856404; }
 .spf-q-\? { background: #e2e3e5; color: #383d41; }
 
-/* ── Responsive ─────────────────────────────────────────────────────────────── */
+/* -- Responsive --------------------------------------------------------------- */
 @media (max-width: 600px) {
     .input-row { flex-direction: column; }
     .type-sel  { width: 100%; }

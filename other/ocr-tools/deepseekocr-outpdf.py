@@ -36,7 +36,7 @@ from ollama import generate
 
 _latex2text = _L2T()
 
-# ── Register DejaVu Sans for full Unicode coverage (math symbols, etc.) ──
+# -- Register DejaVu Sans for full Unicode coverage (math symbols, etc.) --
 def _register_unicode_font() -> str:
     """Register DejaVuSans with ReportLab. Returns the font name to use."""
     import os
@@ -64,9 +64,9 @@ def _register_unicode_font() -> str:
 
 UNICODE_FONT = _register_unicode_font()
 
-# ─────────────────────────────────────────────
+# ---------------------------------------------
 # CONFIGURATION
-# ─────────────────────────────────────────────
+# ---------------------------------------------
 MODEL_NAME = "deepseek-ocr:latest"
 KEEPALIVE  = 300          # DO NOT CHANGE
 PDF_ZOOM   = 2.0        # rasterise input PDFs at 2× for accuracy
@@ -74,9 +74,9 @@ PDF_ZOOM   = 2.0        # rasterise input PDFs at 2× for accuracy
 OUTPUT_DIR = Path(__file__).parent / "outputs"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-# ─────────────────────────────────────────────
+# ---------------------------------------------
 # PROMPTS
-# ─────────────────────────────────────────────
+# ---------------------------------------------
 PROMPT_OCR      = "\n<|grounding|>Convert the document to markdown."
 PROMPT_DESCRIBE = "\nDescribe this image in detail. Do not translate terms."
 # Locate / identify prompts are entered interactively by the user.
@@ -86,16 +86,16 @@ PROMPT_DESCRIBE = "\nDescribe this image in detail. Do not translate terms."
 #   Locate <|ref|>11-2 =<|/ref|> in the image.
 #   Identify all objects in the image and output them in bounding boxes.
 
-# ─────────────────────────────────────────────
+# ---------------------------------------------
 # MODES
-# ─────────────────────────────────────────────
+# ---------------------------------------------
 MODE_OCR      = "ocr"       # reconstruct clean PDF from detected layout
 MODE_DESCRIBE = "describe"  # prose description → PDF text
 MODE_OVERLAY  = "overlay"   # keep original image, draw bbox overlays
 
-# ─────────────────────────────────────────────
+# ---------------------------------------------
 # PDF → IMAGES
-# ─────────────────────────────────────────────
+# ---------------------------------------------
 
 def pdf_to_images(pdf_path: Path, zoom: float = PDF_ZOOM) -> List[Image.Image]:
     import fitz
@@ -109,9 +109,9 @@ def pdf_to_images(pdf_path: Path, zoom: float = PDF_ZOOM) -> List[Image.Image]:
     doc.close()
     return images
 
-# ─────────────────────────────────────────────
+# ---------------------------------------------
 # OLLAMA CALL
-# ─────────────────────────────────────────────
+# ---------------------------------------------
 
 def _cap_image(img: Image.Image, max_side: int = 2000) -> Image.Image:
     """Resize so the longest side is at most max_side, preserving aspect ratio."""
@@ -161,9 +161,9 @@ def run_model(img: Image.Image, prompt: str) -> Tuple[str, Image.Image]:
     sys.stdout.flush()
     return full, img
 
-# ─────────────────────────────────────────────
+# ---------------------------------------------
 # PARSER  (bounding-box output)
-# ─────────────────────────────────────────────
+# ---------------------------------------------
 #
 # Output format (one block per detected element):
 #
@@ -205,9 +205,9 @@ def parse_bbox_output(raw: str) -> List[Tuple[Tuple[int,int,int,int], str, str]]
                 results.append(((x1, y1, x2, y2), label, content))
     return results
 
-# ─────────────────────────────────────────────
+# ---------------------------------------------
 # LATEX RENDERING / STRIPPING
-# ─────────────────────────────────────────────
+# ---------------------------------------------
 #
 # Strategy (no external LaTeX install required):
 #
@@ -323,9 +323,9 @@ def strip_latex_to_text(text: str) -> str:
         return re.sub(r"\s{2,}", " ", t).strip()
 
 
-# ─────────────────────────────────────────────
+# ---------------------------------------------
 # MODE 1: OCR RECONSTRUCT — clean white PDF
-# ─────────────────────────────────────────────
+# ---------------------------------------------
 
 def _wrap_lines(c: canvas.Canvas, text: str, font: str,
                 font_size: float, bw: float) -> List[str]:
@@ -475,16 +475,16 @@ def build_ocr_page(c: canvas.Canvas,
                 c.drawText(to)
 
         else:
-            # ── plain text ──
+            # -- plain text --
             _draw_text_block(c, raw, pdf_x, pdf_y_bot, bw, bh)
 
         c.restoreState()
 
     c.showPage()
 
-# ─────────────────────────────────────────────
+# ---------------------------------------------
 # MODE 2: DESCRIBE — prose text into PDF
-# ─────────────────────────────────────────────
+# ---------------------------------------------
 
 def build_describe_page(c: canvas.Canvas, raw_text: str,
                         pdf_w: float, pdf_h: float):
@@ -522,9 +522,9 @@ def build_describe_page(c: canvas.Canvas, raw_text: str,
 
     c.showPage()
 
-# ─────────────────────────────────────────────
+# ---------------------------------------------
 # MODE 3: OVERLAY — original image + bbox boxes
-# ─────────────────────────────────────────────
+# ---------------------------------------------
 
 # Cycle through distinct colours for multiple boxes
 _BOX_COLOURS = [
@@ -595,9 +595,9 @@ def build_overlay_page(c: canvas.Canvas,
     c.drawImage(ImageReader(buf), 0, 0, width=pdf_w, height=pdf_h)
     c.showPage()
 
-# ─────────────────────────────────────────────
+# ---------------------------------------------
 # MAIN
-# ─────────────────────────────────────────────
+# ---------------------------------------------
 
 def choose_mode() -> Tuple[str, str]:
     """

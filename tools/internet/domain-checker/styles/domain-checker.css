@@ -2,7 +2,7 @@
 
 .dc-main { max-width: 780px; }
 
-/* ── Disclaimer ──────────────────────────────────────────────────────────────── */
+/* -- Disclaimer ---------------------------------------------------------------- */
 .dc-disclaimer {
     background: #fff8e1;
     border: 1px solid #f0c040;
@@ -14,7 +14,7 @@
     line-height: 1.5;
 }
 
-/* ── Form card ───────────────────────────────────────────────────────────────── */
+/* -- Form card ----------------------------------------------------------------- */
 .dc-form-card {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -32,7 +32,7 @@
 
 .dc-input-row .tool-input { flex: 1; min-width: 180px; }
 
-/* ── TLD selector ────────────────────────────────────────────────────────────── */
+/* -- TLD selector -------------------------------------------------------------- */
 .dc-tld-section {
     border-top: 1px solid var(--color-border);
     padding-top: 1rem;
@@ -117,7 +117,7 @@
     color: var(--color-primary);
 }
 
-/* ── Error box ───────────────────────────────────────────────────────────────── */
+/* -- Error box ----------------------------------------------------------------- */
 .dc-error {
     background: #fff0f0;
     border: 1px solid #f5c2c2;
@@ -129,7 +129,7 @@
 }
 .dc-error.hidden { display: none; }
 
-/* ── Results ─────────────────────────────────────────────────────────────────── */
+/* -- Results ------------------------------------------------------------------- */
 .dc-results-header {
     display: flex;
     justify-content: space-between;
@@ -166,7 +166,7 @@
     gap: 0.6rem;
 }
 
-/* ── Result cards ────────────────────────────────────────────────────────────── */
+/* -- Result cards -------------------------------------------------------------- */
 .dc-result-card {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -224,7 +224,7 @@
     line-height: 1.4;
 }
 
-/* ── Status dot ──────────────────────────────────────────────────────────────── */
+/* -- Status dot ---------------------------------------------------------------- */
 .dc-dot {
     display: inline-block;
     width: 8px;
@@ -238,7 +238,7 @@
 .dc-dot-unknown   { background: #ffc107; }
 .dc-dot-checking  { background: var(--color-border); }
 
-/* ── Spinner ─────────────────────────────────────────────────────────────────── */
+/* -- Spinner ------------------------------------------------------------------- */
 @keyframes dc-spin {
     to { transform: rotate(360deg); }
 }
@@ -254,10 +254,10 @@
     flex-shrink: 0;
 }
 
-/* ── Hidden util ─────────────────────────────────────────────────────────────── */
+/* -- Hidden util --------------------------------------------------------------- */
 .hidden { display: none !important; }
 
-/* ── Responsive ──────────────────────────────────────────────────────────────── */
+/* -- Responsive ---------------------------------------------------------------- */
 @media (max-width: 480px) {
     .dc-input-row       { flex-direction: column; }
     .dc-results-grid    { grid-template-columns: 1fr 1fr; }

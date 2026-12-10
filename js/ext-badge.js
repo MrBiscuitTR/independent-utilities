@@ -118,7 +118,7 @@
     }
   };
 
-  // ── Resolve the current tool's entry ──────────────────────────────────────
+  // -- Resolve the current tool's entry --------------------------------------
   function currentEntry() {
     var path = location.pathname.replace(/index\.html?$/i, "");
     if (path.charAt(path.length - 1) !== "/") path += "/";
@@ -192,7 +192,7 @@
     wrap.appendChild(panel);
     header.appendChild(wrap);
 
-    // ── Open / close ────────────────────────────────────────────────────────
+    // -- Open / close --------------------------------------------------------
     var hoverCapable = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     var pinned = false;
 

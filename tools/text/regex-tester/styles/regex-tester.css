@@ -7,7 +7,7 @@
     gap: 1.25rem;
 }
 
-/* ── Panels ────────────────────────────────────────────────────────────────── */
+/* -- Panels ------------------------------------------------------------------ */
 .panel {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -15,7 +15,7 @@
     padding: 1.1rem 1.25rem;
 }
 
-/* ── Regex input row ───────────────────────────────────────────────────────── */
+/* -- Regex input row --------------------------------------------------------- */
 .regex-row {
     display: flex;
     align-items: center;
@@ -93,7 +93,7 @@
 
 .regex-error.hidden { display: none; }
 
-/* ── Test string with highlight overlay ───────────────────────────────────── */
+/* -- Test string with highlight overlay ------------------------------------- */
 .test-wrap {
     position: relative;
     margin-top: 0.4rem;
@@ -136,7 +136,7 @@ mark.hl {
     color: transparent;
 }
 
-/* ── Results ───────────────────────────────────────────────────────────────── */
+/* -- Results ----------------------------------------------------------------- */
 .results-header {
     display: flex;
     align-items: center;
@@ -237,7 +237,7 @@ mark.hl {
     word-break: break-all;
 }
 
-/* ── Code snippets ─────────────────────────────────────────────────────────── */
+/* -- Code snippets ----------------------------------------------------------- */
 .snippet-tabs {
     display: flex;
     gap: 0.4rem;
@@ -289,7 +289,7 @@ mark.hl {
 .copy-btn:hover { background: var(--color-primary-dk); }
 .copy-btn.copied { background: #28a745; }
 
-/* ── Collapsible reference panels ─────────────────────────────────────────── */
+/* -- Collapsible reference panels ------------------------------------------- */
 .collapsible-panel {
     padding: 0;
 }

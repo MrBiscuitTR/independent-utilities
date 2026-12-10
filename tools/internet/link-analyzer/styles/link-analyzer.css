@@ -2,7 +2,7 @@
 
 .la-main { max-width: 900px; }
 
-/* ── Offline banner ─────────────────────────────────────────────────────────── */
+/* -- Offline banner ----------------------------------------------------------- */
 .la-offline-banner {
     background: #fff3cd;
     border: 1px solid #ffc107;
@@ -13,7 +13,7 @@
 }
 .la-offline-banner.hidden { display: none; }
 
-/* ── Form card ──────────────────────────────────────────────────────────────── */
+/* -- Form card ---------------------------------------------------------------- */
 .la-form-card {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -47,7 +47,7 @@
     width: 90px;
 }
 
-/* ── Error box ───────────────────────────────────────────────────────────────── */
+/* -- Error box ----------------------------------------------------------------- */
 .la-error {
     background: #fff0f0;
     border: 1px solid #f5c2c2;
@@ -59,7 +59,7 @@
 }
 .la-error.hidden { display: none; }
 
-/* ── Meta bar ────────────────────────────────────────────────────────────────── */
+/* -- Meta bar ------------------------------------------------------------------ */
 .la-meta-bar {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -87,7 +87,7 @@
     word-break: break-all;
 }
 
-/* ── Tabs ────────────────────────────────────────────────────────────────────── */
+/* -- Tabs ---------------------------------------------------------------------- */
 .la-tabs {
     display: flex;
     gap: 0.4rem;
@@ -119,11 +119,11 @@
     color: var(--color-primary);
 }
 
-/* ── Panels ──────────────────────────────────────────────────────────────────── */
+/* -- Panels -------------------------------------------------------------------- */
 .la-panel { display: none; }
 .la-panel.active { display: block; }
 
-/* ── Toolbar ─────────────────────────────────────────────────────────────────── */
+/* -- Toolbar ------------------------------------------------------------------- */
 .la-toolbar {
     display: flex;
     justify-content: space-between;
@@ -182,7 +182,7 @@
     color: #fff;
 }
 
-/* ── Links table ─────────────────────────────────────────────────────────────── */
+/* -- Links table --------------------------------------------------------------- */
 .la-table-wrap {
     overflow-x: auto;
     border-radius: var(--radius-lg);
@@ -246,7 +246,7 @@
     white-space: nowrap;
 }
 
-/* ── Type badges ─────────────────────────────────────────────────────────────── */
+/* -- Type badges --------------------------------------------------------------- */
 .la-badge {
     display: inline-block;
     font-size: 0.72rem;
@@ -268,7 +268,7 @@
     color: #1a4a8a;
 }
 
-/* ── Sitemap panel ───────────────────────────────────────────────────────────── */
+/* -- Sitemap panel ------------------------------------------------------------- */
 .la-sitemap-toolbar {
     display: flex;
     justify-content: space-between;
@@ -301,14 +301,14 @@
 /* hidden util */
 .hidden { display: none !important; }
 
-/* ── Loading state ───────────────────────────────────────────────────────────── */
+/* -- Loading state ------------------------------------------------------------- */
 .la-loading {
     color: var(--color-text-muted);
     font-size: 0.9rem;
     padding: 1rem 0;
 }
 
-/* ── Responsive ──────────────────────────────────────────────────────────────── */
+/* -- Responsive ---------------------------------------------------------------- */
 @media (max-width: 600px) {
     .input-row { flex-direction: column; }
     .la-max-input { width: 100%; }

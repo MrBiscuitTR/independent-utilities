@@ -2,7 +2,7 @@
 
 .bl-main { max-width: 760px; }
 
-/* ── Input ──────────────────────────────────────────────────────────────────── */
+/* -- Input -------------------------------------------------------------------- */
 .bl-input-row {
     display: flex;
     gap: 0.5rem;
@@ -12,10 +12,10 @@
 
 .bl-input-row .tool-input { flex: 1; min-width: 200px; }
 
-/* ── Result section ─────────────────────────────────────────────────────────── */
+/* -- Result section ----------------------------------------------------------- */
 .bl-result.hidden { display: none; }
 
-/* ── Stats bar ──────────────────────────────────────────────────────────────── */
+/* -- Stats bar ---------------------------------------------------------------- */
 .bl-stats {
     display: flex;
     gap: 0.8rem;
@@ -45,7 +45,7 @@
 .bl-stat-error   { background: #fff3cd; color: #856404; }
 .bl-stat-total   { background: #e2e3e5; color: #383d41; }
 
-/* ── Progress bar ───────────────────────────────────────────────────────────── */
+/* -- Progress bar ------------------------------------------------------------- */
 .bl-progress-wrap {
     background: var(--color-border);
     border-radius: 99px;
@@ -62,7 +62,7 @@
     width: 0%;
 }
 
-/* ── Table ──────────────────────────────────────────────────────────────────── */
+/* -- Table -------------------------------------------------------------------- */
 .bl-card {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -97,7 +97,7 @@
 
 .bl-table tr.row-listed { background: #fff8f8; }
 
-/* ── Status cells ───────────────────────────────────────────────────────────── */
+/* -- Status cells ------------------------------------------------------------- */
 .bl-status {
     display: inline-flex;
     align-items: center;
@@ -114,7 +114,7 @@
 .bl-status-error    { background: #fff3cd; color: #856404; }
 .bl-status-checking { background: #e2e3e5; color: #383d41; }
 
-/* ── Category badge ─────────────────────────────────────────────────────────── */
+/* -- Category badge ----------------------------------------------------------- */
 .bl-cat {
     display: inline-block;
     font-size: 0.7rem;
@@ -125,14 +125,14 @@
     color: var(--color-text-muted);
 }
 
-/* ── Listed code ────────────────────────────────────────────────────────────── */
+/* -- Listed code -------------------------------------------------------------- */
 .bl-code {
     font-family: var(--font-mono);
     font-size: 0.78rem;
     color: #721c24;
 }
 
-/* ── Error message ──────────────────────────────────────────────────────────── */
+/* -- Error message ------------------------------------------------------------ */
 .bl-error {
     background: #fff0f0;
     border: 1px solid #f5c2c2;
@@ -143,7 +143,7 @@
     margin-bottom: 1rem;
 }
 
-/* ── Responsive ─────────────────────────────────────────────────────────────── */
+/* -- Responsive --------------------------------------------------------------- */
 @media (max-width: 600px) {
     .bl-table th:nth-child(2),
     .bl-table td:nth-child(2) { display: none; }

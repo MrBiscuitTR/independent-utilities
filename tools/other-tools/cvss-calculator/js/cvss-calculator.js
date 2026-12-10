@@ -12,7 +12,7 @@
 
 const $ = id => document.getElementById(id);
 
-// ── Metric definitions ────────────────────────────────────────────────────────
+// -- Metric definitions --------------------------------------------------------
 // Each value: [code, label, plain-language description]. The first value of an
 // optional (non-base) metric is its "Not Defined" value and is left out of the
 // vector string.
@@ -42,7 +42,7 @@ function modified(metric, extra) {
     };
 }
 
-// ── v3.x ──
+// -- v3.x --
 const V3_BASE = [
     { k: "AV", name: "Attack Vector", sec: "Exploitability",
       desc: "How “remote” the attacker can be. The more remote, the more attackers can reach it and the higher the score.",
@@ -136,7 +136,7 @@ const V3_ENV = [
     ...V3_BASE.map(m => Object.assign(modified(m), { sec: "Modified base metrics" }))
 ];
 
-// ── v2.0 ──
+// -- v2.0 --
 const V2_CIA = (what, partial, complete) => [
     ["N", "None", `No impact on ${what}.`],
     ["P", "Partial", partial],
@@ -237,7 +237,7 @@ const V2_ENV = [
     { k: "AR", name: "Availability Requirement", optional: true, desc: "Importance of availability for the affected asset.", vals: V2_REQ("availability") }
 ];
 
-// ── v4.0 ──
+// -- v4.0 --
 const V4_IMPACT = (sys, what, high, low) => ({
     vals: [
         ["H", "High", high],
@@ -349,7 +349,7 @@ const V4_SUPP = [
       vals: [["X", "Not Defined", "No information."], ["Clear", "Clear", "Informational only, or very low degree of impact."], ["Green", "Green", "Reduced urgency."], ["Amber", "Amber", "Moderate urgency."], ["Red", "Red", "Highest urgency."]] }
 ];
 
-// ── Scoring: v3.x ─────────────────────────────────────────────────────────────
+// -- Scoring: v3.x -------------------------------------------------------------
 const W3 = {
     AV: { N: 0.85, A: 0.62, L: 0.55, P: 0.2 },
     AC: { L: 0.77, H: 0.44 },
@@ -411,7 +411,7 @@ function scoreV3(m, is31) {
     };
 }
 
-// ── Scoring: v2.0 ─────────────────────────────────────────────────────────────
+// -- Scoring: v2.0 -------------------------------------------------------------
 const W2 = {
     AV: { L: 0.395, A: 0.646, N: 1.0 },
     AC: { H: 0.35, M: 0.61, L: 0.71 },
@@ -453,7 +453,7 @@ function scoreV2(m) {
     };
 }
 
-// ── Scoring: v4.0 (official reference implementation) ─────────────────────────
+// -- Scoring: v4.0 (official reference implementation) -------------------------
 function scoreV4(m) {
     const vec = new window.Vector();
     Object.keys(vec.metrics).forEach(k => { if (m[k] !== undefined) vec.metrics[k] = m[k]; });
@@ -477,7 +477,7 @@ function anySet(m, metrics) {
     return metrics.some(d => m[d.k] !== d.vals[0][0]);
 }
 
-// ── Versions ──────────────────────────────────────────────────────────────────
+// -- Versions ------------------------------------------------------------------
 const VERSIONS = {
     "4.0": {
         prefix: "CVSS:4.0",
@@ -543,7 +543,7 @@ function defaults(ver) {
     return m;
 }
 
-// ── Vector string <-> metrics ─────────────────────────────────────────────────
+// -- Vector string <-> metrics -------------------------------------------------
 function toVector(ver, m) {
     const parts = [];
     allMetrics(ver).forEach(d => {
@@ -589,7 +589,7 @@ function parseVector(input) {
     return { ver, metrics: m };
 }
 
-// ── Rendering ─────────────────────────────────────────────────────────────────
+// -- Rendering -----------------------------------------------------------------
 let ver = "3.1";
 let metrics = defaults(ver);
 
@@ -754,7 +754,7 @@ function setVersion(v, m) {
     update();
 }
 
-// ── Events ────────────────────────────────────────────────────────────────────
+// -- Events --------------------------------------------------------------------
 document.querySelectorAll(".cvss-vtab").forEach(b => b.addEventListener("click", () => {
     if (b.dataset.ver === ver) return;
     // Switching between 3.0 and 3.1 keeps every metric — they are identical.
@@ -795,7 +795,7 @@ $("copySummary").addEventListener("click", e => {
     copy(e.currentTarget, `CVSS ${ver} ${r.overallLabel} score ${fmt1(r.overall)} (${severityOf(r.overall)}) — ${$("vectorOut").textContent}`);
 });
 
-// ── Init: vector from the URL hash if present ─────────────────────────────────
+// -- Init: vector from the URL hash if present ---------------------------------
 function loadHash() {
     const h = decodeURIComponent(location.hash.slice(1));
     if (!h) return false;

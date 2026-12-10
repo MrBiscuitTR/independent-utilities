@@ -11,12 +11,12 @@
 
 "use strict";
 
-// ── External API endpoints ──────────────────────────────────────────────────
+// -- External API endpoints --------------------------------------------------
 const BACKEND_HOSTNAME = "http://localhost:5501/api/hostname";
 const DOH_CF = "https://cloudflare-dns.com/dns-query";
 const DOH_GG = "https://dns.google/resolve";
 
-// ── Helpers ──────────────────────────────────────────────────────────────────
+// -- Helpers ------------------------------------------------------------------
 function esc(s) {
     return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 }

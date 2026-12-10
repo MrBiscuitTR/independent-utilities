@@ -80,7 +80,7 @@ const state = {
 };
 let uidSeq = 0;
 
-// ── Key/value row lists (params, headers, url-encoded form) ─────────────────
+// -- Key/value row lists (params, headers, url-encoded form) -----------------
 function addKv(listId, k = "", v = "", phK = "Key", phV = "Value") {
     const row = document.createElement("div");
     row.className = "kv-row";
@@ -106,7 +106,7 @@ document.querySelectorAll(".add-row-btn[data-target]").forEach(b => b.addEventLi
     build();
 }));
 
-// ── Multipart rows ───────────────────────────────────────────────────────────
+// -- Multipart rows -----------------------------------------------------------
 function addPart(name = "", kind = "text", value = "", type = "") {
     const row = document.createElement("div");
     row.className = "mp-row";
@@ -132,14 +132,14 @@ function addPart(name = "", kind = "text", value = "", type = "") {
 }
 $("addPartBtn").addEventListener("click", () => { addPart().querySelector("input").focus(); build(); });
 
-// ── Tabs ─────────────────────────────────────────────────────────────────────
+// -- Tabs ---------------------------------------------------------------------
 document.querySelectorAll(".section-tab").forEach(tab => tab.addEventListener("click", () => showTab(tab.dataset.tab)));
 function showTab(name) {
     document.querySelectorAll(".section-tab").forEach(t => t.classList.toggle("active", t.dataset.tab === name));
     document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("active", p.id === "tab-" + name));
 }
 
-// ── Body / auth type switches ────────────────────────────────────────────────
+// -- Body / auth type switches ------------------------------------------------
 const bodyType = () => document.querySelector('input[name="bodyType"]:checked').value;
 const authType = () => $("authType").value;
 
@@ -184,7 +184,7 @@ document.querySelector(".cb-builder").addEventListener("change", e => {
     build();
 });
 
-// ── Shell / layout ───────────────────────────────────────────────────────────
+// -- Shell / layout -----------------------------------------------------------
 document.querySelectorAll(".cb-shell").forEach(b => b.addEventListener("click", () => {
     state.shell = b.dataset.shell;
     document.querySelectorAll(".cb-shell").forEach(x => {
@@ -352,7 +352,7 @@ $("optCategory").addEventListener("change", () => { showLimit = 25; search(); })
 $("optDeprecated").addEventListener("change", search);
 $("optMore").addEventListener("click", () => { showLimit += 25; search(); });
 
-// ── Selected options ─────────────────────────────────────────────────────────
+// -- Selected options ---------------------------------------------------------
 function addSelected(l, value) {
     const o = BY_LONG[l];
     if (!o) return;
@@ -454,7 +454,7 @@ function build() {
     const used = new Set();
     const add = (l, value, why) => { args.push({ l, value, why }); used.add(l); };
 
-    // ── Method & URL ──
+    // -- Method & URL --
     let method = $("methodSelect").value;
     if (method === "CUSTOM") method = $("methodCustom").value.trim().toUpperCase() || "GET";
     let url = $("urlInput").value.trim();
@@ -473,7 +473,7 @@ function build() {
         url = base + (base.includes("?") ? (/[?&]$/.test(base) ? "" : "&") : "?") + qs + frag;
     }
 
-    // ── Body ──
+    // -- Body --
     const bt = bodyType();
     const userHeaders = kvPairs("headersList");
     const hasHeader = name => userHeaders.some(([k]) => k.trim().toLowerCase() === name.toLowerCase());
@@ -579,7 +579,7 @@ function build() {
         add("globoff", undefined, "Added automatically: the URL contains [ ] or { }, which curl would otherwise treat as a URL pattern");
     }
 
-    // ── Auth ──
+    // -- Auth --
     const user = $("authUser").value, pass = $("authPass").value;
     const cred = () => pass ? `${user}:${pass}` : user;
     if (["basic", "digest", "ntlm"].includes(at) && user) {
@@ -600,7 +600,7 @@ function build() {
         add("user", `${$("awsKey").value || "ACCESS_KEY_ID"}:${$("awsSecret").value || "SECRET_ACCESS_KEY"}`, "AWS access key ID and secret");
     }
 
-    // ── Headers ──
+    // -- Headers --
     userHeaders.forEach(([k, v]) => {
         const name = k.trim();
         // "Name:" with nothing after it removes a header in curl; "Name;" sends it empty.
@@ -610,7 +610,7 @@ function build() {
 
     bodyArgs.forEach(a => { args.push(a); used.add(a.l); });
 
-    // ── Advanced options ──
+    // -- Advanced options --
     const missing = [];
     state.selected.forEach(sel => {
         const o = BY_LONG[sel.l];
@@ -624,7 +624,7 @@ function build() {
     });
     if (missing.length) warn.push({ lvl: "warn", msg: `Fill in a value for ${missing.join(", ")} — left out of the command until then.` });
 
-    // ── Cross-checks ──
+    // -- Cross-checks --
     if (used.has("silent") && !used.has("show-error")) warn.push({ lvl: "tip", msg: "With -s, add -S (--show-error) so real errors are still printed." });
     if (used.has("output") && used.has("remote-name")) warn.push({ lvl: "warn", msg: "Both -o and -O are set; curl uses them for different URLs and the second one will have no URL to save." });
     if (used.has("head") && used.has("show-headers")) warn.push({ lvl: "tip", msg: "--head already shows the headers; -i is not needed." });
@@ -668,7 +668,7 @@ function build() {
     render(args, warn, minV, minWhy, tempBody);
 }
 
-// ── Temporary body file ──────────────────────────────────────────────────────
+// -- Temporary body file ------------------------------------------------------
 // curl reads "@file" bodies byte-for-byte, so writing the body to a UTF-8 file first
 // sidesteps every command-line limitation (Windows code pages, cmd's lack of newlines).
 const TEMP_REF = "@<temporary file>";
@@ -703,7 +703,7 @@ function tempSteps(sh, body) {
     };
 }
 
-// ── Render command / explanation ─────────────────────────────────────────────
+// -- Render command / explanation ---------------------------------------------
 let lastArgv = [];   // the exact argument list curl should receive (used by tests)
 function render(args, warn, minV, minWhy, tempBody) {
     const sh = state.shell, S = SHELLS[sh], q = QUOTE[sh];
@@ -775,7 +775,7 @@ function render(args, warn, minV, minWhy, tempBody) {
     if (temp) temp.post.forEach(([c, t]) => row(c, t));
 }
 
-// ── Copy ─────────────────────────────────────────────────────────────────────
+// -- Copy ---------------------------------------------------------------------
 function copyCommand(e) {
     const btn = e.currentTarget;
     navigator.clipboard.writeText($("cmdOut").textContent).then(() => {

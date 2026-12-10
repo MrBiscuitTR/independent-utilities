@@ -16,7 +16,7 @@
  */
 "use strict";
 
-/* ── Font authoring format ─────────────────────────────────────────────────
+/* -- Font authoring format -------------------------------------------------
    A font is one template string. Each glyph starts with a line "@" + the
    character, and the lines after it are that glyph's rows, in order:
 
@@ -82,7 +82,7 @@ function shadowLines(lines, ink, shadowChar) {
     });
 }
 
-/* ── STANDARD ──────────────────────────────────────────────────────────────
+/* -- STANDARD --------------------------------------------------------------
    Classic FIGlet-style line art. Glyphs carry their own side bearings, so
    this font is joined with no extra separator. */
 const FONT_STANDARD = normalizeFont(parseFont(String.raw`
@@ -456,7 +456,7 @@ __
 
 `)));
 
-/* ── BANNER ────────────────────────────────────────────────────────────────
+/* -- BANNER ----------------------------------------------------------------
    Single-stroke hash letters. Joined with one space between glyphs. */
 const FONT_BANNER = normalizeFont(parseFont(String.raw`
 @A
@@ -802,7 +802,7 @@ const FONT_BANNER = normalizeFont(parseFont(String.raw`
 
 `));
 
-/* ── BLOCK ─────────────────────────────────────────────────────────────────
+/* -- BLOCK -----------------------------------------------------------------
    Double-stroke hash letters — the heavy weight next to BANNER's light one.
    The blank last row is also where SHADOW's drop shadow lands. */
 const FONT_BLOCK = normalizeFont(parseFont(String.raw`
@@ -1149,7 +1149,7 @@ const FONT_BLOCK = normalizeFont(parseFont(String.raw`
 
 `));
 
-/* ── SMALL ─────────────────────────────────────────────────────────────────
+/* -- SMALL -----------------------------------------------------------------
    Four rows instead of six, for when the full-size fonts are too tall to
    paste somewhere. */
 const FONT_SMALL = normalizeFont(parseFont(String.raw`
@@ -1473,9 +1473,9 @@ function renderAsciiArt(text, fontName) {
     return lines.map(l => l.replace(/\s+$/, "")).join("\n");
 }
 
-/* ─────────────────────────────────────────────────────────────────────────
+/* -------------------------------------------------------------------------
    UI
-   ───────────────────────────────────────────────────────────────────────── */
+   ------------------------------------------------------------------------- */
 
 const textInput  = document.getElementById("textInput");
 const fontSelect = document.getElementById("fontSelect");

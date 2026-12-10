@@ -2,7 +2,7 @@
 
 .aa-main { max-width: 860px; }
 
-/* ── Controls ────────────────────────────────────────────────────────────────── */
+/* -- Controls ------------------------------------------------------------------ */
 .aa-controls {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -55,7 +55,7 @@
     width: 160px;
 }
 
-/* ── Preview card ────────────────────────────────────────────────────────────── */
+/* -- Preview card -------------------------------------------------------------- */
 .aa-preview-card {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -105,7 +105,7 @@
     color: #fff;
 }
 
-/* ── Output ──────────────────────────────────────────────────────────────────── */
+/* -- Output -------------------------------------------------------------------- */
 .aa-output {
     margin: 0;
     padding: 1.2rem 1.4rem;
@@ -137,7 +137,7 @@
     justify-content: center;
 }
 
-/* ── Responsive ──────────────────────────────────────────────────────────────── */
+/* -- Responsive ---------------------------------------------------------------- */
 @media (max-width: 600px) {
     .aa-control-row { flex-direction: column; align-items: stretch; }
     .aa-select      { width: 100%; }

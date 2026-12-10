@@ -2,7 +2,7 @@
 
 .ufw-main { max-width: 860px; }
 
-/* ── Sections ──────────────────────────────────────────────────────────────── */
+/* -- Sections ---------------------------------------------------------------- */
 .ufw-section {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -21,7 +21,7 @@
     color: var(--color-text);
 }
 
-/* ── Fields ────────────────────────────────────────────────────────────────── */
+/* -- Fields ------------------------------------------------------------------ */
 .ufw-fields-row {
     display: flex;
     gap: 1rem;
@@ -50,7 +50,7 @@
     padding: 0.55rem 0.6rem;
 }
 
-/* ── Rule rows ─────────────────────────────────────────────────────────────── */
+/* -- Rule rows --------------------------------------------------------------- */
 .ufw-rule-row {
     display: grid;
     grid-template-columns: 80px 90px 80px 1fr 1fr 1fr auto;
@@ -121,7 +121,7 @@
 }
 .ufw-add-btn:hover { background: #d0e3fc; }
 
-/* ── App profiles grid ─────────────────────────────────────────────────────── */
+/* -- App profiles grid ------------------------------------------------------- */
 .ufw-app-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -151,7 +151,7 @@
     background: #fff;
 }
 
-/* ── Options ───────────────────────────────────────────────────────────────── */
+/* -- Options ----------------------------------------------------------------- */
 .ufw-options-grid {
     display: flex;
     flex-direction: column;
@@ -172,7 +172,7 @@
     gap: 0.3rem;
 }
 
-/* ── Generate button ───────────────────────────────────────────────────────── */
+/* -- Generate button --------------------------------------------------------- */
 .ufw-gen-btn {
     width: 100%;
     padding: 0.85rem;
@@ -180,7 +180,7 @@
     margin-bottom: 1rem;
 }
 
-/* ── Output ────────────────────────────────────────────────────────────────── */
+/* -- Output ------------------------------------------------------------------ */
 .ufw-output-section.hidden { display: none; }
 
 .ufw-output-block {
@@ -236,7 +236,7 @@
 .ufw-copy-btn:hover { background: #d0e3fc; }
 .ufw-copy-btn.copied { background: #d4edda; color: #155724; border-color: #c3e6cb; }
 
-/* ── Info tooltips ─────────────────────────────────────────────────────────── */
+/* -- Info tooltips ----------------------------------------------------------- */
 .ufw-info-icon {
     cursor: pointer;
     font-size: 0.82rem;
@@ -262,7 +262,7 @@
 }
 .ufw-tooltip.visible { display: block; }
 
-/* ── Guide ─────────────────────────────────────────────────────────────────── */
+/* -- Guide ------------------------------------------------------------------- */
 .ufw-guide {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
@@ -303,7 +303,7 @@
     font-size: 0.85rem;
 }
 
-/* ── Responsive ─────────────────────────────────────────────────────────────── */
+/* -- Responsive --------------------------------------------------------------- */
 @media (max-width: 700px) {
     .ufw-rule-row {
         grid-template-columns: 1fr 1fr 1fr;

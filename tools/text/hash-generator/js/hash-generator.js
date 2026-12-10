@@ -1,13 +1,13 @@
 // Hash Generator & Tools
-// ─────────────────────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
 // SHA-1, SHA-256, SHA-384, SHA-512 → Web Crypto API (built-in, no deps)
 // MD5, CRC32, RIPEMD-160           → pure-JS implementations below
 // Nothing is sent to any server; all computation runs locally.
-// ─────────────────────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
 
 (function () {
 
-    // ── Algorithm definitions ─────────────────────────────────────────────
+    // -- Algorithm definitions ---------------------------------------------
     // common: always visible. extra: collapsed under "More algorithms".
     const COMMON_ALGOS = [
         { id: 'MD5',     label: 'MD5',     fn: 'md5'    },
@@ -23,7 +23,7 @@
         { id: 'CRC32',      label: 'CRC32',      fn: 'crc32'     },
     ];
 
-    // ── DOM refs ──────────────────────────────────────────────────────────
+    // -- DOM refs ----------------------------------------------------------
     const textInput       = document.getElementById('textInput');
     const fileInput       = document.getElementById('fileInput');
     const fileDrop        = document.getElementById('fileDrop');
@@ -52,7 +52,7 @@
     // Stores all computed hashes keyed by algo id for compare lookups
     const computedHashes = {};
 
-    // ── Mode tabs ─────────────────────────────────────────────────────────
+    // -- Mode tabs ---------------------------------------------------------
     document.querySelectorAll('.mode-tab').forEach(tab => {
         tab.addEventListener('click', () => {
             document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
@@ -70,10 +70,10 @@
         updateCompare();
     });
 
-    // ── Text input ────────────────────────────────────────────────────────
+    // -- Text input --------------------------------------------------------
     textInput.addEventListener('input', run);
 
-    // ── File input — label[for] handles click natively, no extra JS needed
+    // -- File input — label[for] handles click natively, no extra JS needed
     // We only need drag-and-drop and the change event.
     fileInput.addEventListener('change', () => loadFile(fileInput.files[0]));
 
@@ -104,7 +104,7 @@
         reader.readAsArrayBuffer(f);
     }
 
-    // ── Main runner ───────────────────────────────────────────────────────
+    // -- Main runner -------------------------------------------------------
     function run() {
         let buf;
         if (currentMode === 'text') {
@@ -117,7 +117,7 @@
         updateHmac(buf);
     }
 
-    // ── Build a hash table section ────────────────────────────────────────
+    // -- Build a hash table section ----------------------------------------
     function buildTable(container, algos, buf) {
         container.innerHTML = algos.map(a => `
             <div class="hash-row" id="row-${a.id}">
@@ -175,7 +175,7 @@
         }
     }
 
-    // ── HMAC ──────────────────────────────────────────────────────────────
+    // -- HMAC --------------------------------------------------------------
     hmacKey.addEventListener('input',  run);
     hmacAlgo.addEventListener('change', () => {
         hmacAlgoLabel.textContent = 'HMAC-' + hmacAlgo.value;
@@ -207,7 +207,7 @@
         });
     });
 
-    // ── Compare / verify ──────────────────────────────────────────────────
+    // -- Compare / verify --------------------------------------------------
     compareInput.addEventListener('input', updateCompare);
 
     function updateCompare() {
@@ -239,7 +239,7 @@
         }
     }
 
-    // ── Hash / Token Identifier ───────────────────────────────────────────
+    // -- Hash / Token Identifier -------------------------------------------
     identifyInput.addEventListener('input', identify);
 
     function identify() {
@@ -326,7 +326,7 @@
             </div>`).join('');
     }
 
-    // ── JWT Decoder ───────────────────────────────────────────────────────
+    // -- JWT Decoder -------------------------------------------------------
     jwtInput.addEventListener('input', decodeJwt);
 
     function decodeJwt() {
@@ -376,7 +376,7 @@
         });
     }
 
-    // ── Base64 ────────────────────────────────────────────────────────────
+    // -- Base64 ------------------------------------------------------------
     document.getElementById('b64EncodeBtn').addEventListener('click', () => {
         b64Error.classList.add('hidden');
         try {
@@ -397,7 +397,7 @@
         }
     });
 
-    // ── Utilities ─────────────────────────────────────────────────────────
+    // -- Utilities ---------------------------------------------------------
     function bufToHex(buf) {
         return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
     }
@@ -413,7 +413,7 @@
     }
 
     // ======================================================================
-    // ── MD5 (RFC 1321) — pure JS ──────────────────────────────────────────
+    // -- MD5 (RFC 1321) — pure JS ------------------------------------------
     // ======================================================================
     function md5(arrayBuffer) {
         const msg8    = new Uint8Array(arrayBuffer);
@@ -455,7 +455,7 @@
     }
 
     // ======================================================================
-    // ── SHA-224 — pure JS (same as SHA-256 with different init + truncation)
+    // -- SHA-224 — pure JS (same as SHA-256 with different init + truncation)
     // ======================================================================
     function sha224(buf) { return sha2_32(buf, true); }
     function sha256js(buf) { return sha2_32(buf, false); }
@@ -513,7 +513,7 @@
     function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
 
     // ======================================================================
-    // ── RIPEMD-160 — pure JS ──────────────────────────────────────────────
+    // -- RIPEMD-160 — pure JS ----------------------------------------------
     // ======================================================================
     function ripemd160(arrayBuffer) {
         const msg   = new Uint8Array(arrayBuffer);
@@ -561,7 +561,7 @@
     }
 
     // ======================================================================
-    // ── CRC-32 — pure JS ──────────────────────────────────────────────────
+    // -- CRC-32 — pure JS --------------------------------------------------
     // ======================================================================
     function crc32(arrayBuffer) {
         const table = new Uint32Array(256);
@@ -576,7 +576,7 @@
         return ((crc ^ 0xffffffff) >>> 0);
     }
 
-    // ── Init ──────────────────────────────────────────────────────────────
+    // -- Init --------------------------------------------------------------
     run();
 
 })();

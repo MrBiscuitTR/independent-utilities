@@ -3,14 +3,14 @@
 */
 "use strict";
 
-// ── State ─────────────────────────────────────────────────────────────────────
+// -- State ---------------------------------------------------------------------
 let tabs    = [];
 let activeId = null;
 let nextId  = 1;
 
 const MAX_FILE_SIZE = 20 * 1024 * 1024; // 20 MB
 
-// ── DOM ───────────────────────────────────────────────────────────────────────
+// -- DOM -----------------------------------------------------------------------
 const tabBar     = document.getElementById("tabBar");
 const newTabBtn  = document.getElementById("newTabBtn");
 const editor     = document.getElementById("editor");
@@ -21,7 +21,7 @@ const saveBtn    = document.getElementById("saveBtn");
 const saveAllBtn = document.getElementById("saveAllBtn");
 const renameInput= document.getElementById("renameInput");
 
-// ── Tab management ────────────────────────────────────────────────────────────
+// -- Tab management ------------------------------------------------------------
 function createTab(name = "Untitled", content = "") {
     const id = nextId++;
     tabs.push({ id, name, content, saved: true });
@@ -94,7 +94,7 @@ function renderTabs() {
     });
 }
 
-// ── Rename ────────────────────────────────────────────────────────────────────
+// -- Rename --------------------------------------------------------------------
 function showRenameInput(id, tabEl) {
     const rect = tabEl.getBoundingClientRect();
     renameInput.classList.remove("hidden");
@@ -122,7 +122,7 @@ function commitRename() {
     renameInput.classList.add("hidden");
 }
 
-// ── Editor events ─────────────────────────────────────────────────────────────
+// -- Editor events -------------------------------------------------------------
 editor.addEventListener("input", () => {
     const tab = tabs.find(t => t.id === activeId);
     if (tab) { tab.content = editor.value; tab.saved = false; }
@@ -166,7 +166,7 @@ function updateCharCount() {
     charInfo.textContent = `${v.length} chars · ${words} words · ${v.split("\n").length} lines`;
 }
 
-// ── Open files ────────────────────────────────────────────────────────────────
+// -- Open files ----------------------------------------------------------------
 openBtn.addEventListener("click", () => fileInput.click());
 
 fileInput.addEventListener("change", () => {
@@ -197,7 +197,7 @@ fileInput.addEventListener("change", () => {
     });
 });
 
-// ── Save ──────────────────────────────────────────────────────────────────────
+// -- Save ----------------------------------------------------------------------
 function downloadCurrentTab() {
     const tab = tabs.find(t => t.id === activeId);
     if (!tab) return;
@@ -234,13 +234,13 @@ function downloadText(content, filename) {
     URL.revokeObjectURL(a.href);
 }
 
-// ── New tab button ────────────────────────────────────────────────────────────
+// -- New tab button ------------------------------------------------------------
 newTabBtn.addEventListener("click", () => createTab());
 
-// ── Helpers ───────────────────────────────────────────────────────────────────
+// -- Helpers -------------------------------------------------------------------
 function escHtml(s) {
     return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-// ── Init ──────────────────────────────────────────────────────────────────────
+// -- Init ----------------------------------------------------------------------
 createTab();

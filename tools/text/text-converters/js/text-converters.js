@@ -14,7 +14,7 @@
 
 const $ = id => document.getElementById(id);
 
-// ── Unicode helpers ───────────────────────────────────────────────────────────
+// -- Unicode helpers -----------------------------------------------------------
 const utf8Enc = new TextEncoder();
 
 // Strict UTF-8 decode; returns null on invalid sequences so the UI can say so.
@@ -83,7 +83,7 @@ const UNIT_WIDTH = {
     10: { utf8: null, utf16: null, cp: null }
 };
 
-// ── Number formatting / parsing ───────────────────────────────────────────────
+// -- Number formatting / parsing -----------------------------------------------
 function formatUnits(units, radix, mode, opt) {
     const sep = opt.sep;
     return units.map(u => {
@@ -140,7 +140,7 @@ function parseUnits(input, radix, mode) {
     return { units, tokens: parts.length };
 }
 
-// ── Base64 ────────────────────────────────────────────────────────────────────
+// -- Base64 --------------------------------------------------------------------
 function bytesToB64(bytes) {
     let bin = "";
     for (let i = 0; i < bytes.length; i += 0x8000) {
@@ -192,7 +192,7 @@ function detectImageMime(b) {
     return null;
 }
 
-// ── UI helpers ────────────────────────────────────────────────────────────────
+// -- UI helpers ----------------------------------------------------------------
 function setStatus(el, msg, cls) {
     el.textContent = msg || "";
     el.className = "conv-status" + (cls ? " " + cls : "");
@@ -224,7 +224,7 @@ function live(fn, getLen) {
     };
 }
 
-// ── Numeric sections (binary / hex / decimal) ─────────────────────────────────
+// -- Numeric sections (binary / hex / decimal) ---------------------------------
 function setupNumeric(cfg) {
     const textEl = $(cfg.text), numEl = $(cfg.num), statusEl = $(cfg.status);
     const modeEl = $(cfg.mode);
@@ -277,7 +277,7 @@ setupNumeric({ radix: 2,  text: "binText", num: "binOutput", status: "binStatus"
 setupNumeric({ radix: 16, text: "hexText", num: "hexOutput", status: "hexStatus", mode: "hexMode", sepEl: "hexSep", caseEl: "hexCase", prefixEl: "hexPrefix", clear: "hexClearBtn" });
 setupNumeric({ radix: 10, text: "decText", num: "decOutput", status: "decStatus", mode: "decMode", sepEl: "decSep", clear: "decClearBtn" });
 
-// ── Base64 section ────────────────────────────────────────────────────────────
+// -- Base64 section ------------------------------------------------------------
 const b64Text = $("b64Text"), b64Output = $("b64Output"), b64Status = $("b64Status");
 const b64Variant = $("b64Variant"), b64Wrap = $("b64Wrap");
 const b64Extra = $("b64Extra"), b64Img = $("b64Img"), b64ImgWrap = $("b64ImgWrap");
@@ -406,7 +406,7 @@ b64Img.addEventListener("load", () => {
     b64Info.textContent += ` — ${b64Img.naturalWidth} × ${b64Img.naturalHeight} px`;
 }, false);
 
-// ── Copy buttons (generic) ────────────────────────────────────────────────────
+// -- Copy buttons (generic) ----------------------------------------------------
 document.querySelectorAll(".copy-btn[data-target]").forEach(btn => {
     btn.addEventListener("click", () => {
         const el = $(btn.dataset.target);
@@ -415,7 +415,7 @@ document.querySelectorAll(".copy-btn[data-target]").forEach(btn => {
     });
 });
 
-// ── RGB ↔ Hex color ───────────────────────────────────────────────────────────
+// -- RGB ↔ Hex color -----------------------------------------------------------
 const rEl = $("rgbR"), gEl = $("rgbG"), bEl = $("rgbB");
 const pickerEl = $("colorPicker"), hexEl = $("hexColor");
 const preview = $("colorPreview"), infoEl = $("colorInfoText"), colorStatus = $("colorStatus");

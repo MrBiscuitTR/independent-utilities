@@ -5,12 +5,12 @@
 
 "use strict";
 
-// ── External API endpoints ──────────────────────────────────────────────────
+// -- External API endpoints --------------------------------------------------
 const API_BASE       = "http://localhost:5501";
 const API_PORT_CHECK = `${API_BASE}/api/port-check`;
 const API_MY_IP      = `${API_BASE}/api/my-ip`;
 
-// ── Port presets (each entry: {port, proto}) ─────────────────────────────────
+// -- Port presets (each entry: {port, proto}) ---------------------------------
 const PRESETS = {
     web: [
         {port:80,proto:"tcp"},{port:443,proto:"tcp"},
@@ -64,14 +64,14 @@ const WELL_KNOWN = {
     28960:"CoD-UDP",51820:"WireGuard-UDP",
 };
 
-// ── DOM ──────────────────────────────────────────────────────────────────────
+// -- DOM ----------------------------------------------------------------------
 const pcHost       = document.getElementById("pcHost");
 const pcPorts      = document.getElementById("pcPorts");
 const pcScanBtn    = document.getElementById("pcScanBtn");
 const resultArea   = document.getElementById("resultArea");
 const backendBanner= document.getElementById("backendBanner");
 
-// ── Preset serialisation helpers ─────────────────────────────────────────────
+// -- Preset serialisation helpers ---------------------------------------------
 function presetToText(entries) {
     return entries.map(e => e.proto === "udp" ? `${e.port}/udp` : e.port).join(", ");
 }
@@ -94,7 +94,7 @@ function textToEntries(text) {
     return out;
 }
 
-// ── Preset buttons ────────────────────────────────────────────────────────────
+// -- Preset buttons ------------------------------------------------------------
 document.querySelectorAll(".preset-btn").forEach(btn => {
     btn.addEventListener("click", () => {
         document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
@@ -120,7 +120,7 @@ pcPorts.addEventListener("input", () => {
     });
 });
 
-// ── Scan ──────────────────────────────────────────────────────────────────────
+// -- Scan ----------------------------------------------------------------------
 pcScanBtn.addEventListener("click", async () => {
     let host = pcHost.value.trim();
 

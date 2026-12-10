@@ -9,7 +9,7 @@
     box-sizing: border-box;
 }
 
-/* ── Tab bar ─────────────────────────────────────────────────────────────── */
+/* -- Tab bar --------------------------------------------------------------- */
 .tab-bar {
     display: flex;
     align-items: stretch;
@@ -77,7 +77,7 @@
 
 .tab-add:hover { border-color: var(--color-primary); color: var(--color-primary); }
 
-/* ── Toolbar ─────────────────────────────────────────────────────────────── */
+/* -- Toolbar --------------------------------------------------------------- */
 .json-toolbar {
     display: flex;
     align-items: center;
@@ -128,7 +128,7 @@
     pointer-events: none;
 }
 
-/* ── Workspace split ─────────────────────────────────────────────────────── */
+/* -- Workspace split ------------------------------------------------------- */
 .json-workspace {
     display: flex;
     border: 1px solid var(--color-border);
@@ -256,7 +256,7 @@
 .info-key   { color: var(--color-text-muted); }
 .info-value { font-weight: 600; font-family: var(--font-mono); }
 
-/* ── Tree view ───────────────────────────────────────────────────────────── */
+/* -- Tree view ------------------------------------------------------------- */
 .tree-scroll {
     flex: 1;
     overflow: auto;
@@ -362,7 +362,7 @@
 .tree-row:hover .drag-handle { display: inline; }
 .drag-handle:active { cursor: grabbing; }
 
-/* ── Context menu ────────────────────────────────────────────────────────── */
+/* -- Context menu ---------------------------------------------------------- */
 .context-menu {
     position: fixed;
     z-index: 9999;
@@ -399,7 +399,7 @@
     margin: 0.25rem 0;
 }
 
-/* ── Inline edit ─────────────────────────────────────────────────────────── */
+/* -- Inline edit ----------------------------------------------------------- */
 .inline-edit {
     font-family: var(--font-mono);
     font-size: 0.83rem;
@@ -412,10 +412,10 @@
     max-width: 300px;
 }
 
-/* ── Search highlight ────────────────────────────────────────────────────── */
+/* -- Search highlight ------------------------------------------------------ */
 .search-match { background: rgba(255, 200, 0, 0.4); border-radius: 2px; }
 
-/* ── Responsive ──────────────────────────────────────────────────────────── */
+/* -- Responsive ------------------------------------------------------------ */
 @media (max-width: 640px) {
     .json-workspace { flex-direction: column; height: auto; }
     .editor-pane { flex: none; height: 250px; }

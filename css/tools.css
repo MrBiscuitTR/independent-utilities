@@ -1,8 +1,8 @@
 /* tools.css — shared base styles for all tool pages */
 
-/* ── Typography
+/* -- Typography
    System font stack: SF Pro on Apple, Segoe UI on Windows, Roboto on Android.
-   Modern, readable, zero download. ─────────────────────────────────────────── */
+   Modern, readable, zero download. ------------------------------------------- */
 :root {
   --font-main: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-mono: ui-monospace, "Cascadia Code", "Fira Code", Consolas, "Courier New", monospace;
@@ -22,7 +22,7 @@
   --radius-lg: 8px;
 }
 
-/* ── Reset / base ──────────────────────────────────────────────────────────── */
+/* -- Reset / base ------------------------------------------------------------ */
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -37,7 +37,7 @@ body.tool-body {
   min-height: 100vh;
 }
 
-/* ── Header ────────────────────────────────────────────────────────────────── */
+/* -- Header ------------------------------------------------------------------ */
 .tool-header {
   background-color: var(--color-primary);
   color: #fff;
@@ -59,7 +59,7 @@ body.tool-body {
   opacity: 0.9;
 }
 
-/* ── Back button (top-left of header) ─────────────────────────────────────── */
+/* -- Back button (top-left of header) --------------------------------------- */
 .back-btn {
   position: absolute;
   top: 50%;
@@ -96,7 +96,7 @@ body.tool-body {
   }
 }
 
-/* ── Main content area ────────────────────────────────────────────────────── */
+/* -- Main content area ------------------------------------------------------ */
 .tool-main {
   flex: 1;
   padding: 2rem 1rem;
@@ -105,7 +105,7 @@ body.tool-body {
   margin: 0 auto;
 }
 
-/* ── Common form elements ─────────────────────────────────────────────────── */
+/* -- Common form elements --------------------------------------------------- */
 .tool-label {
   display: block;
   font-weight: 600;
@@ -158,7 +158,7 @@ body.tool-body {
   background-color: var(--color-primary-dk);
 }
 
-/* ── External-dependency badge (top-right of header) ──────────────────────────
+/* -- External-dependency badge (top-right of header) --------------------------
    Injected by /js/ext-badge.js on the tools that talk to a third-party service.
    Tooltip opens on hover on pointer devices, and on click/tap everywhere. */
 .ext-badge-wrap {
@@ -274,7 +274,7 @@ body.tool-body {
   .tool-header { padding-left: 3.5rem; padding-right: 3.5rem; }
 }
 
-/* ── Network-tool provenance notes ───────────────────────────
+/* -- Network-tool provenance notes ---------------------------
    .net-idle  — shown before anything has been contacted.
    .net-source — names the provider that actually answered. */
 .net-idle,
@@ -304,7 +304,7 @@ body.tool-body {
 .net-idle.hidden,
 .net-source.hidden { display: none; }
 
-/* ── "About this tool" copy below the tool ────────────────────────────────── */
+/* -- "About this tool" copy below the tool ---------------------------------- */
 /* .tool-main normally carries flex:1 so the footer stays at the bottom of a
    short page. On a page that also has an about section that would open a wide
    empty gap between the tool and the copy, so the growth moves to the about
@@ -352,7 +352,7 @@ body.tool-body {
   color: var(--color-primary-dk);
 }
 
-/* ── Footer ────────────────────────────────────────────────────────────────── */
+/* -- Footer ------------------------------------------------------------------ */
 .tool-footer {
   background-color: var(--color-footer-bg);
   color: var(--color-footer-txt);

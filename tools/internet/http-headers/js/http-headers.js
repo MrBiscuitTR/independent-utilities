@@ -7,7 +7,7 @@
 
 "use strict";
 
-// ── Tab switching ─────────────────────────────────────────────────────────────
+// -- Tab switching -------------------------------------------------------------
 document.getElementById("hhTabs").addEventListener("click", e => {
     const btn = e.target.closest(".hhtab");
     if (!btn) return;
@@ -17,11 +17,11 @@ document.getElementById("hhTabs").addEventListener("click", e => {
     document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
 });
 
-// ── External API endpoints ──────────────────────────────────────────────────
+// -- External API endpoints --------------------------------------------------
 const API_BASE        = "http://localhost:5501";
 const API_HTTP_HEADERS= `${API_BASE}/api/http-headers`;
 
-// ── Security headers to highlight ───────────────────────────────────────────
+// -- Security headers to highlight -------------------------------------------
 const SECURITY_HEADERS = new Set([
     "strict-transport-security",
     "content-security-policy",
@@ -32,7 +32,7 @@ const SECURITY_HEADERS = new Set([
     "x-xss-protection",
 ]);
 
-// ── DOM ──────────────────────────────────────────────────────────────────────
+// -- DOM ----------------------------------------------------------------------
 const urlInput      = document.getElementById("urlInput");
 const checkBtn      = document.getElementById("checkBtn");
 const resultArea    = document.getElementById("resultArea");

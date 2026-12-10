@@ -46,7 +46,7 @@
   <link rel="stylesheet" href="/css/hub.css">
   <link rel="icon" href="/icons/favicon.ico" type="image/x-icon">
   <style>
-    /* ── Hub search bar ───────────────────────────────────────────────────── */
+    /* -- Hub search bar ----------------------------------------------------- */
     .hub-search-wrap {
       margin-bottom: 1.5rem;
     }
@@ -97,13 +97,13 @@
 
   <nav class="hub-nav">
 
-    <!-- ── Search ────────────────────────────────────────────────────────── -->
+    <!-- -- Search ---------------------------------------------------------- -->
     <div class="hub-search-wrap">
       <input type="text" id="hubSearch" class="hub-search-input"
              placeholder="Search tools…" autocomplete="off" spellcheck="false">
     </div>
 
-    <!-- ── Image Tools ──────────────────────────────────────────────────── -->
+    <!-- -- Image Tools ---------------------------------------------------- -->
     <section class="hub-category">
       <h2 class="hub-category-title">🏞️ Image Tools</h2>
       <ul class="hub-list">
@@ -120,7 +120,7 @@
       </ul>
     </section>
 
-    <!-- ── Text Tools ───────────────────────────────────────────────────── -->
+    <!-- -- Text Tools ----------------------------------------------------- -->
     <section class="hub-category">
       <h2 class="hub-category-title">📝 Text Tools</h2>
       
@@ -157,7 +157,7 @@
       </ul>
     </section>
 
-    <!-- ── Quality of Life ──────────────────────────────────────────────── -->
+    <!-- -- Quality of Life ------------------------------------------------ -->
     <section class="hub-category">
       <h2 class="hub-category-title">✨ Quality of Life</h2>
       <ul class="hub-list">
@@ -168,7 +168,7 @@
       </ul>
     </section>
 
-    <!-- ── Internet Tools ───────────────────────────────────────────────── -->
+    <!-- -- Internet Tools ------------------------------------------------- -->
     <section class="hub-category">
       <h2 class="hub-category-title">🌐 Internet Tools</h2>
 
@@ -180,7 +180,7 @@
 
       <ul class="hub-list">
 
-        <!-- ── Pure JS / no external runtime dependency ── -->
+        <!-- -- Pure JS / no external runtime dependency -- -->
 
         <li class="hub-item">
           <a href="/tools/internet/what-is-my-ip" class="hub-link">What Is My IP<span class="web-icon" title="Contacts a third-party service &#8212; the tool page explains exactly which one and why"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 4 9 15 15 0 0 1-4 9 15 15 0 0 1-4-9 15 15 0 0 1 4-9z"></path></svg></span></a>
@@ -247,7 +247,7 @@
         <!-- DNS-over-HTTPS: https://cloudflare-dns.com/dns-query — reverse-IP DNSBL lookups against 17 blacklists; no API key -->
 
 
-        <!-- ── Requires local backend (greyed + dot indicator when offline) ── -->
+        <!-- -- Requires local backend (greyed + dot indicator when offline) -- -->
 
         <li class="hub-item" data-needs-backend="true">
           <a href="/tools/internet/mac-lookup" class="hub-link">
@@ -297,7 +297,7 @@
       </ul>
     </section>
 
-    <!-- ── Other Tools ───────────────────────────────────────────────────── -->
+    <!-- -- Other Tools ----------------------------------------------------- -->
     <section class="hub-category">
       <h2 class="hub-category-title">🔧 Other Tools</h2>
       <ul class="hub-list">
@@ -351,7 +351,7 @@
   </footer>
 
   <script defer>
-    /* ── Hub search ────────────────────────────────────────────────────────
+    /* -- Hub search --------------------------------------------------------
        Fuzzy filter: shows items where the query matches at least 70% of
        characters (case-insensitive subsequence / overlap ratio).
        Categories with zero visible items are hidden.
@@ -397,7 +397,7 @@
       searchEl.addEventListener("input", applySearch);
     })();
 
-    /* ── Backend health poller ─────────────────────────────────────────────
+    /* -- Backend health poller ---------------------------------------------
        Polls http://localhost:5501/api/health every 3 s.
        - Items with data-needs-backend start as backend-offline (greyed, non-clickable)
          and switch to backend-online only when the backend responds 200.

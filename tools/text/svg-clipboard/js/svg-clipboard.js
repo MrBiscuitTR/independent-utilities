@@ -5,7 +5,7 @@
 
   // Comprehensive SVG icon collection for web design
   const svgIcons = [
-    // ── Arrows ──────────────────────────────────────────────────────────
+    // -- Arrows ----------------------------------------------------------
     { name: 'Arrow Right', category: 'arrows', tags: ['right', 'next', 'forward'], path: 'M5 12h14m-7-7 7 7-7 7' },
     { name: 'Arrow Left', category: 'arrows', tags: ['left', 'back', 'previous'], path: 'M19 12H5m7-7-7 7 7 7' },
     { name: 'Arrow Up', category: 'arrows', tags: ['up', 'top'], path: 'M12 19V5m-7 7 7-7 7 7' },
@@ -32,7 +32,7 @@
     { name: 'Arrow Repeat', category: 'arrows', tags: ['repeat', 'loop', 'cycle'], path: 'm17 1 4 4-4 4m0-4H7a4 4 0 0 0-4 4v1m4 14-4-4 4-4m0 4h10a4 4 0 0 0 4-4v-1' },
     { name: 'Arrow Sort', category: 'arrows', tags: ['sort', 'reorder'], path: 'M3 6h18M6 12h12m-9 6h6' },
 
-    // ── Navigation / Menu ───────────────────────────────────────────────
+    // -- Navigation / Menu -----------------------------------------------
     { name: 'Menu Hamburger', category: 'navigation', tags: ['hamburger', 'menu', 'toggle', 'sidebar'], path: 'M4 6h16M4 12h16M4 18h16' },
     { name: 'Menu Hamburger Alt', category: 'navigation', tags: ['hamburger', 'menu', 'toggle'], path: 'M4 6h16M4 12h10M4 18h16' },
     { name: 'Menu Dots Vertical', category: 'navigation', tags: ['kebab', 'more', 'options', 'menu'], circles: [{cx:12,cy:5,r:1},{cx:12,cy:12,r:1},{cx:12,cy:19,r:1}] },
@@ -50,7 +50,7 @@
     { name: 'Sidebar Left', category: 'navigation', tags: ['sidebar', 'panel', 'layout'], path: 'M3 3h18v18H3V3zm6 0v18' },
     { name: 'Sidebar Right', category: 'navigation', tags: ['sidebar', 'panel', 'layout'], path: 'M3 3h18v18H3V3zm12 0v18' },
 
-    // ── UI Controls ─────────────────────────────────────────────────────
+    // -- UI Controls -----------------------------------------------------
     { name: 'Check', category: 'ui-controls', tags: ['check', 'tick', 'done', 'complete', 'success'], path: 'M20 6 9 17l-5-5' },
     { name: 'Check Circle', category: 'ui-controls', tags: ['check', 'success', 'circle', 'complete'], path: 'M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zm-3-10 2 2 4-4' },
     { name: 'Check Square', category: 'ui-controls', tags: ['checkbox', 'check', 'square'], path: 'M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5zm6 5 2 2 4-4' },
@@ -84,7 +84,7 @@
     { name: 'Heart', category: 'ui-controls', tags: ['heart', 'love', 'like', 'favorite'], path: 'M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z' },
     { name: 'Bookmark', category: 'ui-controls', tags: ['bookmark', 'save', 'flag'], path: 'M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z' },
 
-    // ── Media ───────────────────────────────────────────────────────────
+    // -- Media -----------------------------------------------------------
     { name: 'Play', category: 'media', tags: ['play', 'start', 'video', 'audio'], path: 'M5 3l14 9-14 9V3z', fill: true },
     { name: 'Play Circle', category: 'media', tags: ['play', 'video', 'circle'], path: 'M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zm-2-14l6 4-6 4V8z' },
     { name: 'Pause', category: 'media', tags: ['pause', 'stop'], path: 'M6 4h4v16H6V4zm8 0h4v16h-4V4z' },
@@ -102,7 +102,7 @@
     { name: 'Image', category: 'media', tags: ['image', 'photo', 'picture'], path: 'M3 3h18a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm18 14-4-5-3 3-5-5-7 9', circles: [{cx:8.5,cy:8.5,r:1.5}] },
     { name: 'Music', category: 'media', tags: ['music', 'audio', 'song'], path: 'M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0z' },
 
-    // ── Social ──────────────────────────────────────────────────────────
+    // -- Social ----------------------------------------------------------
     { name: 'Share', category: 'social', tags: ['share', 'send', 'forward'], path: 'M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8m-4-6-4-4-4 4m4-4v13' },
     { name: 'Share Alt', category: 'social', tags: ['share', 'nodes', 'network'], circles: [{cx:18,cy:5,r:3},{cx:6,cy:12,r:3},{cx:18,cy:19,r:3}], path: 'M8.59 13.51l6.83 3.98m-.01-10.98l-6.82 3.98' },
     { name: 'User', category: 'social', tags: ['user', 'person', 'profile', 'account'], path: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2', circles: [{cx:12,cy:7,r:4}] },
@@ -116,7 +116,7 @@
     { name: 'Globe', category: 'social', tags: ['globe', 'world', 'web', 'internet', 'language'], path: 'M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zm-10-10h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10A15.3 15.3 0 0 1 12 2' },
     { name: 'Rss', category: 'social', tags: ['rss', 'feed', 'subscribe'], circles: [{cx:5,cy:19,r:1}], path: 'M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16' },
 
-    // ── Common ──────────────────────────────────────────────────────────
+    // -- Common ----------------------------------------------------------
     { name: 'File', category: 'common', tags: ['file', 'document', 'page'], path: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-2 0v6h6' },
     { name: 'Folder', category: 'common', tags: ['folder', 'directory'], path: 'M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2v11z' },
     { name: 'Folder Open', category: 'common', tags: ['folder', 'open', 'directory'], path: 'M5 19a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v1M5 19h14a2 2 0 0 0 2-2l1-7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2l1 7a2 2 0 0 0 2 2z' },

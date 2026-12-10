@@ -18,7 +18,7 @@ body.hub-body {
   position: relative;
 }
 
-/* ── Source-code link (top-right of header) ──────────────────────────────── */
+/* -- Source-code link (top-right of header) -------------------------------- */
 .hub-github {
   position: absolute;
   top: 1rem;
@@ -99,7 +99,7 @@ body.hub-body {
   line-height: 1.5;
 }
 
-/* ── Nav / content area ───────────────────────────────────────────────────── */
+/* -- Nav / content area ----------------------------------------------------- */
 .hub-nav {
   flex: 1;
   padding: 2rem 1.5rem 3rem;
@@ -121,7 +121,7 @@ body.hub-body {
   color: #4a90e2;
 }
 
-/* ── Tool grid ────────────────────────────────────────────────────────────── */
+/* -- Tool grid -------------------------------------------------------------- */
 .hub-list {
   list-style: none;
   padding: 0;
@@ -181,7 +181,7 @@ body.hub-body {
   box-shadow: 0 2px 8px rgba(74, 144, 226, 0.15);
 }
 
-/* ── Backend-dependent tool states ───────────────────────────────────────── */
+/* -- Backend-dependent tool states ----------------------------------------- */
 
 /* Greyed out while backend is offline */
 .hub-item.backend-offline .hub-link {
@@ -240,7 +240,7 @@ body.hub-body {
 .bs-dot.online  { background: #28a745; }
 .bs-dot.offline { background: #dc3545; }
 
-/* ── Footer ───────────────────────────────────────────────────────────────── */
+/* -- Footer ----------------------------------------------------------------- */
 .hub-footer {
   background-color: #222;
   color: #aaa;

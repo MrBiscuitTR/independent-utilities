@@ -9,7 +9,7 @@
 
 "use strict";
 
-// ── External API endpoints ──────────────────────────────────────────────────
+// -- External API endpoints --------------------------------------------------
 const DOH_PROVIDERS = {
     cloudflare: "https://cloudflare-dns.com/dns-query",
     google:     "https://dns.google/resolve",
@@ -19,7 +19,7 @@ const DOH_PROVIDERS = {
 const TYPE_NUM = { A:1, AAAA:28, MX:15, NS:2, TXT:16, CNAME:5, SOA:6, PTR:12, CAA:257, SRV:33, DNSKEY:48, DS:43 };
 const ALL_TYPES = ["A", "AAAA", "MX", "NS", "TXT", "CNAME", "SOA", "CAA"];
 
-// ── Tab switching ─────────────────────────────────────────────────────────────
+// -- Tab switching -------------------------------------------------------------
 document.getElementById("dnsTabs").addEventListener("click", e => {
     const btn = e.target.closest(".dtab");
     if (!btn) return;
@@ -29,7 +29,7 @@ document.getElementById("dnsTabs").addEventListener("click", e => {
     document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
 });
 
-// ── DoH helper ────────────────────────────────────────────────────────────────
+// -- DoH helper ----------------------------------------------------------------
 async function dohQuery(name, type) {
     const provider = document.querySelector('input[name="doh"]:checked').value;
     const base = DOH_PROVIDERS[provider];
@@ -48,7 +48,7 @@ function getAnswers(data, typeStr) {
     return data.Answer.filter(r => !num || r.type === num).map(r => ({ ttl: r.TTL, data: r.data }));
 }
 
-// ── Shared render helpers ─────────────────────────────────────────────────────
+// -- Shared render helpers -----------------------------------------------------
 function loading(el) {
     el.innerHTML = `<p class="dns-loading">Querying DNS&#x2026;</p>`;
 }

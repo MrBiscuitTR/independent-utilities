@@ -22,13 +22,13 @@
 
     <main class="tool-main qrs-main">
 
-        <!-- ── Tab switcher ──────────────────────────────────────────────── -->
+        <!-- -- Tab switcher ------------------------------------------------ -->
         <div class="qrs-tabs">
             <button class="qrs-tab active" data-tab="webcam" id="tab-webcam">Webcam</button>
             <button class="qrs-tab" data-tab="upload" id="tab-upload">Upload Image</button>
         </div>
 
-        <!-- ── Webcam panel ───────────────────────────────────────────────── -->
+        <!-- -- Webcam panel ------------------------------------------------- -->
         <div class="qrs-panel" id="panel-webcam">
             <div class="qrs-video-wrap" id="videoWrap">
                 <video id="qrsVideo" class="qrs-video" autoplay muted playsinline></video>
@@ -51,7 +51,7 @@
             <p class="qrs-hint" id="camHint">Click "Start Camera" to begin scanning.</p>
         </div>
 
-        <!-- ── Upload panel ───────────────────────────────────────────────── -->
+        <!-- -- Upload panel ------------------------------------------------- -->
         <div class="qrs-panel" id="panel-upload" style="display:none">
             <label class="qrs-drop" id="uploadDrop">
                 <span class="qrs-drop-icon" aria-hidden="true">&#128247;</span>
@@ -63,14 +63,14 @@
             </div>
         </div>
 
-        <!-- ── Result area (shared) ───────────────────────────────────────── -->
+        <!-- -- Result area (shared) ----------------------------------------- -->
         <div class="qrs-result-wrap" id="resultWrap" style="display:none">
             <div class="qrs-result-label">Scan Result</div>
             <div class="qrs-result-box" id="resultBox" aria-live="polite"></div>
             <div class="qrs-result-actions" id="resultActions"></div>
         </div>
 
-        <!-- ── No-result / error message ─────────────────────────────────── -->
+        <!-- -- No-result / error message ----------------------------------- -->
         <div class="qrs-message" id="qrsMessage" style="display:none"></div>
 
     </main>

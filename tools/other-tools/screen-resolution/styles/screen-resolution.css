@@ -22,7 +22,7 @@
 .sr-note-info { background: #e8f0fe; border-color: #c5d8f8; color: #1a3c6e; margin-top: 1rem; }
 .sr-note[hidden] { display: none; }
 
-/* ── Two-column layout ─────────────────────────────────────────────────────── */
+/* -- Two-column layout ------------------------------------------------------- */
 .sr-layout {
     display: grid;
     grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
@@ -33,7 +33,7 @@
 .sr-left { display: flex; flex-direction: column; align-items: center; gap: 0.9rem; min-width: 0; }
 .sr-right { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
 
-/* ── Headline pill ─────────────────────────────────────────────────────────── */
+/* -- Headline pill ----------------------------------------------------------- */
 .sr-pill {
     display: inline-flex;
     align-items: center;
@@ -68,7 +68,7 @@
 .sr-icon-btn:hover { background: var(--color-bg); color: var(--color-primary); }
 .sr-icon-btn.copied { color: #28a745; width: auto; padding: 0 0.4rem; }
 
-/* ── Diagram ───────────────────────────────────────────────────────────────── */
+/* -- Diagram ----------------------------------------------------------------- */
 .sr-stage {
     width: 100%;
     background: var(--color-surface);
@@ -164,7 +164,7 @@
 .sr-key-win { border: 2px solid var(--color-primary); background: rgba(74, 144, 226, 0.15); }
 .sr-key-avail { border: 1px dashed rgba(44, 52, 64, 0.6); background: rgba(44, 52, 64, 0.12); }
 
-/* ── Cards ─────────────────────────────────────────────────────────────────── */
+/* -- Cards ------------------------------------------------------------------- */
 .sr-card {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -254,7 +254,7 @@
     text-decoration: underline;
 }
 
-/* ── Diagonal input ────────────────────────────────────────────────────────── */
+/* -- Diagonal input ---------------------------------------------------------- */
 .sr-diag { padding: 0 1.2rem 1rem; }
 .sr-diag-label { display: block; font-weight: 600; font-size: 0.92rem; margin-bottom: 0.45rem; }
 .sr-diag-row { display: flex; gap: 0.5rem; }
@@ -286,7 +286,7 @@
 }
 .sr-size-hint[hidden], #sizeOut[hidden] { display: none; }
 
-/* ── More details ──────────────────────────────────────────────────────────── */
+/* -- More details ------------------------------------------------------------ */
 .sr-details { margin-top: 1.4rem; }
 .sr-details-title { font-size: 1.05rem; margin: 0 0 0.7rem; }
 
@@ -313,7 +313,7 @@
 .sr-detail-sub { font-size: 0.76rem; color: var(--color-text-muted); line-height: 1.35; }
 .sr-detail-sub:empty { display: none; }
 
-/* ── Responsive ────────────────────────────────────────────────────────────── */
+/* -- Responsive -------------------------------------------------------------- */
 @media (max-width: 900px) {
     .sr-layout { grid-template-columns: 1fr; }
 }

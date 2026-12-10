@@ -3,7 +3,7 @@
 
 (function () {
 
-  /* ── Local library paths ─────────────────────────────────────────────
+  /* -- Local library paths ---------------------------------------------
      browser-image-compression spawns a web worker that importScripts() the
      library by URL. Its built-in default points at cdn.jsdelivr.net, so the
      bundled copy in js/ has to be named explicitly or the tool quietly makes
@@ -12,7 +12,7 @@
   const LOCAL_COMPRESSION_LIB =
     new URL('js/browser-image-compression.js', document.baseURI).href;
 
-  /* ── State ───────────────────────────────────────────────────────── */
+  /* -- State --------------------------------------------------------- */
   let currentMode = 'compress';
   let uploadedFiles = [];
   let results = [];
@@ -68,7 +68,7 @@
     'python-helper': 'Generate Python code for image processing with preview.'
   };
 
-  /* ── DOM refs ────────────────────────────────────────────────────── */
+  /* -- DOM refs ------------------------------------------------------ */
   const modeTabs = document.querySelectorAll('.mode-tab');
   const modeDescription = document.getElementById('mode-description');
   const dropZone = document.getElementById('drop-zone');
@@ -92,7 +92,7 @@
   const blurOverlay = document.getElementById('blur-overlay');
   const editorLayersContainer = document.getElementById('editor-layers-container');
 
-  /* ── Mode switching ──────────────────────────────────────────────── */
+  /* -- Mode switching ------------------------------------------------ */
   modeTabs.forEach(tab => {
     tab.addEventListener('click', () => {
       modeTabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
@@ -146,7 +146,7 @@
     btnProcess.disabled = noProcessModes.includes(currentMode) || uploadedFiles.length === 0;
   }
 
-  /* ── File handling ──────────────────────────────────────────────── */
+  /* -- File handling ------------------------------------------------ */
   dropZone.addEventListener('click', () => fileInput.click());
   dropZone.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') fileInput.click(); });
   dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragover'); });
@@ -200,7 +200,7 @@
     }
   }
 
-  /* ── Metadata Reading ───────────────────────────────────────────── */
+  /* -- Metadata Reading --------------------------------------------- */
   async function readFileMetadata(file) {
     const metadata = {
       fileName: file.name,
@@ -481,7 +481,7 @@
     });
   }
 
-  /* ── Utility functions ──────────────────────────────────────────── */
+  /* -- Utility functions -------------------------------------------- */
   function getExtension(name) {
     return (name.split('.').pop() || '').toLowerCase();
   }
@@ -543,7 +543,7 @@
     });
   }
 
-  /* ── Preview area ───────────────────────────────────────────────── */
+  /* -- Preview area ------------------------------------------------- */
   async function showPreview() {
     if (uploadedFiles.length === 0) {
       previewArea.style.display = 'none';
@@ -592,7 +592,7 @@
     }
   }
 
-  /* ── Meme ───────────────────────────────────────────────────────── */
+  /* -- Meme --------------------------------------------------------- */
   function initMemeUI() {
     const container = document.getElementById('meme-text-fields');
     if (!container) return;
@@ -740,7 +740,7 @@
     });
   }
 
-  /* ── Watermark ───────────────────────────────────────────────────── */
+  /* -- Watermark ----------------------------------------------------- */
   document.getElementById('btn-add-watermark')?.addEventListener('click', () => {
     watermarkIdCounter++;
     watermarks.push({ id: watermarkIdCounter, x: 0.2 + Math.random() * 0.6, y: 0.2 + Math.random() * 0.6 });
@@ -883,7 +883,7 @@
     }
   }
 
-  /* ── Blur face ───────────────────────────────────────────────────── */
+  /* -- Blur face ----------------------------------------------------- */
   const blurIntensity = document.getElementById('blur-intensity');
   const blurIntensityVal = document.getElementById('blur-intensity-val');
   blurIntensity?.addEventListener('input', () => { blurIntensityVal.textContent = blurIntensity.value + 'px'; });
@@ -980,7 +980,7 @@
     });
   }
 
-  /* ── Editor ─────────────────────────────────────────────────────── */
+  /* -- Editor ------------------------------------------------------- */
   function setupEditor() {
     if (!previewCanvas._originalCanvas) return;
 
@@ -1496,7 +1496,7 @@
     });
   }
 
-  /* ── Draggable helper ────────────────────────────────────────────── */
+  /* -- Draggable helper ---------------------------------------------- */
   function makeDraggable(element, onMove) {
     let startX, startY;
 
@@ -1532,7 +1532,7 @@
     element.addEventListener('touchstart', start);
   }
 
-  /* ── Process button ──────────────────────────────────────────────── */
+  /* -- Process button ------------------------------------------------ */
   btnProcess.addEventListener('click', async () => {
     if (uploadedFiles.length === 0) return;
 
@@ -1566,7 +1566,7 @@
     btnProcess.textContent = 'Process Images';
   });
 
-  /* ── Process functions ───────────────────────────────────────────── */
+  /* -- Process functions --------------------------------------------- */
   async function processCompress() {
     const quality = parseInt(document.getElementById('compress-quality')?.value || 80) / 100;
     const maxDim = parseInt(document.getElementById('compress-max-size')?.value || 1920);
@@ -2103,7 +2103,7 @@
     } : { r: 255, g: 255, b: 255 };
   }
 
-  /* ── Render results ──────────────────────────────────────────────── */
+  /* -- Render results ------------------------------------------------ */
   function renderResults() {
     resultsGrid.innerHTML = '';
     let totalOriginal = 0, totalNew = 0;
@@ -2185,7 +2185,7 @@
     `;
   }
 
-  /* ── Download ZIP ────────────────────────────────────────────────── */
+  /* -- Download ZIP -------------------------------------------------- */
   btnDownloadZip.addEventListener('click', async () => {
     if (results.length === 0) return;
     const zip = new JSZip();
@@ -2194,7 +2194,7 @@
     downloadBlob(content, `images_${currentMode}_${Date.now()}.zip`);
   });
 
-  /* ── Settings UI ─────────────────────────────────────────────────── */
+  /* -- Settings UI --------------------------------------------------- */
   const compressQuality = document.getElementById('compress-quality');
   const compressQualityVal = document.getElementById('compress-quality-val');
   compressQuality?.addEventListener('input', () => compressQualityVal.textContent = compressQuality.value + '%');
@@ -2219,7 +2219,7 @@
   const bgThresholdVal = document.getElementById('bg-threshold-val');
   bgThreshold?.addEventListener('input', () => bgThresholdVal.textContent = bgThreshold.value);
 
-  /* ── HTML to Image ───────────────────────────────────────────────── */
+  /* -- HTML to Image ------------------------------------------------- */
 
   function convertRelativeUrlsToAbsolute(html, baseUrl) {
     const parser = new DOMParser();
@@ -2519,7 +2519,7 @@
     return doc.documentElement.outerHTML;
   }
 
-  /* ── Python Helper ───────────────────────────────────────────────── */
+  /* -- Python Helper ------------------------------------------------- */
   const pythonImageInput = document.getElementById('python-image-input');
   pythonImageInput?.addEventListener('change', async () => {
     if (!pythonImageInput.files[0]) return;
@@ -2979,7 +2979,7 @@ ${funcs.join('\n\n')}
 # Image.fromarray(result).save('output.png')`;
   }
 
-  /* ── Init ────────────────────────────────────────────────────────── */
+  /* -- Init ---------------------------------------------------------- */
   updateGifSettingsVisibility();
   initMemeUI();
 

@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
     function updateCounts() {
         const text = textInput.value;
 
-        // ── CHARACTER COUNT ──
+        // -- CHARACTER COUNT --
         // The two options cover disjoint sets of characters, so they can be
         // toggled independently and in any order.
         let counted = text;
@@ -34,14 +34,14 @@ document.addEventListener("DOMContentLoaded", () => {
         // a surrogate pair counts as one character rather than two.
         charCount.textContent = [...counted].length;
 
-        // ── WORD COUNT ──
+        // -- WORD COUNT --
         // Split on every run of whitespace, not just literal spaces: words
         // separated by a newline or a tab are still separate words.
         const separator = separateByHyphen.checked ? /[\s-]+/ : /\s+/;
         const words = text.split(separator).filter(w => w.length > 0);
         wordCount.textContent = words.length;
 
-        // ── LINE COUNT ──
+        // -- LINE COUNT --
         // Empty input is zero lines, not one.
         lineCount.textContent = text.length === 0 ? 0 : text.split(NEWLINES).length;
     }

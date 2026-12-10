@@ -1,17 +1,17 @@
 /* domain-checker.js — pure JS, uses Cloudflare DNS-over-HTTPS (no backend) */
 "use strict";
 
-// ── External API endpoint ────────────────────────────────────────────────────
+// -- External API endpoint ----------------------------------------------------
 const DOH_API = "https://cloudflare-dns.com/dns-query";
 
-// ── TLD list ──────────────────────────────────────────────────────────────────
+// -- TLD list ------------------------------------------------------------------
 const ALL_TLDS = [
     ".com", ".net", ".org", ".io", ".co", ".app",
     ".dev", ".ai", ".xyz", ".info", ".biz", ".me",
     ".online", ".tech", ".site",
 ];
 
-// ── DOM refs ──────────────────────────────────────────────────────────────────
+// -- DOM refs ------------------------------------------------------------------
 const domainInput  = document.getElementById("domainInput");
 const checkBtn     = document.getElementById("checkBtn");
 const errorBox     = document.getElementById("errorBox");
@@ -25,7 +25,7 @@ const sumAvailable = document.getElementById("sumAvailable");
 const sumTaken     = document.getElementById("sumTaken");
 const sumUnknown   = document.getElementById("sumUnknown");
 
-// ── TLD chip rendering ────────────────────────────────────────────────────────
+// -- TLD chip rendering --------------------------------------------------------
 ALL_TLDS.forEach(tld => {
     const chip = document.createElement("button");
     chip.className   = "dc-tld-chip selected";
@@ -44,7 +44,7 @@ clearAllBtn.addEventListener("click", () => {
     tldGrid.querySelectorAll(".dc-tld-chip").forEach(c => c.classList.remove("selected"));
 });
 
-// ── Main check ────────────────────────────────────────────────────────────────
+// -- Main check ----------------------------------------------------------------
 checkBtn.addEventListener("click", runCheck);
 domainInput.addEventListener("keydown", e => { if (e.key === "Enter") runCheck(); });
 
@@ -125,7 +125,7 @@ async function runCheck() {
     setLoading(false);
 }
 
-// ── DNS-over-HTTPS check ──────────────────────────────────────────────────────
+// -- DNS-over-HTTPS check ------------------------------------------------------
 /**
  * Checks a domain via Cloudflare DoH.
  * Returns { status: "available"|"taken"|"unknown", detail: string }
@@ -198,7 +198,7 @@ async function dohQuery(name, type) {
     };
 }
 
-// ── Card helpers ──────────────────────────────────────────────────────────────
+// -- Card helpers --------------------------------------------------------------
 function buildCard(domain, status, _detail, message) {
     const card = document.createElement("div");
     card.className = `dc-result-card checking`;
@@ -238,7 +238,7 @@ function updateCard(card, domain, status, detail) {
     `;
 }
 
-// ── Helpers ───────────────────────────────────────────────────────────────────
+// -- Helpers -------------------------------------------------------------------
 function escHtml(str) {
     return String(str)
         .replace(/&/g, "&amp;")

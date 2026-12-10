@@ -93,7 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     };
 
-    /* ── Number formatting ───────────────────────────────────────────────────
+    /* -- Number formatting ---------------------------------------------------
        A fixed number of decimal places cannot work for a converter that spans
        nanometres to astronomical units: toFixed(6) showed 1 nm as 0.000000 km
        and padded every whole number with noise. Instead: 12 significant digits

@@ -16,7 +16,7 @@
     let lastPattern = '';
     let lastFlags   = '';
 
-    // ── Flag toggles ──────────────────────────────────────────────────────
+    // -- Flag toggles ------------------------------------------------------
     flagBtns.forEach(btn => {
         btn.addEventListener('click', () => {
             btn.classList.toggle('active');
@@ -30,7 +30,7 @@
         return f;
     }
 
-    // ── Live input listeners ──────────────────────────────────────────────
+    // -- Live input listeners ----------------------------------------------
     regexInput.addEventListener('input', run);
     testArea.addEventListener('input', () => { syncScroll(); run(); });
     testArea.addEventListener('scroll', syncScroll);
@@ -41,7 +41,7 @@
         hlLayer.scrollLeft = testArea.scrollLeft;
     }
 
-    // ── Main runner ───────────────────────────────────────────────────────
+    // -- Main runner -------------------------------------------------------
     function run() {
         const pattern = regexInput.value;
         const flags   = getFlags();
@@ -96,7 +96,7 @@
         updateSnippet(pattern, flags);
     }
 
-    // ── Highlight overlay ─────────────────────────────────────────────────
+    // -- Highlight overlay -------------------------------------------------
     function renderHighlight(text, matches) {
         if (matches.length === 0) { hlLayer.innerHTML = escHtml(text); return; }
 
@@ -112,7 +112,7 @@
         syncScroll();
     }
 
-    // ── Results list ──────────────────────────────────────────────────────
+    // -- Results list ------------------------------------------------------
     function renderNoMatches(msg) {
         matchBadge.textContent = '0 matches';
         matchBadge.classList.add('none');
@@ -150,7 +150,7 @@
         }).join('');
     }
 
-    // ── Code snippets ─────────────────────────────────────────────────────
+    // -- Code snippets -----------------------------------------------------
     snippetTabs.forEach(tab => {
         tab.addEventListener('click', () => {
             snippetTabs.forEach(t => t.classList.remove('active'));
@@ -219,7 +219,7 @@ print(result)`;
 
     function escapeSlashes(s) { return s.replace(/\//g, '\\/'); }
 
-    // ── Copy button ───────────────────────────────────────────────────────
+    // -- Copy button -------------------------------------------------------
     copyBtn.addEventListener('click', () => {
         navigator.clipboard.writeText(snippetCode.textContent).then(() => {
             copyBtn.textContent = 'Copied!';
@@ -228,7 +228,7 @@ print(result)`;
         });
     });
 
-    // ── HTML escape ───────────────────────────────────────────────────────
+    // -- HTML escape -------------------------------------------------------
     function escHtml(str) {
         return str
             .replace(/&/g, '&amp;')
@@ -237,7 +237,7 @@ print(result)`;
             .replace(/"/g, '&quot;');
     }
 
-    // ── Init with example ─────────────────────────────────────────────────
+    // -- Init with example -------------------------------------------------
     regexInput.value = '\\d+';
     testArea.value   = 'I have 3 apples and 42 oranges.';
     flagBtns.forEach(btn => { if (btn.dataset.flag === 'g') btn.classList.add('active'); });

@@ -2,7 +2,7 @@
 
 "use strict";
 
-// ── Character pools ────────────────────────────────────────────────────────
+// -- Character pools --------------------------------------------------------
 const POOLS = {
     upper:   "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
     lower:   "abcdefghijklmnopqrstuvwxyz",
@@ -11,7 +11,7 @@ const POOLS = {
 };
 const AMBIG = new Set([..."0O1lI"]);
 
-// ── DOM refs ───────────────────────────────────────────────────────────────
+// -- DOM refs ---------------------------------------------------------------
 const pgOutput      = document.getElementById("pgOutput");
 const pgLength      = document.getElementById("pgLength");
 const pgLenVal      = document.getElementById("pgLenVal");
@@ -25,7 +25,7 @@ const strengthLabel = document.getElementById("strengthLabel");
 const strengthDetails = document.getElementById("strengthDetails");
 const strengthTips  = document.getElementById("strengthTips");
 
-// ── Secure random int [0, max) ─────────────────────────────────────────────
+// -- Secure random int [0, max) ---------------------------------------------
 function randInt(max) {
     const arr = new Uint32Array(1);
     let n;
@@ -35,7 +35,7 @@ function randInt(max) {
     return n % max;
 }
 
-// ── Build character pool from checkboxes ──────────────────────────────────
+// -- Build character pool from checkboxes ----------------------------------
 function buildPool() {
     const excl = document.getElementById("pgExcludeAmbig").checked;
     let pool = "";
@@ -47,7 +47,7 @@ function buildPool() {
     return pool;
 }
 
-// ── Generate one password ─────────────────────────────────────────────────
+// -- Generate one password -------------------------------------------------
 function generateOne(length, pool) {
     if (!pool) return "";
     let pw = "";
@@ -55,7 +55,7 @@ function generateOne(length, pool) {
     return pw;
 }
 
-// ── Ensure at least one char from each chosen category ───────────────────
+// -- Ensure at least one char from each chosen category -------------------
 function ensureRequirements(pw, pool) {
     const checks = [
         { id: "pgUpper",   p: POOLS.upper },
@@ -87,7 +87,7 @@ function generate(count = 1) {
     return Array.from({ length: count }, () => ensureRequirements(generateOne(length, pool), pool));
 }
 
-// ── Render ─────────────────────────────────────────────────────────────────
+// -- Render -----------------------------------------------------------------
 pgGenBtn.addEventListener("click", () => {
     const count = parseInt(document.getElementById("pgCount").value, 10);
     const pws   = generate(count);
@@ -149,9 +149,9 @@ pgBatchArea.addEventListener("click", e => {
     });
 });
 
-// ─────────────────────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
 // Strength checker
-// ─────────────────────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
 const LEVELS = [
     { label: "Very Weak",  color: "#dc3545", pct: 12 },
     { label: "Weak",       color: "#fd7e14", pct: 30 },

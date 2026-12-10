@@ -4,7 +4,7 @@
 
 (function () {
 
-    // ── Element refs ──────────────────────────────────────────────────────
+    // -- Element refs ------------------------------------------------------
     const methodSelect   = document.getElementById('methodSelect');
     const urlInput       = document.getElementById('urlInput');
     const sendBtn        = document.getElementById('sendBtn');
@@ -26,7 +26,7 @@
     let snippetLang = 'js';
     let lastResponse = null;
 
-    // ── Tab switching ─────────────────────────────────────────────────────
+    // -- Tab switching -----------------------------------------------------
     document.querySelectorAll('.section-tab').forEach(tab => {
         tab.addEventListener('click', () => {
             document.querySelectorAll('.section-tab').forEach(t => t.classList.remove('active'));
@@ -57,7 +57,7 @@
         });
     });
 
-    // ── Body type ─────────────────────────────────────────────────────────
+    // -- Body type ---------------------------------------------------------
     document.querySelectorAll('input[name="bodyType"]').forEach(r => {
         r.addEventListener('change', () => {
             const v = r.value;
@@ -82,7 +82,7 @@
         return document.querySelector('input[name="bodyType"]:checked')?.value || 'none';
     }
 
-    // ── Auth type ─────────────────────────────────────────────────────────
+    // -- Auth type ---------------------------------------------------------
     document.querySelectorAll('input[name="authType"]').forEach(r => {
         r.addEventListener('change', renderAuthFields);
     });
@@ -121,7 +121,7 @@
         updatePreview();
     }
 
-    // ── Key-value list builder ────────────────────────────────────────────
+    // -- Key-value list builder --------------------------------------------
     document.querySelectorAll('.add-row-btn').forEach(btn => {
         btn.addEventListener('click', () => addKvRow(btn.dataset.target));
     });
@@ -149,7 +149,7 @@
         return pairs;
     }
 
-    // ── Live preview update ───────────────────────────────────────────────
+    // -- Live preview update -----------------------------------------------
     methodSelect.addEventListener('change', updatePreview);
     urlInput.addEventListener('input', updatePreview);
 
@@ -217,7 +217,7 @@
         updateSnippet();
     }
 
-    // ── Send request ──────────────────────────────────────────────────────
+    // -- Send request ------------------------------------------------------
     sendBtn.addEventListener('click', async () => {
         const { method, url, headers, body } = buildRequest();
 
@@ -275,7 +275,7 @@
         }
     });
 
-    // ── Field extractor ───────────────────────────────────────────────────
+    // -- Field extractor ---------------------------------------------------
     function renderFieldExtractor() {
         // Add a default row if empty
         const fl = document.getElementById('fieldList');
@@ -311,7 +311,7 @@
         extractedCode.style.display = '';
     }
 
-    // ── Code snippets ─────────────────────────────────────────────────────
+    // -- Code snippets -----------------------------------------------------
     function updateSnippet() {
         const { method, url, headers, body } = buildRequest();
         const h = Object.entries(headers);
@@ -409,7 +409,7 @@ ${mFlag}${hFlags ? hFlags + ' \\\n' : ''}${bFlag}  -s`;
         return `{\n${items}\n}`;
     }
 
-    // ── Copy buttons ──────────────────────────────────────────────────────
+    // -- Copy buttons ------------------------------------------------------
     function makeCopy(btnId, getTextFn) {
         document.getElementById(btnId).addEventListener('click', function () {
             navigator.clipboard.writeText(getTextFn()).then(() => {
@@ -426,10 +426,10 @@ ${mFlag}${hFlags ? hFlags + ' \\\n' : ''}${bFlag}  -s`;
                                  : responseRaw.style.display !== 'none'    ? responseRaw.textContent
                                  : responseHeaders.textContent);
 
-    // ── Utilities ─────────────────────────────────────────────────────────
+    // -- Utilities ---------------------------------------------------------
     function escAttr(s) { return s.replace(/"/g, '&quot;'); }
 
-    // ── Init ──────────────────────────────────────────────────────────────
+    // -- Init --------------------------------------------------------------
     addKvRow('paramsList');
     addKvRow('headersList', 'Accept', 'application/json');
     updatePreview();

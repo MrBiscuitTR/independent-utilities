@@ -1,7 +1,7 @@
 /* lorem-ipsum.js — pure JS, no dependencies */
 "use strict";
 
-// ── Word bank ────────────────────────────────────────────────────────────────
+// -- Word bank ----------------------------------------------------------------
 const WORDS = [
     "lorem","ipsum","dolor","sit","amet","consectetur","adipiscing","elit",
     "sed","do","eiusmod","tempor","incididunt","ut","labore","et","dolore",
@@ -25,7 +25,7 @@ const WORDS = [
 
 const CLASSIC_START = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.";
 
-// ── Helpers ──────────────────────────────────────────────────────────────────
+// -- Helpers ------------------------------------------------------------------
 function rnd(max) { return Math.floor(Math.random() * max); }
 
 function randomWord() { return WORDS[rnd(WORDS.length)]; }
@@ -45,7 +45,7 @@ function randomParagraph(sentMin = 3, sentMax = 7) {
     return sents.join(" ");
 }
 
-// ── Generate ─────────────────────────────────────────────────────────────────
+// -- Generate -----------------------------------------------------------------
 function generate(count, unit, classic, htmlWrap) {
     let parts = [];
 
@@ -75,7 +75,7 @@ function generate(count, unit, classic, htmlWrap) {
     return unit === "paragraphs" ? parts.join("\n\n") : parts.join(" ");
 }
 
-// ── DOM ──────────────────────────────────────────────────────────────────────
+// -- DOM ----------------------------------------------------------------------
 const countEl   = document.getElementById("loremCount");
 const unitEl    = document.getElementById("loremUnit");
 const classicEl = document.getElementById("startClassic");

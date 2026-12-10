@@ -9,7 +9,7 @@ let wgPeerCount  = 0;
 let wgFwdCount   = 0;
 let ovFwdCount   = 0;
 
-// ── Tab switching ─────────────────────────────────────────────────────────────
+// -- Tab switching -------------------------------------------------------------
 document.getElementById("vpnTabs").addEventListener("click", e => {
     const btn = e.target.closest(".vtab");
     if (!btn) return;
@@ -19,9 +19,9 @@ document.getElementById("vpnTabs").addEventListener("click", e => {
     document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
 });
 
-// ─────────────────────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
 // WireGuard — Peer management
-// ─────────────────────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
 function addWgPeer() {
     wgPeerCount++;
     const id = `wgpeer_${wgPeerCount}`;
@@ -104,9 +104,9 @@ function removeWgPeer(id) {
     }
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
 // WireGuard — Port forwarding rule management
-// ─────────────────────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
 function addWgPortFwd() {
     wgFwdCount++;
     const id = `wgfwd_${wgFwdCount}`;
@@ -168,9 +168,9 @@ function removePortFwd(id, containerId) {
     }
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
 // WireGuard — Build iptables PostUp/PostDown lines
-// ─────────────────────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
 function buildWgIptables() {
     const outIface   = document.getElementById("wgOutIface").value.trim() || "eth0";
     const masquerade = document.getElementById("wgMasquerade").checked;
@@ -245,9 +245,9 @@ function buildWgIptables() {
     return { postUp, postDown };
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
 // WireGuard — Generate server config
-// ─────────────────────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
 function genWgServer() {
     const privKey   = document.getElementById("wgServerPrivKey").value.trim();
     const port      = document.getElementById("wgPort").value || "51820";
@@ -284,9 +284,9 @@ function genWgServer() {
     renderOutput("wgOutput", [{ label: "Server Config", path: "/etc/wireguard/wg0.conf", content: lines.join("\n") }]);
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
 // WireGuard — Generate client configs
-// ─────────────────────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
 function genWgClients() {
     const serverPubKey = document.getElementById("wgServerPubKey").value.trim();
     const serverIP     = document.getElementById("wgServerIP").value.trim();
@@ -343,9 +343,9 @@ function genWgClients() {
     renderOutput("wgOutput", outputs);
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
 // OpenVPN — Port forwarding rule management
-// ─────────────────────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
 function addOvPortFwd() {
     ovFwdCount++;
     const id = `ovfwd_${ovFwdCount}`;
@@ -398,9 +398,9 @@ function addOvPortFwd() {
     container.appendChild(row);
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
 // OpenVPN — Build iptables lines for up/down scripts
-// ─────────────────────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
 function buildOvIptables() {
     const outIface   = document.getElementById("ovOutIface").value.trim() || "eth0";
     const nat        = document.getElementById("ovNAT").checked;
@@ -445,9 +445,9 @@ function buildOvIptables() {
     return { up, down };
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
 // OpenVPN — Generate configs
-// ─────────────────────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
 function genOvpn() {
     const subnet     = document.getElementById("ovSubnet").value.trim() || "10.8.0.0 255.255.255.0";
     const port       = document.getElementById("ovPort").value || "1194";
@@ -596,9 +596,9 @@ function genOvpn() {
     renderOutput("ovpnOutput", outputs);
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
 // Render output blocks
-// ─────────────────────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
 function renderOutput(containerId, outputs) {
     const container = document.getElementById(containerId);
     container.innerHTML = outputs.map((o, i) => {
@@ -627,9 +627,9 @@ function escHtml(s) {
     return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
 // Tooltip
-// ─────────────────────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
 const tooltip = document.getElementById("vpnTooltip");
 
 function showTip(icon) {
@@ -662,9 +662,9 @@ document.addEventListener("click", e => {
     }
 });
 
-// ─────────────────────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
 // Wiring
-// ─────────────────────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
 document.getElementById("addWgPeer").addEventListener("click", addWgPeer);
 document.getElementById("addWgPortFwd").addEventListener("click", addWgPortFwd);
 document.getElementById("genWgServer").addEventListener("click", genWgServer);

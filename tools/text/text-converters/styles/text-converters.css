@@ -67,7 +67,7 @@
 .copy-btn:hover { background: var(--color-primary-dk); }
 .copy-btn.copied { background: #28a745; }
 
-/* ── Color section ─────────────────────────────────────────────────────────── */
+/* -- Color section ----------------------------------------------------------- */
 .color-layout {
     display: flex;
     gap: 0.8rem;
@@ -171,7 +171,7 @@
 
 .mono { font-family: var(--font-mono); font-size: 0.9rem; }
 
-/* ── Options row (encoding / separator / prefix selects) ───────────────────── */
+/* -- Options row (encoding / separator / prefix selects) --------------------- */
 .conv-options {
     display: flex;
     flex-wrap: wrap;
@@ -239,7 +239,7 @@
     background: var(--color-bg);
 }
 
-/* ── Base64 extras: image preview, data URL, download ──────────────────────── */
+/* -- Base64 extras: image preview, data URL, download ------------------------ */
 .b64-extra {
     display: flex;
     gap: 1rem;

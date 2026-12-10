@@ -2,7 +2,7 @@
 
 .vpn-main { max-width: 900px; }
 
-/* ── Tabs ──────────────────────────────────────────────────────────────────── */
+/* -- Tabs -------------------------------------------------------------------- */
 .vpn-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
 
 .vtab {
@@ -23,7 +23,7 @@
 .vpn-panel { display: none; }
 .vpn-panel.active { display: block; }
 
-/* ── Sections ──────────────────────────────────────────────────────────────── */
+/* -- Sections ---------------------------------------------------------------- */
 .vpn-section {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -75,7 +75,7 @@
     margin-top: 0.5rem;
 }
 
-/* ── Fields ────────────────────────────────────────────────────────────────── */
+/* -- Fields ------------------------------------------------------------------ */
 .vpn-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -95,7 +95,7 @@
     flex-wrap: wrap;
 }
 
-/* ── Routing row ───────────────────────────────────────────────────────────── */
+/* -- Routing row ------------------------------------------------------------- */
 .vpn-routing-row {
     display: flex;
     align-items: center;
@@ -104,7 +104,7 @@
     flex-wrap: wrap;
 }
 
-/* ── Options group ─────────────────────────────────────────────────────────── */
+/* -- Options group ----------------------------------------------------------- */
 .vpn-option-group {
     display: flex;
     flex-direction: column;
@@ -129,7 +129,7 @@
     flex-shrink: 0;
 }
 
-/* ── Port forward rows ─────────────────────────────────────────────────────── */
+/* -- Port forward rows ------------------------------------------------------- */
 .vpn-portfwd-row {
     display: grid;
     grid-template-columns: 80px 60px 1fr 60px auto;
@@ -175,7 +175,7 @@
 }
 .vpn-del-btn:hover { background: #f5c2c7; }
 
-/* ── Textarea ──────────────────────────────────────────────────────────────── */
+/* -- Textarea ---------------------------------------------------------------- */
 .vpn-textarea {
     font-family: var(--font-mono);
     font-size: 0.82rem;
@@ -197,7 +197,7 @@
     border-radius: 3px;
 }
 
-/* ── Peer rows ─────────────────────────────────────────────────────────────── */
+/* -- Peer rows --------------------------------------------------------------- */
 .vpn-peer-row {
     background: #f8fafd;
     border: 1px solid var(--color-border);
@@ -233,12 +233,12 @@
     gap: 0.6rem;
 }
 
-/* ── Client routing select ─────────────────────────────────────────────────── */
+/* -- Client routing select --------------------------------------------------- */
 .vpn-peer-routing {
     grid-column: 1 / -1;
 }
 
-/* ── Buttons ───────────────────────────────────────────────────────────────── */
+/* -- Buttons ----------------------------------------------------------------- */
 .vpn-add-btn {
     background: #e8f0fe;
     color: var(--color-primary);
@@ -258,7 +258,7 @@
 .vpn-sec-btn { background: #6c757d; }
 .vpn-sec-btn:hover { background: #545b62; }
 
-/* ── Output ────────────────────────────────────────────────────────────────── */
+/* -- Output ------------------------------------------------------------------ */
 .vpn-output-block { margin-bottom: 1rem; }
 
 .vpn-output-header {
@@ -305,7 +305,7 @@
 .vpn-copy-btn:hover { background: #d0e3fc; }
 .vpn-copy-btn.copied { background: #d4edda; color: #155724; border-color: #c3e6cb; }
 
-/* ── Reference cards ───────────────────────────────────────────────────────── */
+/* -- Reference cards --------------------------------------------------------- */
 .vpn-ref-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -350,7 +350,7 @@
     line-height: 1.55;
 }
 
-/* ── No rules msg ──────────────────────────────────────────────────────────── */
+/* -- No rules msg ------------------------------------------------------------ */
 .vpn-no-rules {
     font-size: 0.86rem;
     color: var(--color-text-muted);
@@ -359,7 +359,7 @@
     padding: 0.3rem 0;
 }
 
-/* ── Tooltip ───────────────────────────────────────────────────────────────── */
+/* -- Tooltip ----------------------------------------------------------------- */
 .vpn-info-icon { cursor: pointer; font-size: 0.8rem; opacity: 0.7; user-select: none; flex-shrink: 0; }
 .vpn-info-icon:hover { opacity: 1; }
 
@@ -379,7 +379,7 @@
 }
 .vpn-tooltip.visible { display: block; }
 
-/* ── Responsive ─────────────────────────────────────────────────────────────── */
+/* -- Responsive --------------------------------------------------------------- */
 @media (max-width: 640px) {
     .vpn-grid { grid-template-columns: 1fr; }
     .vpn-peer-grid { grid-template-columns: 1fr; }
