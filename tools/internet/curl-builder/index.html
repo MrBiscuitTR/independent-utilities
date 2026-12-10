@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- CSP -->
+    <!-- No connect-src: this page never sends anything. It only writes a command for you to run. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; child-src 'self' blob:; form-action 'self'; base-uri 'none'; object-src 'none'; frame-src 'none';">
+    <!-- /CSP -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO -->
+    <title>cURL Command Builder — Build curl Commands Visually (Bash, PowerShell, CMD)</title>
+    <meta name="description" content="Build curl commands without memorizing flags. Fill in a URL, headers, body and auth, search every curl option in plain English (e.g. “ignore certificate”, “follow redirect”), and get a correctly quoted command for Bash, PowerShell or Windows CMD.">
+    <link rel="canonical" href="https://utilities.cagancalidag.com/tools/internet/curl-builder/">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#4a90e2">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Independent Utilities">
+    <meta property="og:title" content="cURL Command Builder — Build curl Commands Visually">
+    <meta property="og:description" content="Build curl commands without memorizing flags. Search every curl option in plain English and get a correctly quoted command for Bash, PowerShell or Windows CMD.">
+    <meta property="og:url" content="https://utilities.cagancalidag.com/tools/internet/curl-builder/">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="cURL Command Builder — Build curl Commands Visually">
+    <meta name="twitter:description" content="Build curl commands without memorizing flags. Search every curl option in plain English and get a correctly quoted command for Bash, PowerShell or Windows CMD.">
+    <script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "cURL Command Builder",
+      "url": "https://utilities.cagancalidag.com/tools/internet/curl-builder/",
+      "description": "Build curl commands without memorizing flags. Fill in a URL, headers, body and auth, search every curl option in plain English, and get a correctly quoted command for Bash, PowerShell or Windows CMD.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any (runs in a web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+      },
+      "featureList": [
+            "Every curl command-line option, searchable in plain English",
+            "Official curl descriptions plus plain-language explanations and examples",
+            "Method, URL, query parameters, headers, JSON, form, multipart and file bodies",
+            "Basic, Digest, NTLM, Kerberos, Bearer, API-key and AWS SigV4 auth",
+            "Correct quoting for Bash/zsh, PowerShell 7, Windows PowerShell 5.1 and CMD",
+            "Line-by-line explanation of the generated command",
+            "Runs entirely in your browser — nothing is sent anywhere"
+      ],
+      "creator": {
+            "@type": "Person",
+            "name": "Çağan Efe Çalıdağ",
+            "url": "https://cagancalidag.com"
+      },
+      "isPartOf": {
+            "@type": "WebSite",
+            "name": "Independent Utilities",
+            "url": "https://utilities.cagancalidag.com/"
+      }
+}
+    </script>
+    <!-- /SEO -->
+    <link rel="icon" href="/icons/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/css/tools.css">
+    <link rel="stylesheet" href="styles/curl-builder.css">
+</head>
+<body class="tool-body has-about">
+    <header class="tool-header">
+        <a href="/" class="back-btn" aria-label="Back to hub">&#8592; <span class="back-label">Hub</span></a>
+        <h1 class="tool-title">cURL Command Builder</h1>
+        <p class="tool-subtitle">Build a curl command by filling in a form — no flags to memorize.</p>
+    </header>
+
+    <main class="tool-main cb-main">
+
+        <p class="cb-import-note" id="importNote" hidden>Request imported from the API Request Builder. Add any curl options you need below.</p>
+
+        <!-- ── Shell ─────────────────────────────────────────────────────── -->
+        <div class="section-card cb-shell-card">
+            <div class="cb-shell-row">
+                <span class="cb-step">Where will you run it?</span>
+                <div class="cb-shells" role="radiogroup" aria-label="Shell">
+                    <button class="cb-shell active" data-shell="bash" role="radio" aria-checked="true">Linux / macOS<small>Bash, zsh</small></button>
+                    <button class="cb-shell" data-shell="ps7" role="radio" aria-checked="false">PowerShell 7.3+<small>pwsh</small></button>
+                    <button class="cb-shell" data-shell="ps5" role="radio" aria-checked="false">Windows PowerShell<small>5.1, built into Windows</small></button>
+                    <button class="cb-shell" data-shell="cmd" role="radio" aria-checked="false">Command Prompt<small>cmd.exe</small></button>
+                </div>
+            </div>
+            <p class="cb-shell-note" id="shellNote"></p>
+        </div>
+
+        <div class="cb-layout">
+        <div class="cb-builder">
+
+            <!-- ── 1. Request ────────────────────────────────────────────── -->
+            <div class="section-card">
+                <div class="section-header"><span class="section-title">1 · Request</span></div>
+                <div class="cb-url-bar">
+                    <select id="methodSelect" class="method-select" aria-label="HTTP method">
+                        <option>GET</option>
+                        <option>POST</option>
+                        <option>PUT</option>
+                        <option>PATCH</option>
+                        <option>DELETE</option>
+                        <option>HEAD</option>
+                        <option>OPTIONS</option>
+                        <option value="CUSTOM">Other…</option>
+                    </select>
+                    <input type="text" id="methodCustom" class="method-custom" placeholder="e.g. PROPFIND" spellcheck="false" aria-label="Custom method" hidden>
+                    <input type="text" id="urlInput" class="url-input" placeholder="https://api.example.com/endpoint" spellcheck="false" aria-label="URL">
+                </div>
+
+                <div class="section-tabs" role="tablist">
+                    <button class="section-tab active" data-tab="params">Params</button>
+                    <button class="section-tab" data-tab="headers">Headers</button>
+                    <button class="section-tab" data-tab="body">Body</button>
+                    <button class="section-tab" data-tab="auth">Auth</button>
+                </div>
+
+                <!-- Params -->
+                <div class="tab-pane active" id="tab-params">
+                    <p class="cb-help">Query parameters are added to the end of the URL (<code>?name=value&amp;…</code>) and encoded for you.</p>
+                    <div class="kv-list" id="paramsList"></div>
+                    <button class="add-row-btn" data-target="paramsList">+ Add param</button>
+                </div>
+
+                <!-- Headers -->
+                <div class="tab-pane" id="tab-headers">
+                    <p class="cb-help">Each header becomes <code>-H "Name: value"</code>. Leave the value empty to send the header with no value.</p>
+                    <div class="kv-list" id="headersList"></div>
+                    <button class="add-row-btn" data-target="headersList">+ Add header</button>
+                </div>
+
+                <!-- Body -->
+                <div class="tab-pane" id="tab-body">
+                    <div class="body-type-row">
+                        <label class="radio-label"><input type="radio" name="bodyType" value="none" checked> None</label>
+                        <label class="radio-label"><input type="radio" name="bodyType" value="json"> JSON</label>
+                        <label class="radio-label"><input type="radio" name="bodyType" value="urlenc"> Form (URL-encoded)</label>
+                        <label class="radio-label"><input type="radio" name="bodyType" value="multipart"> Multipart / file upload</label>
+                        <label class="radio-label"><input type="radio" name="bodyType" value="raw"> Raw text</label>
+                        <label class="radio-label"><input type="radio" name="bodyType" value="file"> File</label>
+                    </div>
+
+                    <p class="cb-help" data-body="none">No body is sent. Pick a type above to send data (curl then switches to POST unless you chose another method).</p>
+
+                    <div data-body="raw" hidden class="cb-field-row">
+                        <label for="rawType">Content type</label>
+                        <select id="rawType" class="tool-select cb-inline-select">
+                            <option value="text/plain">text/plain</option>
+                            <option value="application/xml">application/xml</option>
+                            <option value="text/html">text/html</option>
+                            <option value="text/csv">text/csv</option>
+                            <option value="application/x-www-form-urlencoded">application/x-www-form-urlencoded</option>
+                            <option value="">(don't set one)</option>
+                            <option value="custom">Other…</option>
+                        </select>
+                        <input type="text" id="rawTypeCustom" class="tool-input cb-inline-input" placeholder="e.g. application/graphql" spellcheck="false" aria-label="Custom content type">
+                    </div>
+
+                    <div data-body="json raw" hidden>
+                        <textarea id="bodyText" class="body-textarea" spellcheck="false" aria-label="Request body"></textarea>
+                        <div id="bodyError" class="body-error" hidden></div>
+                    </div>
+                    <label class="cb-check" data-body="json" hidden><input type="checkbox" id="jsonShortcut"> Use the <code>--json</code> shortcut (shorter, needs curl 7.82 or newer)</label>
+                    <label class="cb-check cb-check-top" data-body="json raw" hidden><input type="checkbox" id="bodyTemp">
+                        <span>Send the body from a temporary file
+                            <small>The command first writes the body to a new temporary file with a random name, sends that file, then deletes it. Use this when the body has accents, emoji or other non-English characters and you run curl.exe on Windows (they otherwise arrive garbled), or to keep line breaks in Command Prompt.</small></span></label>
+
+                    <div data-body="urlenc" hidden>
+                        <p class="cb-help">Like submitting an HTML form. Each field becomes <code>--data-urlencode name=value</code>, so spaces, &amp; and = in values are safe.</p>
+                        <div class="kv-list" id="urlencList"></div>
+                        <button class="add-row-btn" data-target="urlencList">+ Add field</button>
+                        <label class="cb-check"><input type="checkbox" id="urlencGet"> Send the fields in the URL with a GET instead (<code>-G</code>)</label>
+                    </div>
+
+                    <div data-body="multipart" hidden>
+                        <p class="cb-help">Like a form with a file picker (<code>multipart/form-data</code>). “File” fields upload a file from your computer; give its path as you'd type it in the terminal.</p>
+                        <div class="mp-list" id="multipartList"></div>
+                        <button class="add-row-btn" id="addPartBtn">+ Add field</button>
+                    </div>
+
+                    <div data-body="file" hidden class="cb-grid">
+                        <label for="bodyFile">File path</label>
+                        <input type="text" id="bodyFile" class="tool-input" placeholder="e.g. ./data.json or C:\Users\me\data.bin" spellcheck="false">
+                        <label for="fileMode">How</label>
+                        <select id="fileMode" class="tool-select">
+                            <option value="data">Send as the request body (--data-binary @file)</option>
+                            <option value="upload">Upload the file (-T, a PUT over HTTP)</option>
+                        </select>
+                        <label for="fileType">Content type</label>
+                        <input type="text" id="fileType" class="tool-input" placeholder="optional, e.g. application/octet-stream" spellcheck="false">
+                    </div>
+                </div>
+
+                <!-- Auth -->
+                <div class="tab-pane" id="tab-auth">
+                    <div class="cb-field-row">
+                        <label for="authType">Type</label>
+                        <select id="authType" class="tool-select cb-inline-select">
+                            <option value="none">None</option>
+                            <option value="basic">Username &amp; password (Basic)</option>
+                            <option value="bearer">Bearer token / JWT</option>
+                            <option value="apikey">API key in a header</option>
+                            <option value="apiquery">API key in the URL</option>
+                            <option value="digest">Digest</option>
+                            <option value="ntlm">NTLM (Windows)</option>
+                            <option value="negotiate">Kerberos / Negotiate (SSO)</option>
+                            <option value="aws">AWS Signature V4</option>
+                        </select>
+                    </div>
+                    <p class="cb-help" id="authHint"></p>
+                    <div class="cb-grid">
+                        <label for="authUser" data-auth="basic digest ntlm" hidden>Username</label>
+                        <input type="text" id="authUser" class="tool-input" data-auth="basic digest ntlm" placeholder="e.g. alice" spellcheck="false" autocomplete="off" hidden>
+                        <label for="authPass" data-auth="basic digest ntlm" hidden>Password</label>
+                        <input type="password" id="authPass" class="tool-input" data-auth="basic digest ntlm" placeholder="leave empty to be asked when you run it" autocomplete="new-password" hidden>
+                        <label for="authToken" data-auth="bearer" hidden>Token</label>
+                        <input type="text" id="authToken" class="tool-input" data-auth="bearer" placeholder="e.g. eyJhbGciOi…" spellcheck="false" autocomplete="off" hidden>
+                        <label for="apiKeyName" data-auth="apikey" hidden>Header name</label>
+                        <input type="text" id="apiKeyName" class="tool-input" data-auth="apikey" value="X-API-Key" spellcheck="false" hidden>
+                        <label for="apiKeyValue" data-auth="apikey" hidden>Key</label>
+                        <input type="text" id="apiKeyValue" class="tool-input" data-auth="apikey" placeholder="your API key" spellcheck="false" autocomplete="off" hidden>
+                        <label for="apiQName" data-auth="apiquery" hidden>Parameter name</label>
+                        <input type="text" id="apiQName" class="tool-input" data-auth="apiquery" value="api_key" spellcheck="false" hidden>
+                        <label for="apiQValue" data-auth="apiquery" hidden>Key</label>
+                        <input type="text" id="apiQValue" class="tool-input" data-auth="apiquery" placeholder="your API key" spellcheck="false" autocomplete="off" hidden>
+                        <label for="awsRegion" data-auth="aws" hidden>Region</label>
+                        <input type="text" id="awsRegion" class="tool-input" data-auth="aws" placeholder="e.g. eu-west-1" spellcheck="false" hidden>
+                        <label for="awsService" data-auth="aws" hidden>Service</label>
+                        <input type="text" id="awsService" class="tool-input" data-auth="aws" placeholder="e.g. s3, execute-api" spellcheck="false" hidden>
+                        <label for="awsKey" data-auth="aws" hidden>Access key ID</label>
+                        <input type="text" id="awsKey" class="tool-input" data-auth="aws" placeholder="e.g. AKIAIOSFODNN7EXAMPLE" spellcheck="false" autocomplete="off" hidden>
+                        <label for="awsSecret" data-auth="aws" hidden>Secret access key</label>
+                        <input type="password" id="awsSecret" class="tool-input" data-auth="aws" placeholder="your secret key" autocomplete="new-password" hidden>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── 2. Options ────────────────────────────────────────────── -->
+            <div class="section-card">
+                <div class="section-header"><span class="section-title">2 · curl options <span class="cb-count" id="selectedCount"></span></span></div>
+
+                <div class="cb-pane">
+                    <p class="cb-help">Common needs, one click:</p>
+                    <div class="quick-chips">
+                        <button class="quick-chip" data-add="location">Follow redirects</button>
+                        <button class="quick-chip" data-add="insecure">Ignore certificate errors</button>
+                        <button class="quick-chip" data-add="show-headers">Show response headers</button>
+                        <button class="quick-chip" data-add="verbose">Show everything (debug)</button>
+                        <button class="quick-chip" data-add="silent show-error">Hide the progress bar</button>
+                        <button class="quick-chip" data-add="fail-with-body">Fail on HTTP errors</button>
+                        <button class="quick-chip" data-add="output">Save to a file</button>
+                        <button class="quick-chip" data-add="max-time">Time limit</button>
+                        <button class="quick-chip" data-add="retry">Retry on failure</button>
+                        <button class="quick-chip" data-add="compressed">Accept compression</button>
+                        <button class="quick-chip" data-add="user-agent">Set user agent</button>
+                        <button class="quick-chip" data-add="proxy">Use a proxy</button>
+                    </div>
+
+                    <div class="selected-list" id="selectedList"></div>
+                    <p class="cb-empty" id="selectedEmpty">No extra options yet. Click a chip above or search below.</p>
+                </div>
+
+                <div class="cb-search-area" id="optSearchArea">
+                    <div class="cb-search-row">
+                        <input type="search" id="optSearch" class="tool-input cb-search" placeholder="Describe what you need — e.g. “ignore certificate”, “follow redirect”, “use a different IP”, “timeout”" spellcheck="false" aria-label="Search curl options">
+                        <select id="optCategory" class="tool-select cb-cat" aria-label="Category">
+                            <option value="">All categories</option>
+                        </select>
+                    </div>
+                    <div class="cb-search-meta">
+                        <span>Searching <strong id="optTotal"></strong> options from the official curl <span id="manualVersion"></span> manual.</span>
+                        <label class="cb-check cb-check-inline"><input type="checkbox" id="optDeprecated"> Include deprecated</label>
+                    </div>
+                    <div class="cb-results-title" id="optResultsTitle"></div>
+                    <div class="opt-results" id="optResults"></div>
+                    <button class="add-row-btn cb-more" id="optMore" hidden></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── 3. Command ──────────────────────────────────────────────── -->
+        <aside class="cb-output">
+            <div class="section-card">
+                <div class="section-header">
+                    <span class="section-title">3 · Your command</span>
+                    <button class="copy-btn" id="copyCmd">Copy command</button>
+                </div>
+                <div class="cb-format-row">
+                    <label>Layout
+                        <select id="layoutSelect" class="tool-select cb-mini-select">
+                            <option value="multi">One option per line</option>
+                            <option value="single">Single line</option>
+                        </select>
+                    </label>
+                    <label>Flags
+                        <select id="namesSelect" class="tool-select cb-mini-select">
+                            <option value="long">Long (--location)</option>
+                            <option value="short">Short (-L)</option>
+                        </select>
+                    </label>
+                </div>
+                <pre id="cmdOut" class="code-block cb-cmd" aria-live="polite"></pre>
+                <ul class="cmd-warnings" id="cmdWarnings" hidden></ul>
+                <details class="cb-explain-wrap" open>
+                    <summary>What each part does</summary>
+                    <ul class="cmd-explain" id="cmdExplain"></ul>
+                </details>
+                <div class="cb-output-foot">
+                    <button class="add-row-btn cb-reset" id="resetAll">Start over</button>
+                </div>
+            </div>
+        </aside>
+        </div>
+
+        <!-- Small screens: the command card is far below, so keep copy one tap away. -->
+        <div class="cb-mobile-bar" id="mobileBar">
+            <button class="cb-mb-show" id="mbShow">Show command &darr;</button>
+            <button class="copy-btn" id="mbCopy">Copy command</button>
+        </div>
+
+    </main>
+
+
+    <!-- ABOUT -->
+    <section class="tool-about">
+      <h2>Build curl commands without learning curl</h2>
+      <p>curl has more than 250 options, and the one you need is usually hiding behind a name you would
+        never guess — skipping certificate checks is <code>-k</code>, following redirects is
+        <code>-L</code>, pointing a hostname at a different IP is <code>--resolve</code>. Here you describe
+        what you want in your own words (“ignore ssl”, “redirect”, “use a different IP”, “save to file”) and
+        the search finds the right option, with curl's official description, a plain-English explanation,
+        and an example of what to type.</p>
+      <h3>How it works</h3>
+      <ul>
+        <li><strong>Request</strong> — method, URL, query parameters, headers, a JSON, form, multipart or file
+          body, and authentication (Basic, Bearer, API key, Digest, NTLM, Kerberos or AWS SigV4) are turned
+          into the matching curl flags for you.</li>
+        <li><strong>Options</strong> — every curl command-line option, grouped into categories and
+          searchable. Options that take a value get a field with an example, and options with a fixed set of
+          values get a dropdown.</li>
+        <li><strong>Shell</strong> — quoting rules differ a lot between shells. Bash and zsh get single
+          quotes and <code>\</code> line breaks; PowerShell gets <code>curl.exe</code> (plain
+          <code>curl</code> can be an alias of <code>Invoke-WebRequest</code>) and backtick line breaks;
+          Windows PowerShell 5.1 also needs embedded double quotes escaped as <code>\"</code>; Command Prompt
+          gets double quotes and <code>^</code> line breaks.</li>
+      </ul>
+      <p>Nothing is sent anywhere: this page only writes the command, you run it. Passwords and tokens you
+        type stay in this tab and are not saved. To test a request in the browser first, use the
+        <a href="/tools/internet/api-builder/">API Request Builder</a> and open it here from its cURL tab.</p>
+    </section>
+    <!-- /ABOUT -->
+
+    <footer class="tool-footer">
+        <p class="tool-footer-text">&copy; 2024 –<script>document.write(new Date().getFullYear());</script> Çağan Efe Çalıdağ (<a href="https://cagancalidag.com" target="_blank" rel="noopener">cagancalidag.com</a>). All rights reserved.</p>
+    </footer>
+
+    <script src="./js/curl-options.js"></script>
+    <script src="./js/curl-builder.js"></script>
+</body>
+</html>

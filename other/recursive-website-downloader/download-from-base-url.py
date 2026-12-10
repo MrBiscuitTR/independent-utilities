@@ -1073,9 +1073,9 @@ class Display:
             print(f"  {C.BOLD}{'TOTAL':<{c1}} {tot_f:>{c2}} {_fmt_bytes(tot_s):>{c3}}{C.RST}")
 
         print()
-        print(C.BOLD + C.CYAN + "═" * 52 + C.RST)
+        print(C.BOLD + C.CYAN + "=" * 52 + C.RST)
         print(C.BOLD + "  DOWNLOAD COMPLETE" + C.RST)
-        print(C.BOLD + C.CYAN + "═" * 52 + C.RST)
+        print(C.BOLD + C.CYAN + "=" * 52 + C.RST)
         print(f"  {C.DIM}Directory :{C.RST} {output_dir}")
         print(f"  {C.DIM}Log file  :{C.RST} {output_dir / META_FILENAME}")
 

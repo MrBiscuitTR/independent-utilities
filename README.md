@@ -66,6 +66,7 @@ These libraries are downloaded and hosted locally. No CDN requests occur at runt
 - `pica.min.js` (High-quality image resizing)
 - `jszip.min.js` (ZIP file generation)
 - `marked.js` (Markdown → HTML conversion)
+- `cvss40.js` (FIRST's CVSS v4.0 reference calculator, BSD-2-Clause — CVSS Calculator)
 
 ---
 
@@ -79,6 +80,7 @@ These are built-in browser APIs used by tools:
 - `navigator.userAgent`
 - `window.open`
 - `localStorage`
+- `screen`, `devicePixelRatio`, `requestAnimationFrame` (screen resolution & refresh rate)
 
 ---
 

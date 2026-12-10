@@ -293,6 +293,20 @@
 
 .snippet-tab.active { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
 
+/* ── Snippet footer (link to the cURL builder) ─────────────────────────────── */
+.snippet-tabs { flex-wrap: wrap; }
+
+.snippet-foot {
+    padding: 0.6rem 1rem;
+    border-top: 1px solid var(--color-border);
+    background: #f0f4fa;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+.snippet-foot[hidden] { display: none; }
+.snippet-foot a { color: var(--color-primary-dk); font-weight: 600; text-decoration: none; }
+.snippet-foot a:hover { text-decoration: underline; }
+
 /* ── Copy button ────────────────────────────────────────────────────────────── */
 .copy-btn {
     padding: 0.3rem 0.8rem;

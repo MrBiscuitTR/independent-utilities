@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- CSP -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; child-src 'self' blob:; form-action 'self'; base-uri 'none'; object-src 'none'; frame-src 'none';">
+    <!-- /CSP -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO -->
+    <title>CVSS Calculator — v4.0, v3.1, v3.0 & v2.0 Scores and Vectors</title>
+    <meta name="description" content="Free CVSS calculator for versions 4.0, 3.1, 3.0 and 2.0. Pick each metric from a dropdown with a plain-English explanation, get the base, temporal/threat and environmental scores, severity and vector string — or paste a vector to decode it.">
+    <link rel="canonical" href="https://utilities.cagancalidag.com/tools/other-tools/cvss-calculator/">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#4a90e2">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Independent Utilities">
+    <meta property="og:title" content="CVSS Calculator — v4.0, v3.1, v3.0 & v2.0 Scores and Vectors">
+    <meta property="og:description" content="Free CVSS calculator for versions 4.0, 3.1, 3.0 and 2.0. Pick each metric from a dropdown with a plain-English explanation, get the base, temporal/threat and environmental scores, severity and vector string — or paste a vector to decode it.">
+    <meta property="og:url" content="https://utilities.cagancalidag.com/tools/other-tools/cvss-calculator/">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="CVSS Calculator — v4.0, v3.1, v3.0 & v2.0 Scores and Vectors">
+    <meta name="twitter:description" content="Free CVSS calculator for versions 4.0, 3.1, 3.0 and 2.0. Pick each metric from a dropdown with a plain-English explanation, get the base, temporal/threat and environmental scores, severity and vector string — or paste a vector to decode it.">
+    <script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "CVSS Calculator",
+      "url": "https://utilities.cagancalidag.com/tools/other-tools/cvss-calculator/",
+      "description": "Free CVSS calculator for versions 4.0, 3.1, 3.0 and 2.0. Pick each metric from a dropdown with a plain-English explanation, get the base, temporal/threat and environmental scores, severity and vector string — or paste a vector to decode it.",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Any (runs in a web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+      },
+      "featureList": [
+            "CVSS v4.0, v3.1, v3.0 and v2.0",
+            "Base, temporal / threat, environmental and supplemental metrics",
+            "Plain-English explanation for every metric and value",
+            "Paste a vector string to decode and edit it",
+            "Shareable link that reproduces the score",
+            "v4.0 scored with FIRST's official reference implementation"
+      ],
+      "creator": {
+            "@type": "Person",
+            "name": "Çağan Efe Çalıdağ",
+            "url": "https://cagancalidag.com"
+      },
+      "isPartOf": {
+            "@type": "WebSite",
+            "name": "Independent Utilities",
+            "url": "https://utilities.cagancalidag.com/"
+      }
+}
+    </script>
+    <!-- /SEO -->
+    <link rel="icon" href="/icons/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/css/tools.css">
+    <link rel="stylesheet" href="styles/cvss-calculator.css">
+</head>
+<body class="tool-body has-about">
+    <header class="tool-header">
+        <a href="/" class="back-btn" aria-label="Back to hub">&#8592; <span class="back-label">Hub</span></a>
+        <h1 class="tool-title">CVSS Calculator</h1>
+        <p class="tool-subtitle">Score a vulnerability with CVSS v4.0, v3.1, v3.0 or v2.0 — or decode a vector string.</p>
+    </header>
+
+    <main class="tool-main cvss-main">
+
+        <!-- ── Version selector ──────────────────────────────────────────── -->
+        <div class="cvss-version-bar">
+            <span class="cvss-version-label" id="versionLabel">CVSS version</span>
+            <div class="cvss-vtabs" role="tablist" aria-labelledby="versionLabel">
+                <button class="cvss-vtab" role="tab" data-ver="4.0">4.0</button>
+                <button class="cvss-vtab active" role="tab" data-ver="3.1" aria-selected="true">3.1</button>
+                <button class="cvss-vtab" role="tab" data-ver="3.0">3.0</button>
+                <button class="cvss-vtab" role="tab" data-ver="2.0">2.0</button>
+            </div>
+            <p class="cvss-version-note" id="versionNote"></p>
+        </div>
+
+        <!-- ── Score card (sticky) ───────────────────────────────────────── -->
+        <section class="cvss-score-card" id="scoreCard" aria-live="polite">
+            <div class="cvss-score-main">
+                <div class="cvss-score-num" id="scoreValue">0.0</div>
+                <div class="cvss-score-meta">
+                    <span class="cvss-sev sev-none" id="scoreSeverity">None</span>
+                    <span class="cvss-score-label" id="scoreLabel">Base score</span>
+                </div>
+            </div>
+            <div class="cvss-vector-wrap">
+                <div class="cvss-vector-label">Vector string</div>
+                <code class="cvss-vector" id="vectorOut"></code>
+                <div class="cvss-vector-actions">
+                    <button class="copy-btn" id="copyVector">Copy vector</button>
+                    <button class="copy-btn" id="copySummary">Copy summary</button>
+                    <button class="copy-btn" id="copyLink">Copy link</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="cvss-breakdown" id="scoreBreakdown"></div>
+
+        <!-- ── Paste a vector ────────────────────────────────────────────── -->
+        <div class="cvss-parse">
+            <label class="tool-label" for="vectorIn">Decode a vector string</label>
+            <div class="cvss-parse-row">
+                <input type="text" id="vectorIn" class="tool-input cvss-vector-in" spellcheck="false" autocomplete="off"
+                       placeholder="e.g. CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H">
+                <button class="tool-button" id="vectorApply">Load</button>
+            </div>
+            <p class="cvss-status" id="vectorStatus" aria-live="polite"></p>
+        </div>
+
+        <!-- ── Metric groups (rendered by JS) ────────────────────────────── -->
+        <div id="cvssGroups"></div>
+
+        <div class="cvss-footer-actions">
+            <button class="cvss-reset-all" id="resetAll">Reset all metrics</button>
+        </div>
+
+    </main>
+
+
+    <!-- ABOUT -->
+    <section class="tool-about">
+      <h2>How CVSS scoring works</h2>
+      <p>The Common Vulnerability Scoring System (CVSS), maintained by FIRST, turns a description of a
+        vulnerability into a number from 0.0 to 10.0. Pick a value for each metric from its dropdown — every
+        metric and every value has a short explanation, and the <strong>?</strong> button next to a metric
+        tells you what it measures. The score, severity and vector string update immediately.</p>
+      <h3>Which metrics do I need?</h3>
+      <ul>
+        <li><strong>Base</strong> metrics are required. They describe the vulnerability itself and give the
+          score you see on advisories and in NVD.</li>
+        <li><strong>Temporal</strong> (v2/v3) or <strong>Threat</strong> (v4) metrics adjust for
+          exploit availability and fixes. They only ever lower the score.</li>
+        <li><strong>Environmental</strong> metrics let you re-score for your own systems — how important the
+          asset is to you and how your setup changes the base metrics.</li>
+        <li><strong>Supplemental</strong> metrics (v4 only) add context such as “automatable” or “provider
+          urgency”, but never change the number.</li>
+      </ul>
+      <h3>Severity ratings</h3>
+      <p>v3.x and v4.0: None 0.0 · Low 0.1–3.9 · Medium 4.0–6.9 · High 7.0–8.9 · Critical 9.0–10.0.
+        v2.0 had no official rating; the bands shown are the ones NVD uses (Low 0–3.9, Medium 4.0–6.9,
+        High 7.0–10.0).</p>
+      <h3>Sharing and decoding</h3>
+      <p>The vector string is kept in the page address, so copying the link reproduces the exact score.
+        Paste any vector — including one with metrics out of order, or a v2 vector wrapped in parentheses —
+        to load it and see what each metric means. v4.0 scores are computed with FIRST’s official
+        reference implementation, bundled with this page; nothing is sent anywhere.</p>
+    </section>
+    <!-- /ABOUT -->
+
+    <footer class="tool-footer">
+        <p class="tool-footer-text">&copy; 2024 –<script>document.write(new Date().getFullYear());</script> Çağan Efe Çalıdağ (<a href="https://cagancalidag.com" target="_blank" rel="noopener">cagancalidag.com</a>). All rights reserved.</p>
+    </footer>
+
+    <script src="js/cvss40.js"></script>
+    <script src="js/cvss-calculator.js"></script>
+</body>
+</html>

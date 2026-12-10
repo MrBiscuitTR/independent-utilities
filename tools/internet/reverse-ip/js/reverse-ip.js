@@ -52,9 +52,9 @@ function resultRow(label, value, mono) {
     </div>`;
 }
 
-// ════════════════════════════════════════════════════════════════════════════
+// ============================================================================
 // Section 1 — Reverse IP Lookup
-// ════════════════════════════════════════════════════════════════════════════
+// ============================================================================
 const ripInput  = document.getElementById("ripInput");
 const ripBtn    = document.getElementById("ripBtn");
 const ripResult = document.getElementById("ripResult");
@@ -103,9 +103,9 @@ async function doReverseIP() {
     }
 }
 
-// ════════════════════════════════════════════════════════════════════════════
+// ============================================================================
 // Section 2 — Website to IP
-// ════════════════════════════════════════════════════════════════════════════
+// ============================================================================
 const w2ipInput  = document.getElementById("w2ipInput");
 const w2ipBtn    = document.getElementById("w2ipBtn");
 const w2ipResult = document.getElementById("w2ipResult");

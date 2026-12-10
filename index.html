@@ -146,8 +146,8 @@
         <!-- pure JS — Unicode transforms, no external requests -->
         <li class="hub-item"><a href="/tools/text/text-art" class="hub-link">Text Art Clipboard</a></li>
         <!-- pure JS — no external requests -->
-        <li class="hub-item"><a href="/tools/text/text-converters" class="hub-link">Binary / Hex / RGB Converter</a></li>
-        <!-- pure JS — no external requests -->
+        <li class="hub-item"><a href="/tools/text/text-converters" class="hub-link">Binary / Hex / Decimal / Base64 / RGB Converter</a></li>
+        <!-- pure JS — live two-way conversion; UTF-8 / UTF-16 / code points; Base64 files and image preview; no external requests -->
         <li class="hub-item"><a href="/tools/text/punycode" class="hub-link">Punycode Converter</a></li>
         <!-- pure JS — uses URL API for encoding; includes RFC 3492 decoder, no external requests -->
         <li class="hub-item"><a href="/tools/text/ascii-art" class="hub-link">ASCII Art Generator</a></li>
@@ -198,6 +198,11 @@
         <li class="hub-item">
           <a href="/tools/internet/ip-tools" class="hub-link">IP Converters & IPv6 Tools<span class="web-icon" title="Contacts a third-party service &#8212; the tool page explains exactly which one and why"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 4 9 15 15 0 0 1-4 9 15 15 0 0 1-4-9 15 15 0 0 1 4-9z"></path></svg></span></a>
         </li>
+
+        <li class="hub-item">
+          <a href="/tools/internet/curl-builder" class="hub-link">cURL Command Builder</a>
+        </li>
+        <!-- pure JS — builds curl commands for Bash / PowerShell 7 / Windows PowerShell 5.1 / CMD with correct quoting; searchable catalog of every curl option (js/curl-options.js, generated from the official curl 8.23.0 manual); nothing is sent, no external requests -->
 
         <li class="hub-item">
           <a href="/tools/internet/api-builder" class="hub-link">API Request Builder<span class="web-icon" title="Contacts a third-party service &#8212; the tool page explains exactly which one and why"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 4 9 15 15 0 0 1-4 9 15 15 0 0 1-4-9 15 15 0 0 1 4-9z"></path></svg></span></a>
@@ -326,6 +331,12 @@
 
         <li class="hub-item"><a href="/tools/other-tools/matrix-calc" class="hub-link">Matrix Calculator</a></li>
         <!-- pure JS — Gaussian elimination / RREF with exact rational arithmetic; augmented matrices, inverse, rank, nullity, symbolic column for span/Cartesian equations; full step-by-step output; no external requests -->
+
+        <li class="hub-item"><a href="/tools/other-tools/cvss-calculator" class="hub-link">CVSS Calculator (v2 / v3.0 / v3.1 / v4.0)</a></li>
+        <!-- pure JS — v2/v3.x scoring implemented from the FIRST specs; v4.0 uses FIRST's reference cvss40.js (BSD-2-Clause), bundled locally in js/; no external requests -->
+
+        <li class="hub-item"><a href="/tools/other-tools/screen-resolution" class="hub-link">What Is My Screen Resolution?</a></li>
+        <!-- pure JS — reads screen / devicePixelRatio / window size and measures refresh rate with requestAnimationFrame; PPI from a diagonal you enter (saved in localStorage); no external requests -->
 
       </ul>
     </section>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- CSP -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; child-src 'self' blob:; form-action 'self'; base-uri 'none'; object-src 'none'; frame-src 'none';">
+    <!-- /CSP -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO -->
+    <title>What Is My Screen Resolution? — Resolution, Scaling, PPI & Refresh Rate</title>
+    <meta name="description" content="See your screen's real resolution in physical pixels, its aspect ratio, display scaling, browser window size and refresh rate. Enter the diagonal to get the physical size and pixel density (PPI).">
+    <link rel="canonical" href="https://utilities.cagancalidag.com/tools/other-tools/screen-resolution/">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#4a90e2">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Independent Utilities">
+    <meta property="og:title" content="What Is My Screen Resolution? — Resolution, Scaling, PPI & Refresh Rate">
+    <meta property="og:description" content="See your screen's real resolution in physical pixels, its aspect ratio, display scaling, browser window size and refresh rate. Enter the diagonal to get the physical size and pixel density (PPI).">
+    <meta property="og:url" content="https://utilities.cagancalidag.com/tools/other-tools/screen-resolution/">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="What Is My Screen Resolution? — Resolution, Scaling, PPI & Refresh Rate">
+    <meta name="twitter:description" content="See your screen's real resolution in physical pixels, its aspect ratio, display scaling, browser window size and refresh rate. Enter the diagonal to get the physical size and pixel density (PPI).">
+    <script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "What Is My Screen Resolution?",
+      "url": "https://utilities.cagancalidag.com/tools/other-tools/screen-resolution/",
+      "description": "See your screen's real resolution in physical pixels, its aspect ratio, display scaling, browser window size and refresh rate. Enter the diagonal to get the physical size and pixel density (PPI).",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (runs in a web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+      },
+      "featureList": [
+            "Physical screen resolution with display scaling taken into account",
+            "Aspect ratio with nearest standard ratio",
+            "Display scaling and device pixel ratio",
+            "Browser window size and refresh rate",
+            "Physical size and pixel density (PPI) from the diagonal",
+            "Color depth, color gamut, HDR and touch support",
+            "Nothing leaves your browser"
+      ],
+      "creator": {
+            "@type": "Person",
+            "name": "Çağan Efe Çalıdağ",
+            "url": "https://cagancalidag.com"
+      },
+      "isPartOf": {
+            "@type": "WebSite",
+            "name": "Independent Utilities",
+            "url": "https://utilities.cagancalidag.com/"
+      }
+}
+    </script>
+    <!-- /SEO -->
+    <link rel="icon" href="/icons/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/css/tools.css">
+    <link rel="stylesheet" href="styles/screen-resolution.css">
+</head>
+<body class="tool-body has-about">
+    <header class="tool-header">
+        <a href="/" class="back-btn" aria-label="Back to hub">&#8592; <span class="back-label">Hub</span></a>
+        <h1 class="tool-title">What Is My Screen Resolution?</h1>
+        <p class="tool-subtitle">Your screen's real resolution in physical pixels, read straight from your browser.</p>
+    </header>
+
+    <main class="tool-main sr-main">
+
+        <p class="sr-intro">Display scaling is already taken into account, so on most screens the number below matches
+            the spec sheet. Macs with a “scaled” display setting are the exception — see the note at the bottom.</p>
+
+        <div class="sr-note" id="zoomNote" hidden>
+            <strong>Browser zoom detected.</strong> <span id="zoomNoteText"></span>
+        </div>
+
+        <div class="sr-layout">
+
+            <!-- ── Left: diagram ──────────────────────────────────────── -->
+            <div class="sr-left">
+                <div class="sr-pill">
+                    <span class="sr-pill-res" id="pillRes">—</span>
+                    <span class="sr-pill-dot">·</span>
+                    <span class="sr-pill-ratio" id="pillRatio">—</span>
+                    <button class="sr-icon-btn" id="copyPill" title="Copy resolution" aria-label="Copy resolution">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+                    </button>
+                </div>
+
+                <div class="sr-stage">
+                    <div class="sr-screen-wrap">
+                        <div class="sr-screen" id="diagScreen">
+                            <div class="sr-avail" id="diagAvail" hidden></div>
+                            <div class="sr-window" id="diagWin">
+                                <div class="sr-window-bar"><i></i><i></i><i></i></div>
+                                <span class="sr-window-label" id="diagWinLabel"></span>
+                            </div>
+                        </div>
+                        <span class="sr-dim sr-dim-w" id="diagW"></span>
+                        <span class="sr-dim sr-dim-h" id="diagH"></span>
+                    </div>
+                    <div class="sr-legend">
+                        <span><i class="sr-key sr-key-win"></i> Browser window</span>
+                        <span><i class="sr-key sr-key-avail"></i> Usable area (minus taskbar / dock)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── Right: cards ───────────────────────────────────────── -->
+            <div class="sr-right">
+                <section class="sr-card">
+                    <div class="sr-card-head">
+                        <div>
+                            <h2 class="sr-card-title">Your screen</h2>
+                            <p class="sr-card-sub" id="screenSub"></p>
+                        </div>
+                        <button class="sr-btn" id="copyAll">
+                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+                            Copy all
+                        </button>
+                    </div>
+                    <div class="sr-stats sr-stats-3">
+                        <div class="sr-stat">
+                            <div class="sr-stat-label">Resolution</div>
+                            <div class="sr-stat-val" id="resVal">—</div>
+                            <div class="sr-stat-sub" id="resSub"></div>
+                            <div class="sr-stat-tag" id="resName" hidden></div>
+                        </div>
+                        <div class="sr-stat">
+                            <div class="sr-stat-label">Aspect ratio</div>
+                            <div class="sr-stat-val" id="arVal">—</div>
+                            <div class="sr-stat-sub" id="arSub"></div>
+                        </div>
+                        <div class="sr-stat">
+                            <div class="sr-stat-label">Scaling</div>
+                            <div class="sr-stat-val" id="scaleVal">—</div>
+                            <div class="sr-stat-sub" id="scaleSub"></div>
+                        </div>
+                    </div>
+                    <div class="sr-stats sr-stats-2">
+                        <div class="sr-stat">
+                            <div class="sr-stat-label">Browser window</div>
+                            <div class="sr-stat-val" id="winVal">—</div>
+                            <div class="sr-stat-sub" id="winSub"></div>
+                        </div>
+                        <div class="sr-stat">
+                            <div class="sr-stat-label">Refresh rate</div>
+                            <div class="sr-stat-val" id="hzVal">—</div>
+                            <div class="sr-stat-sub" id="hzSub"></div>
+                            <button class="sr-link-btn" id="hzAgain">Measure again</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="sr-card">
+                    <div class="sr-card-head">
+                        <h2 class="sr-card-title">Screen size and sharpness</h2>
+                    </div>
+                    <div class="sr-diag">
+                        <label class="sr-diag-label" for="diagInput">Diagonal of your screen</label>
+                        <div class="sr-diag-row">
+                            <input type="number" id="diagInput" class="tool-input sr-diag-input" min="1" max="400" step="0.1" inputmode="decimal" placeholder="e.g. 15.6 — check the spec sheet or measure corner to corner">
+                            <select id="diagUnit" class="tool-select sr-diag-unit" aria-label="Unit">
+                                <option value="in" selected>inches</option>
+                                <option value="cm">cm</option>
+                            </select>
+                        </div>
+                        <div class="sr-presets" aria-label="Common sizes in inches">
+                            <span class="sr-presets-label">Common:</span>
+                            <button class="sr-preset" data-in="13.3">13.3″</button>
+                            <button class="sr-preset" data-in="14">14″</button>
+                            <button class="sr-preset" data-in="15.6">15.6″</button>
+                            <button class="sr-preset" data-in="16">16″</button>
+                            <button class="sr-preset" data-in="24">24″</button>
+                            <button class="sr-preset" data-in="27">27″</button>
+                            <button class="sr-preset" data-in="32">32″</button>
+                            <button class="sr-preset" data-in="34">34″</button>
+                        </div>
+                    </div>
+                    <p class="sr-size-hint" id="sizeHint">Browsers can’t measure physical size, so type the diagonal (it’s on the
+                        box or spec sheet, e.g. “15.6-inch”) to get the width, height and pixel density.</p>
+                    <div id="sizeOut" hidden>
+                        <div class="sr-stats sr-stats-2">
+                            <div class="sr-stat">
+                                <div class="sr-stat-label">Width × height</div>
+                                <div class="sr-stat-val" id="dimVal">—</div>
+                                <div class="sr-stat-sub" id="dimSub"></div>
+                            </div>
+                            <div class="sr-stat">
+                                <div class="sr-stat-label">Pixel density</div>
+                                <div class="sr-stat-val" id="ppiVal">—</div>
+                                <div class="sr-stat-sub" id="ppiSub"></div>
+                                <div class="sr-stat-tag" id="ppiClass"></div>
+                            </div>
+                        </div>
+                        <div class="sr-stats sr-stats-1">
+                            <div class="sr-stat">
+                                <div class="sr-stat-label">One scaled pixel</div>
+                                <div class="sr-stat-val sr-stat-val-sm" id="cssPxVal">—</div>
+                                <div class="sr-stat-sub" id="cssPxSub"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- ── More details ───────────────────────────────────────────────── -->
+        <section class="sr-details">
+            <h2 class="sr-details-title">More details</h2>
+            <div class="sr-detail-grid" id="detailGrid"></div>
+        </section>
+
+        <div class="sr-note sr-note-info" id="macNote" hidden>
+            <strong>On a Mac?</strong> If System Settings → Displays is set to a “scaled” option (“More Space”, or any size
+            other than Default), macOS draws the desktop at the resolution shown here and then shrinks it to fit the
+            panel. The panel’s native resolution — the one on the spec sheet — can then be smaller than this number.
+        </div>
+
+    </main>
+
+
+    <!-- ABOUT -->
+    <section class="tool-about">
+      <h2>Physical pixels vs. scaled pixels</h2>
+      <p>Modern operating systems scale the desktop so that text stays readable on sharp screens. A 2880 × 1800
+        laptop at 200% scaling behaves like a 1440 × 900 screen: apps, websites and CSS see the smaller
+        <em>scaled</em> size, while the panel still has 2880 × 1800 <em>physical</em> pixels. This page shows both:
+        the physical resolution is the scaled size multiplied by the <em>device pixel ratio</em> the browser
+        reports.</p>
+      <h3>What each number means</h3>
+      <ul>
+        <li><strong>Resolution</strong> — physical pixels across and down. This is what spec sheets list.</li>
+        <li><strong>Aspect ratio</strong> — width to height, with the nearest common name (16:9, 16:10, 21:9…).</li>
+        <li><strong>Scaling</strong> — your OS display scaling (Windows “Scale”, macOS “Looks like”, Android
+          display size).</li>
+        <li><strong>Browser window</strong> — the visible page area, in the scaled pixels CSS media queries use.</li>
+        <li><strong>Refresh rate</strong> — measured by counting how often the browser draws a frame for about a
+          second. Battery savers, background tabs and some browsers cap this, so a 120 Hz screen may show 60 Hz.</li>
+        <li><strong>Pixel density (PPI)</strong> — pixels per inch, from the resolution and the diagonal you enter.
+          The “you stop seeing pixels” distance uses the usual 20/20-vision limit of one arcminute.</li>
+      </ul>
+      <h3>Why might the number be off?</h3>
+      <p>Browser zoom changes the pixel ratio in Chrome, Edge and other Chromium browsers; this page detects the
+        common zoom levels and corrects for them, but resetting zoom (Ctrl+0 / ⌘0) is the surest fix. On a Mac with
+        a scaled display mode the reported size is what macOS renders internally, which can be larger than the
+        panel itself. Some privacy-focused browsers deliberately report a fake screen size. Everything here is read
+        locally — nothing is sent or stored, except the diagonal you type, which is remembered in this browser.</p>
+    </section>
+    <!-- /ABOUT -->
+
+    <footer class="tool-footer">
+        <p class="tool-footer-text">&copy; 2024 –<script>document.write(new Date().getFullYear());</script> Çağan Efe Çalıdağ (<a href="https://cagancalidag.com" target="_blank" rel="noopener">cagancalidag.com</a>). All rights reserved.</p>
+    </footer>
+
+    <script src="js/screen-resolution.js"></script>
+</body>
+</html>

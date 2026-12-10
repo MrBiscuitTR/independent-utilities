@@ -89,9 +89,9 @@ function escHtml(s) {
     return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
 
-// ════════════════════════════════════════════════════════════════════════════
+// ============================================================================
 // TAB 1 — DNS Records
-// ════════════════════════════════════════════════════════════════════════════
+// ============================================================================
 const domainInput = document.getElementById("domainInput");
 const typeSelect  = document.getElementById("typeSelect");
 const lookupBtn   = document.getElementById("lookupBtn");
@@ -152,9 +152,9 @@ async function doLookup() {
 lookupBtn.addEventListener("click", doLookup);
 domainInput.addEventListener("keydown", e => { if (e.key === "Enter") doLookup(); });
 
-// ════════════════════════════════════════════════════════════════════════════
+// ============================================================================
 // TAB 2 — DMARC
-// ════════════════════════════════════════════════════════════════════════════
+// ============================================================================
 const dmarcDomain = document.getElementById("dmarcDomain");
 const dmarcBtn    = document.getElementById("dmarcBtn");
 const dmarcResult = document.getElementById("dmarcResult");
@@ -226,9 +226,9 @@ async function doDmarc() {
 dmarcBtn.addEventListener("click", doDmarc);
 dmarcDomain.addEventListener("keydown", e => { if (e.key === "Enter") doDmarc(); });
 
-// ════════════════════════════════════════════════════════════════════════════
+// ============================================================================
 // TAB 3 — DNSKEY / DS
-// ════════════════════════════════════════════════════════════════════════════
+// ============================================================================
 const dnskeyDomain = document.getElementById("dnskeyDomain");
 const dnskeyBtn    = document.getElementById("dnskeyBtn");
 const dsBtn        = document.getElementById("dsBtn");
@@ -264,9 +264,9 @@ dnskeyBtn.addEventListener("click", () => doDnskeyLookup("DNSKEY"));
 dsBtn.addEventListener("click", () => doDnskeyLookup("DS"));
 dnskeyDomain.addEventListener("keydown", e => { if (e.key === "Enter") doDnskeyLookup("DNSKEY"); });
 
-// ════════════════════════════════════════════════════════════════════════════
+// ============================================================================
 // TAB 4 — DNS Health Check
-// ════════════════════════════════════════════════════════════════════════════
+// ============================================================================
 const healthDomain = document.getElementById("healthDomain");
 const healthBtn    = document.getElementById("healthBtn");
 const healthResult = document.getElementById("healthResult");
@@ -355,9 +355,9 @@ async function doHealthCheck() {
 healthBtn.addEventListener("click", doHealthCheck);
 healthDomain.addEventListener("keydown", e => { if (e.key === "Enter") doHealthCheck(); });
 
-// ════════════════════════════════════════════════════════════════════════════
+// ============================================================================
 // TAB — SPF
-// ════════════════════════════════════════════════════════════════════════════
+// ============================================================================
 const spfDomain = document.getElementById("spfDomain");
 const spfBtn    = document.getElementById("spfBtn");
 const spfResult = document.getElementById("spfResult");
@@ -482,9 +482,9 @@ async function doSpfCheck() {
 spfBtn.addEventListener("click", doSpfCheck);
 spfDomain.addEventListener("keydown", e => { if (e.key === "Enter") doSpfCheck(); });
 
-// ════════════════════════════════════════════════════════════════════════════
+// ============================================================================
 // TAB — DKIM (full checker)
-// ════════════════════════════════════════════════════════════════════════════
+// ============================================================================
 const dkimDomainFull   = document.getElementById("dkimDomainFull");
 const dkimSelectorFull = document.getElementById("dkimSelectorFull");
 const dkimFullBtn      = document.getElementById("dkimFullBtn");

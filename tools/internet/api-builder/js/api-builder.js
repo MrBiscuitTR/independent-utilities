@@ -168,7 +168,12 @@
         } else if (authType === 'basic') {
             const u = document.getElementById('authUser')?.value || '';
             const p = document.getElementById('authPass')?.value || '';
-            if (u) headers['Authorization'] = 'Basic ' + btoa(`${u}:${p}`);
+            // btoa() only takes Latin-1, so encode as UTF-8 first (é, ü, emoji in passwords).
+            if (u) {
+                let bin = '';
+                new TextEncoder().encode(`${u}:${p}`).forEach(b => { bin += String.fromCharCode(b); });
+                headers['Authorization'] = 'Basic ' + btoa(bin);
+            }
         } else if (authType === 'apikey') {
             const n = document.getElementById('authKeyName')?.value || 'X-API-Key';
             const v = document.getElementById('authKeyVal')?.value  || '';
@@ -339,16 +344,65 @@ response = requests.${method.toLowerCase()}(url${kw ? ', ' + kw : ''})
 
 print(response.status_code)
 print(response.json())`;
-        } else {
-            // cURL
-            const hFlags = h.map(([k, v]) => `  -H ${JSON.stringify(`${k}: ${v}`)}`).join(' \\\n');
-            const bFlag  = body ? `  -d ${JSON.stringify(body)} \\\n` : '';
-            const mFlag  = method !== 'GET' ? `  -X ${method} \\\n` : '';
+        } else if (snippetLang === 'pyurllib') {
+            // Python standard library only — no third-party packages.
+            const hStr = h.length ? `\nheaders = ${pyDict(headers)}\n` : '\nheaders = {}\n';
+            const bStr = body ? `\nbody = ${JSON.stringify(body)}.encode("utf-8")\n` : '';
+            const dataArg = body ? 'data=body, ' : '';
             snippetCode.textContent =
-`curl ${JSON.stringify(url)} \\
+`import json
+import urllib.error
+import urllib.request
+
+url = ${JSON.stringify(url)}${hStr}${bStr}
+# Some servers reject urllib's default "Python-urllib/3.x" user agent;
+# add headers["User-Agent"] = "my-script/1.0" if you get a 403.
+req = urllib.request.Request(url, ${dataArg}headers=headers, method=${JSON.stringify(method)})
+
+try:
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        status = resp.status
+        charset = resp.headers.get_content_charset() or "utf-8"
+        text = resp.read().decode(charset, errors="replace")
+except urllib.error.HTTPError as e:
+    # urllib raises on 4xx / 5xx; the response body is still readable.
+    status = e.code
+    text = e.read().decode("utf-8", errors="replace")
+
+print(status)
+try:
+    print(json.loads(text))
+except json.JSONDecodeError:
+    print(text)`;
+        } else {
+            // cURL — single-quoted so $, \`, ! and \\ reach curl literally in bash/zsh.
+            const hFlags = h.map(([k, v]) => `  -H ${shQuote(`${k}: ${v}`)}`).join(' \\\n');
+            const bFlag  = body ? `  --data-raw ${shQuote(body)} \\\n` : '';
+            const mFlag  = method === 'HEAD' ? `  -I \\\n` : method !== 'GET' ? `  -X ${method} \\\n` : '';
+            snippetCode.textContent =
+`curl ${shQuote(url)} \\
 ${mFlag}${hFlags ? hFlags + ' \\\n' : ''}${bFlag}  -s`;
         }
+        document.getElementById('snippetFoot').hidden = snippetLang !== 'curl';
     }
+
+    // POSIX shell single-quoting: '…' with embedded ' written as '\''
+    function shQuote(s) {
+        return /^[A-Za-z0-9_\-.,:/=@%+]+$/.test(s) ? s : `'${s.replace(/'/g, `'\\''`)}'`;
+    }
+
+    // Hand the current request over to the cURL Command Builder via the URL hash.
+    document.getElementById('openCurlBuilder').addEventListener('click', e => {
+        const { method, rawUrl, params, headers, body, bt } = buildRequest();
+        const data = { method, url: urlInput.value.trim() ? rawUrl : '', params: Object.entries(params),
+                       headers: Object.entries(headers), body: body || '', bodyType: bt };
+        const json = JSON.stringify(data);
+        let bin = '';
+        new TextEncoder().encode(json).forEach(b => { bin += String.fromCharCode(b); });
+        const b64 = btoa(bin)
+            .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        e.currentTarget.href = '/tools/internet/curl-builder/#import=' + b64;
+    });
 
     function pyDict(obj) {
         const items = Object.entries(obj).map(([k, v]) => `    ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n');

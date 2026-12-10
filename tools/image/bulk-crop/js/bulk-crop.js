@@ -278,9 +278,9 @@ document.addEventListener('DOMContentLoaded', () => {
     ctx.drawImage(out, dx, dy);
   }
 
-  // ══════════════════════════════════════════════════════════════════════════
+  // ==========================================================================
   // CropCard class
-  // ══════════════════════════════════════════════════════════════════════════
+  // ==========================================================================
   class CropCard {
     constructor(file, onRemove) {
       this.file     = file;
@@ -885,7 +885,7 @@ document.addEventListener('DOMContentLoaded', () => {
       this._drag = null;
     }
 
-    // ══ Circle (profile picture) mode ═════════════════════════════════════
+    // == Circle (profile picture) mode =====================================
     _isCircle() { return isCircleMode(); }
     _fmt()      { return this.ovFormat ?? gFormat.value; }
     _outSize()  { return Math.max(1, this.ovWidth ?? +gWidth.value); }

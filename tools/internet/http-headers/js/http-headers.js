@@ -105,9 +105,9 @@ function renderHeaders(data) {
         ${missingHtml}`;
 }
 
-// ════════════════════════════════════════════════════════════════════════════
+// ============================================================================
 // TAB 2 — Website OS / Server Fingerprint
-// ════════════════════════════════════════════════════════════════════════════
+// ============================================================================
 const osUrlInput = document.getElementById("osUrlInput");
 const osCheckBtn = document.getElementById("osCheckBtn");
 const osResult   = document.getElementById("osResult");

@@ -6,16 +6,68 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; child-src 'self' blob:; form-action 'self'; base-uri 'none'; object-src 'none'; frame-src 'none';">
     <!-- /CSP -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Text Converters</title>
+    <!-- SEO -->
+    <title>Text to Binary, Hex, Decimal & Base64 Converter — UTF-8 Aware</title>
+    <meta name="description" content="Convert text to and from binary, hex, decimal and Base64 as you type. Handles accents and emoji correctly as UTF-8 bytes, code points or UTF-16, encodes files to Base64, and converts RGB to hex colors.">
+    <link rel="canonical" href="https://utilities.cagancalidag.com/tools/text/text-converters/">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#4a90e2">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Independent Utilities">
+    <meta property="og:title" content="Text to Binary, Hex, Decimal & Base64 Converter — UTF-8 Aware">
+    <meta property="og:description" content="Convert text to and from binary, hex, decimal and Base64 as you type. Handles accents and emoji correctly as UTF-8 bytes, code points or UTF-16, encodes files to Base64, and converts RGB to hex colors.">
+    <meta property="og:url" content="https://utilities.cagancalidag.com/tools/text/text-converters/">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Text to Binary, Hex, Decimal & Base64 Converter — UTF-8 Aware">
+    <meta name="twitter:description" content="Convert text to and from binary, hex, decimal and Base64 as you type. Handles accents and emoji correctly as UTF-8 bytes, code points or UTF-16, encodes files to Base64, and converts RGB to hex colors.">
+    <script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Text Converters",
+      "url": "https://utilities.cagancalidag.com/tools/text/text-converters/",
+      "description": "Convert text to and from binary, hex, decimal and Base64 as you type. Handles accents and emoji correctly as UTF-8 bytes, code points or UTF-16, encodes files to Base64, and converts RGB to hex colors.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (runs in a web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+      },
+      "featureList": [
+            "Live, two-way text ↔ binary, hex, decimal and Base64 conversion",
+            "UTF-8 bytes, Unicode code points or UTF-16 code units",
+            "Accepts 0x, \\x, %, U+ prefixes and input with or without separators",
+            "Standard or URL-safe Base64, with optional line wrapping",
+            "File to Base64 and data URL, with image preview",
+            "RGB, hex and HSL color conversion",
+            "Nothing leaves your browser"
+      ],
+      "creator": {
+            "@type": "Person",
+            "name": "Çağan Efe Çalıdağ",
+            "url": "https://cagancalidag.com"
+      },
+      "isPartOf": {
+            "@type": "WebSite",
+            "name": "Independent Utilities",
+            "url": "https://utilities.cagancalidag.com/"
+      }
+}
+    </script>
+    <!-- /SEO -->
     <link rel="icon" href="/icons/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="/css/tools.css">
     <link rel="stylesheet" href="styles/text-converters.css">
 </head>
-<body class="tool-body">
+<body class="tool-body has-about">
     <header class="tool-header">
         <a href="/" class="back-btn" aria-label="Back to hub">&#8592; <span class="back-label">Hub</span></a>
         <h1 class="tool-title">Text Converters</h1>
-        <p class="tool-subtitle">Binary, Hex, Decimal text encoding — plus RGB ↔ Hex color converter.</p>
+        <p class="tool-subtitle">Binary, Hex, Decimal and Base64 text encoding — plus RGB ↔ Hex color converter.</p>
     </header>
 
     <main class="tool-main tc-main">
@@ -23,21 +75,36 @@
         <!-- ── Binary ↔ Text ──────────────────────────────────────────── -->
         <section class="conv-section">
             <h2 class="conv-title">Binary ↔ Text</h2>
+            <div class="conv-options">
+                <label class="conv-opt">Encoding
+                    <select id="binMode" class="conv-select">
+                        <option value="utf8" selected>UTF-8 bytes</option>
+                        <option value="cp">Code points</option>
+                        <option value="utf16">UTF-16 units</option>
+                    </select>
+                </label>
+                <label class="conv-opt">Separator
+                    <select id="binSep" class="conv-select">
+                        <option value=" " selected>Space</option>
+                        <option value="">None</option>
+                        <option value="\n">New line</option>
+                    </select>
+                </label>
+            </div>
             <div class="conv-layout">
                 <div class="conv-col">
                     <label class="tool-label" for="binText">Text</label>
                     <textarea id="binText" class="tool-textarea conv-ta" rows="5" placeholder="Hello, World!" spellcheck="false"></textarea>
                 </div>
-                <div class="conv-btns">
-                    <button class="tool-button conv-btn" id="textToBinBtn">Text → Binary</button>
-                    <button class="tool-button conv-btn" id="binToTextBtn">Binary → Text</button>
-                </div>
+                <div class="conv-arrow" aria-hidden="true">&#8646;</div>
                 <div class="conv-col">
                     <label class="tool-label" for="binOutput">Binary</label>
                     <textarea id="binOutput" class="tool-textarea conv-ta mono" rows="5" placeholder="01001000 01100101 …" spellcheck="false"></textarea>
                 </div>
             </div>
             <div class="conv-copy-row">
+                <span id="binStatus" class="conv-status" aria-live="polite"></span>
+                <button class="copy-btn copy-btn-muted" id="binClearBtn">Clear</button>
                 <button class="copy-btn" data-target="binText">Copy text</button>
                 <button class="copy-btn" data-target="binOutput">Copy binary</button>
             </div>
@@ -46,23 +113,148 @@
         <!-- ── Hex ↔ Text ──────────────────────────────────────────────── -->
         <section class="conv-section">
             <h2 class="conv-title">Hex ↔ Text</h2>
+            <div class="conv-options">
+                <label class="conv-opt">Encoding
+                    <select id="hexMode" class="conv-select">
+                        <option value="utf8" selected>UTF-8 bytes</option>
+                        <option value="cp">Code points</option>
+                        <option value="utf16">UTF-16 units</option>
+                    </select>
+                </label>
+                <label class="conv-opt">Separator
+                    <select id="hexSep" class="conv-select">
+                        <option value=" " selected>Space</option>
+                        <option value="">None</option>
+                        <option value=":">Colon</option>
+                        <option value=", ">Comma</option>
+                        <option value="\n">New line</option>
+                    </select>
+                </label>
+                <label class="conv-opt">Prefix
+                    <select id="hexPrefix" class="conv-select">
+                        <option value="" selected>None</option>
+                        <option value="0x">0x</option>
+                        <option value="\x">\x / \u (escape)</option>
+                        <option value="%">% (URL)</option>
+                        <option value="U+">U+</option>
+                    </select>
+                </label>
+                <label class="conv-opt">Case
+                    <select id="hexCase" class="conv-select">
+                        <option value="lower" selected>lower</option>
+                        <option value="upper">UPPER</option>
+                    </select>
+                </label>
+            </div>
             <div class="conv-layout">
                 <div class="conv-col">
                     <label class="tool-label" for="hexText">Text</label>
                     <textarea id="hexText" class="tool-textarea conv-ta" rows="5" placeholder="Hello, World!" spellcheck="false"></textarea>
                 </div>
-                <div class="conv-btns">
-                    <button class="tool-button conv-btn" id="textToHexBtn">Text → Hex</button>
-                    <button class="tool-button conv-btn" id="hexToTextBtn">Hex → Text</button>
-                </div>
+                <div class="conv-arrow" aria-hidden="true">&#8646;</div>
                 <div class="conv-col">
                     <label class="tool-label" for="hexOutput">Hex</label>
                     <textarea id="hexOutput" class="tool-textarea conv-ta mono" rows="5" placeholder="48 65 6c 6c 6f …" spellcheck="false"></textarea>
                 </div>
             </div>
             <div class="conv-copy-row">
+                <span id="hexStatus" class="conv-status" aria-live="polite"></span>
+                <button class="copy-btn copy-btn-muted" id="hexClearBtn">Clear</button>
                 <button class="copy-btn" data-target="hexText">Copy text</button>
                 <button class="copy-btn" data-target="hexOutput">Copy hex</button>
+            </div>
+        </section>
+
+        <!-- ── Decimal ↔ Text ──────────────────────────────────────────── -->
+        <section class="conv-section">
+            <h2 class="conv-title">Decimal ↔ Text</h2>
+            <div class="conv-options">
+                <label class="conv-opt">Encoding
+                    <select id="decMode" class="conv-select">
+                        <option value="utf8">UTF-8 bytes</option>
+                        <option value="cp" selected>Code points</option>
+                        <option value="utf16">UTF-16 units</option>
+                    </select>
+                </label>
+                <label class="conv-opt">Separator
+                    <select id="decSep" class="conv-select">
+                        <option value=" " selected>Space</option>
+                        <option value=", ">Comma</option>
+                        <option value="\n">New line</option>
+                    </select>
+                </label>
+            </div>
+            <div class="conv-layout">
+                <div class="conv-col">
+                    <label class="tool-label" for="decText">Text</label>
+                    <textarea id="decText" class="tool-textarea conv-ta" rows="5" placeholder="Hello, World!" spellcheck="false"></textarea>
+                </div>
+                <div class="conv-arrow" aria-hidden="true">&#8646;</div>
+                <div class="conv-col">
+                    <label class="tool-label" for="decOutput">Decimal</label>
+                    <textarea id="decOutput" class="tool-textarea conv-ta mono" rows="5" placeholder="72 101 108 108 111 …" spellcheck="false"></textarea>
+                </div>
+            </div>
+            <div class="conv-copy-row">
+                <span id="decStatus" class="conv-status" aria-live="polite"></span>
+                <button class="copy-btn copy-btn-muted" id="decClearBtn">Clear</button>
+                <button class="copy-btn" data-target="decText">Copy text</button>
+                <button class="copy-btn" data-target="decOutput">Copy decimal</button>
+            </div>
+        </section>
+
+        <!-- ── Base64 ↔ Text ───────────────────────────────────────────── -->
+        <section class="conv-section">
+            <h2 class="conv-title">Base64 ↔ Text</h2>
+            <div class="conv-options">
+                <label class="conv-opt">Alphabet
+                    <select id="b64Variant" class="conv-select">
+                        <option value="std" selected>Standard (+ /)</option>
+                        <option value="url">URL-safe (- _, no padding)</option>
+                    </select>
+                </label>
+                <label class="conv-opt">Line length
+                    <select id="b64Wrap" class="conv-select">
+                        <option value="0" selected>One line</option>
+                        <option value="76">76 (MIME / email)</option>
+                        <option value="64">64 (PEM)</option>
+                    </select>
+                </label>
+                <button class="copy-btn conv-file-btn" id="b64FileBtn" title="Encode any file to Base64">&#128193; Encode a file…</button>
+                <input type="file" id="b64FileInput" hidden>
+            </div>
+            <div class="conv-layout">
+                <div class="conv-col">
+                    <label class="tool-label" for="b64Text">Text</label>
+                    <textarea id="b64Text" class="tool-textarea conv-ta" rows="5" placeholder="Hello, World!" spellcheck="false"></textarea>
+                </div>
+                <div class="conv-arrow" aria-hidden="true">&#8646;</div>
+                <div class="conv-col">
+                    <label class="tool-label" for="b64Output">Base64</label>
+                    <textarea id="b64Output" class="tool-textarea conv-ta mono" rows="5" placeholder="SGVsbG8sIFdvcmxkIQ==" spellcheck="false"></textarea>
+                </div>
+            </div>
+            <div class="conv-copy-row">
+                <span id="b64Status" class="conv-status" aria-live="polite"></span>
+                <button class="copy-btn copy-btn-muted" id="b64ClearBtn">Clear</button>
+                <button class="copy-btn" data-target="b64Text">Copy text</button>
+                <button class="copy-btn" data-target="b64Output">Copy base64</button>
+            </div>
+            <div class="b64-extra" id="b64Extra" hidden>
+                <div class="b64-img-wrap" id="b64ImgWrap" hidden>
+                    <img id="b64Img" class="b64-img" alt="Decoded image preview">
+                </div>
+                <div class="b64-extra-body">
+                    <div class="b64-info-row">
+                        <span id="b64Info" class="mono b64-info"></span>
+                        <button class="copy-btn" id="b64DownloadBtn">Download</button>
+                    </div>
+                    <label class="tool-label" for="b64DataUrl">Data URL</label>
+                    <textarea id="b64DataUrl" class="tool-textarea conv-ta mono b64-dataurl" rows="2" readonly spellcheck="false"></textarea>
+                    <div class="conv-copy-row">
+                        <button class="copy-btn" data-target="b64DataUrl">Copy data URL</button>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -89,30 +281,64 @@
                     </div>
                 </div>
 
-                <div class="conv-btns">
-                    <button class="tool-button conv-btn" id="rgbToHexBtn">RGB → Hex</button>
-                    <button class="tool-button conv-btn" id="hexToRgbBtn">Hex → RGB</button>
-                </div>
+                <div class="conv-arrow conv-arrow-color" aria-hidden="true">&#8646;</div>
 
                 <div class="hex-group">
                     <label class="tool-label" for="hexColor">Hex</label>
                     <div class="hex-input-wrap">
                         <span class="hex-hash">#</span>
-                        <input type="text" id="hexColor" class="tool-input hex-input mono" value="4a90e2" maxlength="6" spellcheck="false" autocomplete="off">
+                        <input type="text" id="hexColor" class="tool-input hex-input mono" value="4a90e2" spellcheck="false" autocomplete="off">
                     </div>
                 </div>
+
+                <button class="tool-button conv-btn" id="colorRandomBtn" title="Pick a random color">&#127922; Random</button>
             </div>
 
             <div class="color-preview-row">
                 <div id="colorPreview" class="color-preview" style="background:#4a90e2"></div>
                 <div class="color-info">
                     <span id="colorInfoText" class="mono">#4a90e2 — rgb(74, 144, 226)</span>
-                    <button class="copy-btn" id="colorCopyBtn">Copy hex</button>
+                    <span id="colorStatus" class="conv-status" aria-live="polite"></span>
                 </div>
+            </div>
+            <div class="conv-copy-row">
+                <button class="copy-btn" id="colorCopyHexBtn">Copy hex</button>
+                <button class="copy-btn" id="colorCopyRgbBtn">Copy rgb()</button>
+                <button class="copy-btn" id="colorCopyHslBtn">Copy hsl()</button>
             </div>
         </section>
 
     </main>
+
+
+    <!-- ABOUT -->
+    <section class="tool-about">
+      <h2>Two-way text encoding that gets Unicode right</h2>
+      <p>Type on either side of a converter and the other side updates as you type. Paste binary, hex,
+        decimal or Base64 on the right to decode it, or type text on the left to encode it. Separators and
+        prefixes are optional when decoding — <code>48 65 6c</code>, <code>48656c</code>,
+        <code>0x48,0x65</code>, <code>\x48\x65</code> and <code>%48%65</code> all work.</p>
+      <h3>UTF-8 bytes, code points or UTF-16?</h3>
+      <ul>
+        <li><strong>UTF-8 bytes</strong> (default for binary and hex) — what files, URLs and network
+          protocols actually carry. <code>é</code> is two bytes, <code>c3 a9</code>; an emoji like
+          <code>😀</code> is four, <code>f0 9f 98 80</code>.</li>
+        <li><strong>Code points</strong> (default for decimal) — one number per character, the
+          <code>U+</code> number from the Unicode charts. <code>é</code> is <code>e9</code> (233),
+          <code>😀</code> is <code>1f600</code>.</li>
+        <li><strong>UTF-16 units</strong> — how JavaScript, Java and Windows store strings. Characters
+          above <code>U+FFFF</code> become a surrogate pair: <code>😀</code> is <code>d83d de00</code>.</li>
+      </ul>
+      <p>For plain English text all three give the same numbers; they only differ for accents, other
+        scripts and emoji.</p>
+      <h3>Base64</h3>
+      <p>Text is encoded as UTF-8 first. Decoding accepts both the standard and URL-safe alphabets, line
+        breaks, missing <code>=</code> padding and a leading <code>data:…;base64,</code> prefix. If the
+        decoded bytes are an image you get a preview; any other binary data can be downloaded as a file.
+        You can also encode a whole file to Base64 or a ready-to-use data URL. Everything runs in your
+        browser — nothing is uploaded.</p>
+    </section>
+    <!-- /ABOUT -->
 
     <footer class="tool-footer">
         <p class="tool-footer-text">&copy; 2024 –<script>document.write(new Date().getFullYear());</script> Çağan Efe Çalıdağ (<a href="https://cagancalidag.com" target="_blank" rel="noopener">cagancalidag.com</a>). All rights reserved.</p>
