@@ -1,0 +1,152 @@
+/* unicode-table.css */
+
+.tool-main { max-width: 980px; }
+
+/* -- Card + shared control styles (local to this tool) ------------------ */
+.conv-section {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 1.4rem;
+}
+
+.copy-btn-muted {
+    padding: 0.4rem 0.9rem;
+    background: #8a94a6;
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    cursor: pointer;
+    font-family: var(--font-main);
+    transition: background 0.15s;
+}
+.copy-btn-muted:hover { background: #6c7686; }
+.copy-btn-muted:disabled { opacity: 0.45; cursor: default; }
+
+.conv-opt {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+.conv-select {
+    padding: 0.4rem 0.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-family: var(--font-main);
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+.conv-select:focus { outline: none; border-color: var(--color-primary); }
+
+.conv-status {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    min-height: 1.1em;
+    word-break: break-word;
+}
+.conv-status.err { color: #d9534f; }
+.conv-status.ok  { color: #28a745; }
+
+/* -- Controls (sticky so Block / Go to stay reachable while scrolling) -- */
+.ut-controls-section {
+    margin-bottom: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.ut-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    align-items: flex-end;
+}
+.ut-block-opt  { flex: 2 1 260px; }
+.ut-goto-opt   { flex: 1 1 200px; }
+.ut-copy-opt   { flex: 1 1 170px; }
+.ut-block-select, .ut-goto { width: 100%; }
+
+.ut-nav {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-top: 0.9rem;
+    flex-wrap: wrap;
+}
+.ut-range {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-text);
+}
+.ut-blockname {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+.ut-status { margin-top: 0.4rem; min-height: 1.1em; }
+
+/* -- Grid --------------------------------------------------------------- */
+.ut-grid-section { padding: 0.9rem; }
+.ut-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(58px, 1fr));
+    gap: 4px;
+}
+
+.ut-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 6px 2px 4px;
+    min-height: 58px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-family: var(--font-main);
+    transition: background 0.1s, border-color 0.1s, transform 0.05s;
+    overflow: hidden;
+}
+.ut-cell:hover { background: var(--color-bg); border-color: var(--color-primary); }
+.ut-cell:active { transform: scale(0.96); }
+.ut-cell:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 1px; }
+
+.ut-glyph {
+    font-size: 1.5rem;
+    line-height: 1.1;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.ut-cp {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+}
+
+.ut-na { color: var(--color-text-muted); background: var(--color-bg); }
+.ut-na .ut-glyph { color: var(--color-text-muted); font-size: 1.1rem; }
+
+.ut-cell.ut-copied { background: #e7f3ff; border-color: var(--color-primary); }
+.ut-cell.ut-target { border-color: var(--color-primary); box-shadow: 0 0 0 2px var(--color-primary) inset; }
+
+@media (max-width: 620px) {
+    .ut-grid { grid-template-columns: repeat(auto-fill, minmax(50px, 1fr)); gap: 3px; }
+    .ut-cell { min-height: 52px; }
+    .ut-glyph { font-size: 1.3rem; }
+    .ut-cp { font-size: 0.55rem; }
+    .ut-range { order: -1; flex-basis: 100%; }
+}

@@ -116,6 +116,13 @@
   </url>
 
   <url>
+    <loc>https://utilities.cagancalidag.com/tools/text/unicode-table/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
     <loc>https://utilities.cagancalidag.com/tools/other-tools/cvss-calculator/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>

@@ -44,6 +44,8 @@
             "Standard or URL-safe Base64, with optional line wrapping",
             "File to Base64 and data URL, with image preview",
             "RGB, hex and HSL color conversion",
+            "Character inspector: code point, decimal, hex, binary, UTF-8 and UTF-16 for any text",
+            "ASCII and UTF-8 encoding reference tables",
             "Nothing leaves your browser"
       ],
       "creator": {
@@ -305,6 +307,94 @@
                 <button class="copy-btn" id="colorCopyHexBtn">Copy hex</button>
                 <button class="copy-btn" id="colorCopyRgbBtn">Copy rgb()</button>
                 <button class="copy-btn" id="colorCopyHslBtn">Copy hsl()</button>
+            </div>
+        </section>
+
+        <!-- -- Character inspector --------------------------------------- -->
+        <section class="conv-section">
+            <h2 class="conv-title">Character inspector</h2>
+            <p class="ref-intro">Type or paste anything to see each character broken down: its Unicode code point
+                (<code>U+…</code>), decimal value (the Windows <kbd>Alt</kbd> code), hex, binary, UTF-8 bytes,
+                UTF-16 units and HTML entity. Click any row to copy that character.</p>
+            <input type="text" id="inspInput" class="tool-input insp-input" value="Aé€😀"
+                placeholder="Type a character or text…" spellcheck="false" autocomplete="off">
+            <div class="conv-copy-row insp-controls">
+                <span id="inspStatus" class="conv-status" aria-live="polite"></span>
+                <a class="ref-jump" href="/tools/text/unicode-table/">Browse every character &rarr;</a>
+                <button class="copy-btn" id="inspCopyBtn">Copy as table</button>
+            </div>
+            <div class="insp-table-wrap">
+                <table class="insp-table" id="inspTable">
+                    <thead>
+                        <tr>
+                            <th>Char</th><th>Code point</th><th>Decimal</th><th>Hex</th>
+                            <th>Binary<br><small>code point</small></th>
+                            <th>UTF-8<br><small>hex &middot; binary</small></th>
+                            <th>UTF-16</th><th>HTML</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inspBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- -- Reference tables ------------------------------------------ -->
+        <section class="conv-section">
+            <h2 class="conv-title">ASCII &amp; Unicode reference</h2>
+
+            <h3 class="ref-sub">ASCII ranges (0–127)</h3>
+            <p class="ref-intro">The first 128 code points. These are identical in ASCII, Unicode and UTF-8 —
+                every ASCII byte is a one-byte UTF-8 character.</p>
+            <div class="insp-table-wrap">
+                <table class="ref-table">
+                    <thead>
+                        <tr><th>Range (hex)</th><th>Decimal</th><th>Binary</th><th>Contents</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="mono">0x00–0x1F</td><td class="mono">0–31</td><td class="mono">0000000–0011111</td><td>Control characters (tab, newline, carriage return…)</td></tr>
+                        <tr><td class="mono">0x20</td><td class="mono">32</td><td class="mono">0100000</td><td>Space</td></tr>
+                        <tr><td class="mono">0x21–0x2F</td><td class="mono">33–47</td><td class="mono">0100001–0101111</td><td>Punctuation &amp; symbols <span class="ref-eg">! " # $ % &amp; ' ( ) * + , - . /</span></td></tr>
+                        <tr><td class="mono">0x30–0x39</td><td class="mono">48–57</td><td class="mono">0110000–0111001</td><td>Digits <span class="ref-eg">0 1 2 3 4 5 6 7 8 9</span></td></tr>
+                        <tr><td class="mono">0x3A–0x40</td><td class="mono">58–64</td><td class="mono">0111010–1000000</td><td>Punctuation &amp; symbols <span class="ref-eg">: ; &lt; = &gt; ? @</span></td></tr>
+                        <tr><td class="mono">0x41–0x5A</td><td class="mono">65–90</td><td class="mono">1000001–1011010</td><td>Uppercase letters <span class="ref-eg">A … Z</span></td></tr>
+                        <tr><td class="mono">0x5B–0x60</td><td class="mono">91–96</td><td class="mono">1011011–1100000</td><td>Punctuation &amp; symbols <span class="ref-eg">[ \ ] ^ _ `</span></td></tr>
+                        <tr><td class="mono">0x61–0x7A</td><td class="mono">97–122</td><td class="mono">1100001–1111010</td><td>Lowercase letters <span class="ref-eg">a … z</span></td></tr>
+                        <tr><td class="mono">0x7B–0x7E</td><td class="mono">123–126</td><td class="mono">1111011–1111110</td><td>Punctuation &amp; symbols <span class="ref-eg">{ | } ~</span></td></tr>
+                        <tr><td class="mono">0x7F</td><td class="mono">127</td><td class="mono">1111111</td><td>Delete (control)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="ref-sub">Unicode &amp; UTF-8 encoding</h3>
+            <p class="ref-intro">Unicode gives every character a <em>code point</em> (e.g. <code>U+00E9</code> is
+                <code>é</code>). UTF-8 then stores that code point in 1–4 bytes. The <code>x</code> bits hold the
+                code point; the leading bits say how many bytes follow.</p>
+            <div class="insp-table-wrap">
+                <table class="ref-table">
+                    <thead>
+                        <tr><th>Bytes</th><th>Code points</th><th>Byte 1</th><th>Byte 2</th><th>Byte 3</th><th>Byte 4</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="mono">1</td><td class="mono">U+0000–U+007F</td><td class="mono">0xxxxxxx</td><td></td><td></td><td></td></tr>
+                        <tr><td class="mono">2</td><td class="mono">U+0080–U+07FF</td><td class="mono">110xxxxx</td><td class="mono">10xxxxxx</td><td></td><td></td></tr>
+                        <tr><td class="mono">3</td><td class="mono">U+0800–U+FFFF</td><td class="mono">1110xxxx</td><td class="mono">10xxxxxx</td><td class="mono">10xxxxxx</td><td></td></tr>
+                        <tr><td class="mono">4</td><td class="mono">U+10000–U+10FFFF</td><td class="mono">11110xxx</td><td class="mono">10xxxxxx</td><td class="mono">10xxxxxx</td><td class="mono">10xxxxxx</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3 class="ref-sub">Examples</h3>
+            <div class="insp-table-wrap">
+                <table class="ref-table">
+                    <thead>
+                        <tr><th>Char</th><th>Code point</th><th>Decimal</th><th>UTF-8 bytes</th><th>Bytes</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="ref-char">A</td><td class="mono">U+0041</td><td class="mono">65</td><td class="mono">41</td><td>1</td></tr>
+                        <tr><td class="ref-char">é</td><td class="mono">U+00E9</td><td class="mono">233</td><td class="mono">C3 A9</td><td>2</td></tr>
+                        <tr><td class="ref-char">€</td><td class="mono">U+20AC</td><td class="mono">8364</td><td class="mono">E2 82 AC</td><td>3</td></tr>
+                        <tr><td class="ref-char">😀</td><td class="mono">U+1F600</td><td class="mono">128512</td><td class="mono">F0 9F 98 80</td><td>4</td></tr>
+                    </tbody>
+                </table>
             </div>
         </section>
 

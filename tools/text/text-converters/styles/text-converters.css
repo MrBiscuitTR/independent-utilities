@@ -286,6 +286,94 @@
 
 .b64-dataurl { min-height: 70px; font-size: 0.78rem; word-break: break-all; }
 
+/* -- Character inspector & reference tables ----------------------------- */
+.ref-intro {
+    margin: 0 0 0.75rem;
+    font-size: 0.88rem;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+}
+.ref-intro code, .ref-intro kbd {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 0.05em 0.35em;
+}
+.ref-sub {
+    margin: 1.25rem 0 0.4rem;
+    font-size: 0.98rem;
+    color: var(--color-text);
+}
+.ref-sub:first-of-type { margin-top: 0; }
+
+.insp-input { width: 100%; font-family: var(--font-mono); font-size: 1.05rem; }
+.insp-controls { align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.insp-controls .conv-status { flex: 1; min-width: 0; }
+.ref-jump {
+    font-size: 0.85rem;
+    color: var(--color-primary);
+    text-decoration: none;
+    white-space: nowrap;
+}
+.ref-jump:hover { text-decoration: underline; }
+
+.insp-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+.insp-table, .ref-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+}
+.insp-table th, .ref-table th {
+    text-align: left;
+    padding: 0.4rem 0.6rem;
+    background: var(--color-bg);
+    border-bottom: 2px solid var(--color-border);
+    font-weight: 600;
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+}
+.insp-table td, .ref-table td {
+    padding: 0.4rem 0.6rem;
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: middle;
+}
+.insp-table td.mono, .ref-table td.mono { font-family: var(--font-mono); white-space: nowrap; }
+.insp-sub { font-size: 0.72rem; color: var(--color-text-muted); margin-top: 0.1rem; }
+.insp-table th small, .ref-table th small { font-weight: 400; color: var(--color-text-muted); font-size: 0.78em; }
+
+.insp-table tbody tr { cursor: pointer; }
+.insp-table tbody tr:hover { background: var(--color-bg); }
+.insp-table tbody tr.copied { background: #e7f3ff; }
+
+.insp-char, .ref-char {
+    font-size: 1.25rem;
+    text-align: center;
+    min-width: 2.2rem;
+}
+.insp-char .insp-ctrl {
+    font-size: 0.72rem;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+}
+.ref-eg {
+    font-family: var(--font-mono);
+    color: var(--color-text-muted);
+    font-size: 0.85em;
+    margin-left: 0.35rem;
+}
+
+@media (max-width: 620px) {
+    .insp-table, .ref-table { font-size: 0.8rem; }
+    .insp-table th, .ref-table th,
+    .insp-table td, .ref-table td { padding: 0.35rem 0.45rem; }
+    .ref-eg { display: block; margin-left: 0; margin-top: 0.15rem; }
+}
+
 @media (max-width: 620px) {
     .conv-layout { flex-direction: column; align-items: stretch; }
     .conv-arrow { padding-top: 0; transform: rotate(90deg); }

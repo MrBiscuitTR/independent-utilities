@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- CSP -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; child-src 'self' blob:; form-action 'self'; base-uri 'none'; object-src 'none'; frame-src 'none';">
+    <!-- /CSP -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO -->
+    <title>Unicode Character Table — Browse & Copy Every Character</title>
+    <meta name="description" content="Browse every Unicode character by block, see each code point (U+), and click any character to copy it. Covers the whole range from U+0000 to U+10FFFF. Runs entirely in your browser.">
+    <link rel="canonical" href="https://utilities.cagancalidag.com/tools/text/unicode-table/">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#4a90e2">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Independent Utilities">
+    <meta property="og:title" content="Unicode Character Table — Browse & Copy Every Character">
+    <meta property="og:description" content="Browse every Unicode character by block, see each code point (U+), and click any character to copy it. Covers U+0000 to U+10FFFF, entirely in your browser.">
+    <meta property="og:url" content="https://utilities.cagancalidag.com/tools/text/unicode-table/">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Unicode Character Table — Browse & Copy Every Character">
+    <meta name="twitter:description" content="Browse every Unicode character by block, see each code point (U+), and click any character to copy it.">
+    <script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Unicode Character Table",
+      "url": "https://utilities.cagancalidag.com/tools/text/unicode-table/",
+      "description": "Browse every Unicode character by block, see each code point (U+), and click any character to copy it. Covers the whole range from U+0000 to U+10FFFF. Runs entirely in your browser.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (runs in a web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+      },
+      "featureList": [
+            "Browse every Unicode code point from U+0000 to U+10FFFF",
+            "Jump straight to any of 150+ named Unicode blocks",
+            "Click any character to copy it, its code point, HTML entity, decimal or hex",
+            "Go to any character or code point directly",
+            "Each cell shows the character with its U+ code point underneath",
+            "Responsive grid, nothing leaves your browser"
+      ],
+      "creator": {
+            "@type": "Person",
+            "name": "Çağan Efe Çalıdağ",
+            "url": "https://cagancalidag.com"
+      },
+      "isPartOf": {
+            "@type": "WebSite",
+            "name": "Independent Utilities",
+            "url": "https://utilities.cagancalidag.com/"
+      }
+}
+    </script>
+    <!-- /SEO -->
+    <link rel="icon" href="/icons/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/css/tools.css">
+    <link rel="stylesheet" href="styles/unicode-table.css">
+</head>
+<body class="tool-body has-about">
+    <header class="tool-header">
+        <a href="/" class="back-btn" aria-label="Back to hub">&#8592; <span class="back-label">Hub</span></a>
+        <h1 class="tool-title">Unicode Character Table</h1>
+        <p class="tool-subtitle">Browse every Unicode character and click to copy. Each cell shows the character with its U+ code point.</p>
+    </header>
+
+    <main class="tool-main">
+
+        <section class="conv-section ut-controls-section">
+            <div class="ut-controls">
+                <label class="conv-opt ut-block-opt">Block
+                    <select id="blockSelect" class="conv-select ut-block-select"></select>
+                </label>
+                <label class="conv-opt ut-goto-opt">Go to
+                    <input type="text" id="gotoInput" class="tool-input ut-goto" placeholder="U+1F600, 128512, or a character" spellcheck="false" autocomplete="off">
+                </label>
+                <label class="conv-opt ut-copy-opt">Click copies
+                    <select id="copyMode" class="conv-select">
+                        <option value="char" selected>The character</option>
+                        <option value="cp">Code point (U+XXXX)</option>
+                        <option value="html">HTML entity (&amp;#n;)</option>
+                        <option value="dec">Decimal</option>
+                        <option value="hex">Hex (0xXXXX)</option>
+                    </select>
+                </label>
+            </div>
+            <div class="ut-nav">
+                <span class="ut-range" id="rangeLabel" aria-live="polite"></span>
+                <span class="ut-blockname" id="blockName"></span>
+            </div>
+            <div class="conv-status ut-status" id="status" aria-live="polite"></div>
+        </section>
+
+        <section class="conv-section ut-grid-section">
+            <div class="ut-grid" id="grid"></div>
+        </section>
+
+    </main>
+
+    <!-- ABOUT -->
+    <section class="tool-about">
+      <h2>Every Unicode character, one click to copy</h2>
+      <p>This table walks the entire Unicode code space, from <code>U+0000</code> all the way to
+        <code>U+10FFFF</code>. Pick a named block from the dropdown to jump to it, type a character or a
+        code point into <strong>Go to</strong>, or page through with <strong>Prev</strong> and
+        <strong>Next</strong>. Each cell shows the character with its <code>U+</code> code point underneath.
+        Click any cell to copy it — by default the character itself, but you can switch
+        <strong>Click copies</strong> to copy the code point, an HTML entity, the decimal value or the hex
+        value instead.</p>
+      <h3>What the cells show</h3>
+      <ul>
+        <li>The rendered character. If your system has no font for it, or the slot is unassigned, you will
+          see a blank box or a fallback glyph — the code point underneath is still correct.</li>
+        <li>The <code>U+</code> code point in hexadecimal, which is how characters are named in the Unicode
+          charts.</li>
+        <li>Surrogate code points (<code>U+D800</code>–<code>U+DFFF</code>) are not real characters on their
+          own, so they are shown as a dash.</li>
+      </ul>
+      <p>Need the full breakdown of a single character — its decimal value, binary, UTF-8 bytes and more?
+        Use the <a href="/tools/text/text-converters/">character inspector</a> on the text converters page.
+        Everything here runs in your browser; nothing is uploaded.</p>
+    </section>
+    <!-- /ABOUT -->
+
+    <footer class="tool-footer">
+        <p class="tool-footer-text">&copy; 2024 &ndash;<script>document.write(new Date().getFullYear());</script> Çağan Efe Çalıdağ (<a href="https://cagancalidag.com" target="_blank" rel="noopener">cagancalidag.com</a>). All rights reserved.</p>
+    </footer>
+
+    <script src="js/unicode-table.js"></script>
+</body>
+</html>

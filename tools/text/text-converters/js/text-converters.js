@@ -494,4 +494,108 @@ $("colorCopyHslBtn").addEventListener("click", e => copyText(e.currentTarget, fm
 
 applyColor(color, null);
 
+/* ======================================================================
+   Character inspector
+   Per code point: U+ code point, decimal (Windows Alt code), hex, binary,
+   UTF-8 bytes, UTF-16 units, HTML entity. Click a row to copy the char.
+   ====================================================================== */
+const inspInput = $("inspInput");
+const inspBody  = $("inspBody");
+const inspStatus = $("inspStatus");
+const INSP_MAX = 512;            // cap rows so huge pastes stay responsive
+
+const toHexUpper = (n, pad) => n.toString(16).toUpperCase().padStart(pad, "0");
+
+// Group a binary string into 4-bit nibbles for readability.
+function groupBits(bin) {
+    const pad = (Math.ceil(bin.length / 4)) * 4;
+    bin = bin.padStart(pad, "0");
+    return bin.replace(/(.{4})(?=.)/g, "$1 ");
+}
+
+// Printable label for a code point in the "Char" column.
+function charCell(cp, ch) {
+    if (cp === 32) return { html: "␣", note: "space" };           // ␣
+    if (cp === 127) return { html: "␡", note: "DEL" };            // ␡
+    if (cp < 32) return { html: String.fromCodePoint(0x2400 + cp), note: "" }; // control pictures
+    if (cp >= 0x80 && cp <= 0x9F) return { html: "▯", note: "C1" };       // ▯
+    return { html: ch, note: "" };
+}
+
+function renderInspector() {
+    const text = inspInput.value;
+    inspBody.textContent = "";
+    if (!text) { setStatus(inspStatus, "", ""); return; }
+
+    const cps = Array.from(text);        // iterates by code point
+    const shown = Math.min(cps.length, INSP_MAX);
+    const frag = document.createDocumentFragment();
+
+    for (let i = 0; i < shown; i++) {
+        const ch = cps[i];
+        const cp = ch.codePointAt(0);
+        const bytes = Array.from(utf8Enc.encode(ch));
+        const utf8hex = bytes.map(b => toHexUpper(b, 2)).join(" ");
+        const utf8bin = bytes.map(b => b.toString(2).padStart(8, "0")).join(" ");
+        const utf16 = [];
+        for (let j = 0; j < ch.length; j++) utf16.push(toHexUpper(ch.charCodeAt(j), 4));
+
+        const cell = charCell(cp, ch);
+        const tr = document.createElement("tr");
+        tr.dataset.char = ch;
+        tr.title = "Click to copy this character";
+        tr.innerHTML =
+            `<td class="insp-char">${cell.html}${cell.note ? `<div class="insp-ctrl">${cell.note}</div>` : ""}</td>` +
+            `<td class="mono">U+${toHexUpper(cp, 4)}</td>` +
+            `<td class="mono">${cp}</td>` +
+            `<td class="mono">0x${toHexUpper(cp, 2)}</td>` +
+            `<td class="mono">${groupBits(cp.toString(2))}</td>` +
+            `<td class="mono">${utf8hex}<div class="insp-sub">${utf8bin}</div></td>` +
+            `<td class="mono">${utf16.join(" ")}</td>` +
+            `<td class="mono">&amp;#${cp};</td>`;
+        frag.appendChild(tr);
+    }
+    inspBody.appendChild(frag);
+
+    if (cps.length > INSP_MAX) {
+        setStatus(inspStatus, `Showing first ${INSP_MAX} of ${cps.length.toLocaleString()} characters`, "");
+    } else {
+        setStatus(inspStatus, plural(cps.length, "character"), "ok");
+    }
+}
+
+// Click a row to copy its character.
+inspBody.addEventListener("click", e => {
+    const tr = e.target.closest("tr");
+    if (!tr || !tr.dataset.char) return;
+    navigator.clipboard.writeText(tr.dataset.char).then(() => {
+        inspBody.querySelectorAll("tr.copied").forEach(r => r.classList.remove("copied"));
+        tr.classList.add("copied");
+        setStatus(inspStatus, `Copied "${tr.dataset.char}"`, "ok");
+        clearTimeout(tr._t);
+        tr._t = setTimeout(() => tr.classList.remove("copied"), 1200);
+    });
+});
+
+// Copy the whole breakdown as TSV (header + rows).
+$("inspCopyBtn").addEventListener("click", e => {
+    const rows = [["Char", "Code point", "Decimal", "Hex", "Binary (code point)",
+                   "UTF-8 (hex)", "UTF-8 (binary)", "UTF-16", "HTML"].join("\t")];
+    Array.from(inspBody.rows).forEach(tr => {
+        const ch = tr.dataset.char;
+        const cp = ch.codePointAt(0);
+        const bytes = Array.from(utf8Enc.encode(ch));
+        const utf8hex = bytes.map(b => toHexUpper(b, 2)).join(" ");
+        const utf8bin = bytes.map(b => b.toString(2).padStart(8, "0")).join(" ");
+        const utf16 = [];
+        for (let j = 0; j < ch.length; j++) utf16.push(toHexUpper(ch.charCodeAt(j), 4));
+        rows.push([ch, "U+" + toHexUpper(cp, 4), cp, "0x" + toHexUpper(cp, 2),
+                   groupBits(cp.toString(2)), utf8hex, utf8bin, utf16.join(" "), "&#" + cp + ";"].join("\t"));
+    });
+    copyText(e.currentTarget, rows.join("\n"));
+});
+
+inspInput.addEventListener("input", live(renderInspector, () => inspInput.value.length));
+renderInspector();
+
 })();
