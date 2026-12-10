@@ -169,6 +169,41 @@ document.querySelectorAll('input[name="bodyType"]').forEach(r => r.addEventListe
 $("authType").addEventListener("change", () => { syncAuthUI(); build(); });
 $("rawType").addEventListener("change", syncBodyUI);
 
+// ── Bearer token quick-decode (read-only; nothing is sent) ───────────────────
+function jwtB64urlToStr(seg) {
+    const s = seg.replace(/-/g, "+").replace(/_/g, "/").replace(/\s+/g, "");
+    const bin = atob(s + "=".repeat((4 - s.length % 4) % 4));
+    return new TextDecoder("utf-8", { fatal: true }).decode(Uint8Array.from(bin, c => c.charCodeAt(0)));
+}
+function peekJWT() {
+    const raw = $("authToken").value.trim().replace(/^Bearer\s+/i, "");
+    const cols = $("jwtPeekCols"), empty = $("jwtPeekEmpty"), exp = $("jwtPeekExp");
+    const parts = raw.split(".");
+    if (parts.length < 2 || !/^[A-Za-z0-9_-]+$/.test(parts[0])) {
+        cols.hidden = true; exp.hidden = true; empty.hidden = false;
+        empty.textContent = raw ? "This doesn't look like a JWT (it should have dot-separated base64url parts). Bearer tokens aren't always JWTs — that's fine." : "Paste a JWT above to read its header and payload here. This only decodes it — a JWT is not encrypted, so anyone can read these.";
+        return;
+    }
+    try {
+        const header = JSON.parse(jwtB64urlToStr(parts[0]));
+        const payload = JSON.parse(jwtB64urlToStr(parts[1]));
+        $("jwtPeekHeader").textContent = JSON.stringify(header, null, 2);
+        $("jwtPeekPayload").textContent = JSON.stringify(payload, null, 2);
+        empty.hidden = true; cols.hidden = false;
+        if (typeof payload.exp === "number") {
+            const d = new Date(payload.exp * 1000);
+            const expired = d.getTime() < Date.now();
+            exp.hidden = false;
+            exp.className = "cb-jwt-exp " + (expired ? "err" : "ok");
+            exp.textContent = (expired ? "⚠ Expired " : "✓ Expires ") + d.toISOString() + ".";
+        } else exp.hidden = true;
+    } catch (e) {
+        cols.hidden = true; exp.hidden = true; empty.hidden = false;
+        empty.textContent = "Couldn't decode this as a JWT: " + e.message;
+    }
+}
+$("authToken").addEventListener("input", peekJWT);
+
 $("methodSelect").addEventListener("change", () => {
     $("methodCustom").hidden = $("methodSelect").value !== "CUSTOM";
     build();
@@ -879,6 +914,7 @@ if (!importFromHash()) {
 if (!$("multipartList").children.length) { addPart("file", "file", "", ""); addPart("description", "text", "", ""); }
 syncBodyUI();
 syncAuthUI();
+peekJWT();
 renderSelected();
 search();
 build();

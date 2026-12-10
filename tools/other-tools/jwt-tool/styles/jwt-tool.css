@@ -1,0 +1,302 @@
+/* jwt-tool.css — tool-specific styles (shares the card/button look of the other tools) */
+
+.jwt-main {
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+[hidden] { display: none !important; }
+
+code {
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+    background: #eef2f8;
+    padding: 0.05em 0.3em;
+    border-radius: 3px;
+}
+
+/* -- Mode tabs ------------------------------------------------------------- */
+.jwt-modes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.jwt-mode {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg);
+    font-family: var(--font-main);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.jwt-mode:hover { border-color: var(--color-primary); }
+.jwt-mode.active { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+
+.jwt-pane { display: none; flex-direction: column; gap: 1rem; }
+.jwt-pane.active { display: flex; }
+
+/* -- Cards ----------------------------------------------------------------- */
+.section-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.55rem 1rem;
+    background: #f0f4fa;
+    border-bottom: 1px solid var(--color-border);
+    flex-wrap: wrap;
+}
+
+.section-title {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--color-text);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    flex: 1;
+}
+
+.jwt-pad { padding: 0.85rem 1rem; }
+
+.jwt-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    align-items: start;
+}
+
+/* -- Text areas / inputs --------------------------------------------------- */
+.jwt-ta {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    line-height: 1.5;
+    background: var(--color-bg);
+    color: var(--color-text);
+    resize: vertical;
+    transition: border-color 0.2s;
+}
+.jwt-ta:focus { outline: none; border-color: var(--color-primary); }
+
+.jwt-token-ta { min-height: 110px; word-break: break-all; }
+.jwt-key-ta { min-height: 72px; word-break: break-all; }
+.jwt-json-ta { min-height: 190px; }
+
+.jwt-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin: 0.5rem 0 0.3rem;
+}
+
+.jwt-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+.jwt-check input { accent-color: var(--color-primary); }
+
+.jwt-field-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.5rem;
+}
+.jwt-field-row label { font-size: 0.85rem; font-weight: 600; }
+.jwt-inline { width: auto; }
+
+.jwt-help-sm {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    line-height: 1.45;
+    margin: 0.35rem 0 0;
+}
+
+/* -- Colored token (jwt.io style) ----------------------------------------- */
+.jwt-colored {
+    margin: 0.6rem 0 0;
+    padding: 0.75rem 0.85rem;
+    background: #1e1e2e;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    word-break: break-all;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.jwt-colored:empty { display: none; }
+.jwt-out { margin-top: 0; }
+
+.jwt-c-header  { color: #f38ba8; }   /* red  */
+.jwt-c-payload { color: #a6e3a1; }   /* green */
+.jwt-c-sig     { color: #89b4fa; }   /* blue */
+.jwt-c-dot     { color: #cdd6f4; }
+
+/* The decode input shows plain text; the colored echo sits just under it. */
+.jwt-token-ta + .jwt-colored { margin-top: 0.5rem; }
+
+/* -- JSON output blocks ---------------------------------------------------- */
+.code-block {
+    margin: 0;
+    padding: 0.85rem 1rem;
+    background: #1e1e2e;
+    color: #cdd6f4;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    line-height: 1.55;
+    overflow: auto;
+    white-space: pre;
+    max-height: 340px;
+}
+.jwt-json { min-height: 2.5rem; }
+.jwt-json.jwt-c-header { color: #f5a9bd; }
+.jwt-json.jwt-c-payload { color: #b6eca1; }
+.jwt-wrap { white-space: pre-wrap; word-break: break-all; }
+
+/* -- Claims table ---------------------------------------------------------- */
+.jwt-claims { display: flex; flex-direction: column; gap: 0.5rem; }
+.jwt-claim {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 0.75rem;
+    align-items: baseline;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px dashed #e6e6e6;
+}
+.jwt-claim:last-child { border-bottom: none; padding-bottom: 0; }
+.jwt-claim-k { background: none; padding: 0; font-weight: 700; color: var(--color-primary-dk); }
+.jwt-claim-v { font-size: 0.88rem; line-height: 1.5; }
+.jwt-claim-d { display: block; font-size: 0.8rem; color: var(--color-text-muted); margin-top: 0.1rem; }
+.jwt-rel { color: var(--color-text-muted); }
+
+.jwt-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.05rem 0.45rem;
+    border-radius: 999px;
+    margin-left: 0.3rem;
+}
+.jwt-tag.ok { background: #d4edda; color: #155724; }
+.jwt-tag.err { background: #f8d7da; color: #721c24; }
+
+/* -- Verify ---------------------------------------------------------------- */
+.jwt-badge {
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+}
+.jwt-badge.ok { background: #d4edda; color: #155724; }
+.jwt-badge.err { background: #f8d7da; color: #721c24; }
+
+.jwt-verify-result {
+    margin: 0.6rem 0 0;
+    padding: 0.55rem 0.75rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.86rem;
+    line-height: 1.45;
+}
+.jwt-verify-result.ok { background: #eef7f0; border: 1px solid #c8e3cf; color: #1e5c2c; }
+.jwt-verify-result.err { background: #fdecec; border: 1px solid #f1c4c4; color: #a12b2b; }
+
+/* -- Claim chips (sign) ---------------------------------------------------- */
+.jwt-claim-adds { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.jwt-chip {
+    padding: 0.2rem 0.55rem;
+    border: 1px solid #c9dbf2;
+    border-radius: 999px;
+    background: #f2f7fd;
+    color: var(--color-primary-dk);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    cursor: pointer;
+}
+.jwt-chip:hover { background: #e2eefb; border-color: var(--color-primary); }
+
+/* -- Inline errors / notes ------------------------------------------------- */
+.jwt-inline-err {
+    margin: 0.5rem 0 0;
+    padding: 0.45rem 0.7rem;
+    background: #fff0f0;
+    border: 1px solid #f5c2c2;
+    border-radius: var(--radius-sm);
+    color: #c00;
+    font-size: 0.84rem;
+    line-height: 1.45;
+}
+
+.jwt-note {
+    padding: 0.7rem 0.9rem;
+    background: #fff8e1;
+    border: 1px solid #f1dc9c;
+    border-radius: var(--radius-md);
+    color: #7a5a00;
+    font-size: 0.86rem;
+    line-height: 1.5;
+}
+.jwt-note.err { background: #fdecec; border-color: #f1c4c4; color: #a12b2b; }
+
+/* -- Buttons --------------------------------------------------------------- */
+.jwt-link-btn {
+    background: none;
+    border: none;
+    color: var(--color-primary-dk);
+    font-family: var(--font-main);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+}
+.jwt-link-btn:hover { text-decoration: underline; }
+
+.copy-btn, .copy-btn-muted {
+    padding: 0.3rem 0.8rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-main);
+    font-size: 0.82rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.2s;
+}
+.copy-btn { background: var(--color-primary); color: #fff; }
+.copy-btn:hover { background: var(--color-primary-dk); }
+.copy-btn.copied { background: #28a745; }
+.copy-btn-muted { background: #eceff4; color: var(--color-text-muted); }
+.copy-btn-muted:hover { background: #dee3ec; }
+
+.tool-button { margin-top: 0.5rem; }
+
+/* -- Responsive ------------------------------------------------------------ */
+@media (max-width: 760px) {
+    .jwt-two-col { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+    .jwt-modes .jwt-mode { flex: 1 1 45%; text-align: center; }
+    .jwt-field-row { align-items: stretch; }
+    .jwt-inline { width: 100%; }
+}

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- CSP -->
+    <!-- No connect-src beyond self: everything (decode, sign, verify, key generation) runs in your browser. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; child-src 'self' blob:; form-action 'self'; base-uri 'none'; object-src 'none'; frame-src 'none';">
+    <!-- /CSP -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO -->
+    <title>JWT Tool — Decode, Verify, Sign & Attack JSON Web Tokens</title>
+    <meta name="description" content="Decode, verify and sign JSON Web Tokens in your browser. HS256/384/512, RS, PS, ES and the alg:none trick, plus RSA/EC key generation and CTF helpers (alg:none forgery, RS256→HS256 key confusion). Nothing leaves your machine.">
+    <link rel="canonical" href="https://utilities.cagancalidag.com/tools/other-tools/jwt-tool/">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#4a90e2">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Independent Utilities">
+    <meta property="og:title" content="JWT Tool — Decode, Verify, Sign & Attack JSON Web Tokens">
+    <meta property="og:description" content="Decode, verify and sign JSON Web Tokens in your browser. HMAC, RSA, RSA-PSS, ECDSA and alg:none, with key generation and CTF helpers. Nothing leaves your machine.">
+    <meta property="og:url" content="https://utilities.cagancalidag.com/tools/other-tools/jwt-tool/">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="JWT Tool — Decode, Verify, Sign & Attack JSON Web Tokens">
+    <meta name="twitter:description" content="Decode, verify and sign JSON Web Tokens in your browser. HMAC, RSA, RSA-PSS, ECDSA and alg:none, with key generation and CTF helpers.">
+    <script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "JWT Tool",
+      "url": "https://utilities.cagancalidag.com/tools/other-tools/jwt-tool/",
+      "description": "Decode, verify and sign JSON Web Tokens in your browser. HS256/384/512, RS, PS, ES and the alg:none trick, plus RSA/EC key generation and CTF helpers. Nothing leaves your machine.",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Any (runs in a web browser)",
+      "browserRequirements": "Requires JavaScript and the Web Crypto API",
+      "isAccessibleForFree": true,
+      "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+      },
+      "featureList": [
+            "Decode a JWT into header, payload and signature with claim explanations",
+            "Verify signatures with HMAC, RSA, RSA-PSS and ECDSA keys",
+            "Sign new tokens with HS256/384/512, RS, PS, ES or alg:none",
+            "Generate RSA and EC key pairs (PEM and JWK)",
+            "CTF helpers: alg:none forgery and RS256 to HS256 key confusion",
+            "Runs entirely in your browser — tokens and keys never leave your machine"
+      ],
+      "creator": {
+            "@type": "Person",
+            "name": "Çağan Efe Çalıdağ",
+            "url": "https://cagancalidag.com"
+      },
+      "isPartOf": {
+            "@type": "WebSite",
+            "name": "Independent Utilities",
+            "url": "https://utilities.cagancalidag.com/"
+      }
+}
+    </script>
+    <!-- /SEO -->
+    <link rel="icon" href="/icons/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/css/tools.css">
+    <link rel="stylesheet" href="styles/jwt-tool.css">
+</head>
+<body class="tool-body has-about">
+    <header class="tool-header">
+        <a href="/" class="back-btn" aria-label="Back to hub">&#8592; <span class="back-label">Hub</span></a>
+        <h1 class="tool-title">JWT Tool</h1>
+        <p class="tool-subtitle">Decode, verify, sign and tamper with JSON Web Tokens — all in your browser.</p>
+    </header>
+
+    <main class="tool-main jwt-main">
+
+        <!-- -- Mode tabs ------------------------------------------------------ -->
+        <div class="jwt-modes" role="tablist" aria-label="Mode">
+            <button class="jwt-mode active" data-mode="decode" role="tab">Decode &amp; Verify</button>
+            <button class="jwt-mode" data-mode="sign" role="tab">Sign / Create</button>
+            <button class="jwt-mode" data-mode="keys" role="tab">Keys</button>
+            <button class="jwt-mode" data-mode="attacks" role="tab">Attacks &amp; CTF</button>
+        </div>
+
+        <!-- ================= DECODE & VERIFY ================= -->
+        <section class="jwt-pane active" id="pane-decode">
+            <div class="section-card">
+                <div class="section-header">
+                    <span class="section-title">Encoded token</span>
+                    <button class="jwt-link-btn" id="decSample">Load a sample</button>
+                    <button class="copy-btn-muted" id="decClear">Clear</button>
+                </div>
+                <div class="jwt-pad">
+                    <textarea id="decInput" class="jwt-ta jwt-token-ta" spellcheck="false" autocapitalize="off" autocomplete="off"
+                        placeholder="Paste a JWT here (eyJhbGci… . eyJzdWI… . signature)"></textarea>
+                    <pre id="decColored" class="jwt-colored" aria-hidden="true"></pre>
+                    <p id="decError" class="jwt-inline-err" hidden></p>
+                </div>
+            </div>
+
+            <div class="jwt-two-col">
+                <div class="section-card">
+                    <div class="section-header">
+                        <span class="section-title">Header</span>
+                        <button class="copy-btn sm-copy" data-copy="decHeader">Copy</button>
+                    </div>
+                    <pre id="decHeader" class="jwt-json code-block jwt-c-header"></pre>
+                </div>
+                <div class="section-card">
+                    <div class="section-header">
+                        <span class="section-title">Payload</span>
+                        <button class="copy-btn sm-copy" data-copy="decPayload">Copy</button>
+                    </div>
+                    <pre id="decPayload" class="jwt-json code-block jwt-c-payload"></pre>
+                </div>
+            </div>
+
+            <div class="section-card" id="decClaimsCard" hidden>
+                <div class="section-header"><span class="section-title">Registered claims</span></div>
+                <div class="jwt-pad"><div id="decClaims" class="jwt-claims"></div></div>
+            </div>
+
+            <!-- Verify -->
+            <div class="section-card">
+                <div class="section-header">
+                    <span class="section-title">Verify signature</span>
+                    <span id="verifyBadge" class="jwt-badge" hidden></span>
+                </div>
+                <div class="jwt-pad">
+                    <div class="jwt-field-row">
+                        <label for="verAlg">Algorithm</label>
+                        <select id="verAlg" class="tool-select jwt-inline"></select>
+                        <span class="jwt-help-sm" id="verAlgNote"></span>
+                    </div>
+                    <div id="verSecretWrap">
+                        <label class="jwt-label" for="verKey" id="verKeyLabel">Secret</label>
+                        <textarea id="verKey" class="jwt-ta jwt-key-ta" spellcheck="false" autocomplete="off"
+                            placeholder="your-256-bit-secret"></textarea>
+                        <label class="jwt-check" id="verSecretB64Wrap"><input type="checkbox" id="verSecretB64"> Secret is base64url-encoded</label>
+                    </div>
+                    <button class="tool-button" id="verBtn">Verify</button>
+                    <p id="verResult" class="jwt-verify-result" hidden></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SIGN / CREATE ================= -->
+        <section class="jwt-pane" id="pane-sign">
+            <div class="jwt-two-col">
+                <div class="section-card">
+                    <div class="section-header">
+                        <span class="section-title">Header</span>
+                        <button class="copy-btn-muted" id="signHdrReset">Reset</button>
+                    </div>
+                    <div class="jwt-pad">
+                        <textarea id="signHeader" class="jwt-ta jwt-json-ta" spellcheck="false"></textarea>
+                        <p class="jwt-help-sm">The <code>alg</code> is set from the dropdown below; <code>typ</code> defaults to <code>JWT</code>.</p>
+                    </div>
+                </div>
+                <div class="section-card">
+                    <div class="section-header">
+                        <span class="section-title">Payload</span>
+                        <div class="jwt-claim-adds">
+                            <button class="jwt-chip" data-claim="iat">+ iat</button>
+                            <button class="jwt-chip" data-claim="exp">+ exp</button>
+                            <button class="jwt-chip" data-claim="nbf">+ nbf</button>
+                            <button class="jwt-chip" data-claim="sub">+ sub</button>
+                            <button class="jwt-chip" data-claim="iss">+ iss</button>
+                            <button class="jwt-chip" data-claim="aud">+ aud</button>
+                            <button class="jwt-chip" data-claim="jti">+ jti</button>
+                        </div>
+                    </div>
+                    <div class="jwt-pad">
+                        <textarea id="signPayload" class="jwt-ta jwt-json-ta" spellcheck="false"></textarea>
+                        <p id="signJsonErr" class="jwt-inline-err" hidden></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <div class="section-header"><span class="section-title">Signing key</span></div>
+                <div class="jwt-pad">
+                    <div class="jwt-field-row">
+                        <label for="signAlg">Algorithm</label>
+                        <select id="signAlg" class="tool-select jwt-inline"></select>
+                        <span class="jwt-help-sm" id="signAlgNote"></span>
+                    </div>
+                    <div id="signKeyWrap">
+                        <label class="jwt-label" for="signKey" id="signKeyLabel">Secret</label>
+                        <textarea id="signKey" class="jwt-ta jwt-key-ta" spellcheck="false" autocomplete="off"
+                            placeholder="your-256-bit-secret"></textarea>
+                        <label class="jwt-check" id="signSecretB64Wrap"><input type="checkbox" id="signSecretB64"> Secret is base64url-encoded</label>
+                        <p class="jwt-help-sm" id="signKeyHelp"></p>
+                    </div>
+                    <button class="tool-button" id="signBtn">Sign token</button>
+                    <p id="signError" class="jwt-inline-err" hidden></p>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <div class="section-header">
+                    <span class="section-title">Signed token</span>
+                    <button class="copy-btn sm-copy" data-copy="signOut">Copy</button>
+                    <button class="jwt-link-btn" id="signToDecode">Open in decoder &rarr;</button>
+                </div>
+                <div class="jwt-pad">
+                    <pre id="signOut" class="jwt-colored jwt-out"></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= KEYS ================= -->
+        <section class="jwt-pane" id="pane-keys">
+            <div class="section-card">
+                <div class="section-header"><span class="section-title">Generate a key pair / secret</span></div>
+                <div class="jwt-pad">
+                    <div class="jwt-field-row">
+                        <label for="genType">Type</label>
+                        <select id="genType" class="tool-select jwt-inline">
+                            <optgroup label="HMAC (shared secret)">
+                                <option value="hmac-256">HMAC — 256-bit secret (HS256)</option>
+                                <option value="hmac-384">HMAC — 384-bit secret (HS384)</option>
+                                <option value="hmac-512">HMAC — 512-bit secret (HS512)</option>
+                            </optgroup>
+                            <optgroup label="RSA (RS* / PS*)">
+                                <option value="rsa-2048">RSA 2048</option>
+                                <option value="rsa-3072">RSA 3072</option>
+                                <option value="rsa-4096">RSA 4096</option>
+                            </optgroup>
+                            <optgroup label="Elliptic curve (ES*)">
+                                <option value="ec-P-256">EC P-256 (ES256)</option>
+                                <option value="ec-P-384">EC P-384 (ES384)</option>
+                                <option value="ec-P-521">EC P-521 (ES512)</option>
+                            </optgroup>
+                        </select>
+                        <button class="tool-button" id="genBtn">Generate</button>
+                    </div>
+                    <p id="genError" class="jwt-inline-err" hidden></p>
+                </div>
+            </div>
+
+            <div id="genOutWrap" hidden>
+                <div class="section-card" id="genSecretCard" hidden>
+                    <div class="section-header">
+                        <span class="section-title">Secret</span>
+                        <button class="copy-btn sm-copy" data-copy="genSecret">Copy</button>
+                    </div>
+                    <div class="jwt-pad">
+                        <pre id="genSecret" class="code-block jwt-wrap"></pre>
+                        <p class="jwt-help-sm">Base64url-encoded random bytes. Use it with the “Secret is base64url-encoded” box ticked.</p>
+                    </div>
+                </div>
+                <div class="jwt-two-col" id="genPairCards" hidden>
+                    <div class="section-card">
+                        <div class="section-header">
+                            <span class="section-title">Private key (PKCS#8 PEM)</span>
+                            <button class="copy-btn sm-copy" data-copy="genPriv">Copy</button>
+                        </div>
+                        <pre id="genPriv" class="code-block jwt-wrap"></pre>
+                    </div>
+                    <div class="section-card">
+                        <div class="section-header">
+                            <span class="section-title">Public key (SPKI PEM)</span>
+                            <button class="copy-btn sm-copy" data-copy="genPub">Copy</button>
+                        </div>
+                        <pre id="genPub" class="code-block jwt-wrap"></pre>
+                    </div>
+                </div>
+                <div class="jwt-two-col" id="genJwkCards" hidden>
+                    <div class="section-card">
+                        <div class="section-header">
+                            <span class="section-title">Private JWK</span>
+                            <button class="copy-btn sm-copy" data-copy="genPrivJwk">Copy</button>
+                        </div>
+                        <pre id="genPrivJwk" class="code-block jwt-wrap"></pre>
+                    </div>
+                    <div class="section-card">
+                        <div class="section-header">
+                            <span class="section-title">Public JWK</span>
+                            <button class="copy-btn sm-copy" data-copy="genPubJwk">Copy</button>
+                        </div>
+                        <pre id="genPubJwk" class="code-block jwt-wrap"></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ATTACKS / CTF ================= -->
+        <section class="jwt-pane" id="pane-attacks">
+            <div class="jwt-note">
+                These helpers are for <strong>security testing and CTFs on systems you are allowed to test</strong>.
+                They exploit common verification mistakes — don't use them against systems you don't own or have
+                permission to assess.
+            </div>
+
+            <div class="section-card">
+                <div class="section-header"><span class="section-title">Starting token</span></div>
+                <div class="jwt-pad">
+                    <textarea id="atkInput" class="jwt-ta jwt-token-ta" spellcheck="false" autocomplete="off"
+                        placeholder="Paste the token you want to tamper with"></textarea>
+                    <p id="atkError" class="jwt-inline-err" hidden></p>
+                    <label class="jwt-label" for="atkPayload">Payload to embed (edit freely)</label>
+                    <textarea id="atkPayload" class="jwt-ta jwt-json-ta" spellcheck="false"></textarea>
+                    <p id="atkPayErr" class="jwt-inline-err" hidden></p>
+                </div>
+            </div>
+
+            <!-- alg:none -->
+            <div class="section-card">
+                <div class="section-header"><span class="section-title">1 · <code>alg: none</code> forgery</span></div>
+                <div class="jwt-pad">
+                    <p class="jwt-help-sm">Builds a token with <code>"alg":"none"</code> and an empty signature. Works against servers that trust the header's algorithm and skip verification when it's <code>none</code>.</p>
+                    <div class="jwt-field-row">
+                        <label for="noneVariant">Variant</label>
+                        <select id="noneVariant" class="tool-select jwt-inline">
+                            <option value="none">none</option>
+                            <option value="None">None</option>
+                            <option value="NONE">NONE</option>
+                            <option value="nOnE">nOnE (mixed case)</option>
+                        </select>
+                        <button class="tool-button" id="noneBtn">Build alg:none token</button>
+                    </div>
+                    <pre id="noneOut" class="jwt-colored jwt-out" hidden></pre>
+                    <button class="copy-btn sm-copy" data-copy="noneOut" id="noneCopy" hidden>Copy</button>
+                </div>
+            </div>
+
+            <!-- RS -> HS confusion -->
+            <div class="section-card">
+                <div class="section-header"><span class="section-title">2 · RS256 &rarr; HS256 key confusion</span></div>
+                <div class="jwt-pad">
+                    <p class="jwt-help-sm">If a server verifies with a fixed RSA/EC <em>public</em> key but lets the header choose the algorithm, you can sign an <strong>HS256</strong> token using that public key's bytes as the HMAC secret. The server then “verifies” your forgery with its own public key. Paste the public key it uses (PEM).</p>
+                    <label class="jwt-label" for="confKey">Server's public key (PEM)</label>
+                    <textarea id="confKey" class="jwt-ta jwt-key-ta" spellcheck="false" autocomplete="off"
+                        placeholder="-----BEGIN PUBLIC KEY-----&#10;…&#10;-----END PUBLIC KEY-----"></textarea>
+                    <div class="jwt-field-row">
+                        <label for="confHash">HMAC size</label>
+                        <select id="confHash" class="tool-select jwt-inline">
+                            <option value="HS256">HS256</option>
+                            <option value="HS384">HS384</option>
+                            <option value="HS512">HS512</option>
+                        </select>
+                        <label class="jwt-check"><input type="checkbox" id="confTrailingNL" checked> Include trailing newline in the key bytes</label>
+                    </div>
+                    <p class="jwt-help-sm">Servers differ on whether the PEM's trailing newline is part of the key material. If one variant fails, try the other.</p>
+                    <button class="tool-button" id="confBtn">Forge HS token with public key</button>
+                    <p id="confError" class="jwt-inline-err" hidden></p>
+                    <pre id="confOut" class="jwt-colored jwt-out" hidden></pre>
+                    <button class="copy-btn sm-copy" data-copy="confOut" id="confCopy" hidden>Copy</button>
+                </div>
+            </div>
+
+            <!-- Re-sign with known/weak secret -->
+            <div class="section-card">
+                <div class="section-header"><span class="section-title">3 · Re-sign (weak / known secret)</span></div>
+                <div class="jwt-pad">
+                    <p class="jwt-help-sm">Already cracked or guessed the HMAC secret (e.g. with a wordlist)? Re-sign the edited payload with it to get a valid token.</p>
+                    <div class="jwt-field-row">
+                        <label for="resignAlg">Algorithm</label>
+                        <select id="resignAlg" class="tool-select jwt-inline">
+                            <option value="HS256">HS256</option>
+                            <option value="HS384">HS384</option>
+                            <option value="HS512">HS512</option>
+                        </select>
+                    </div>
+                    <label class="jwt-label" for="resignKey">Secret</label>
+                    <textarea id="resignKey" class="jwt-ta jwt-key-ta" spellcheck="false" autocomplete="off" placeholder="secret"></textarea>
+                    <label class="jwt-check"><input type="checkbox" id="resignB64"> Secret is base64url-encoded</label>
+                    <button class="tool-button" id="resignBtn">Re-sign</button>
+                    <p id="resignError" class="jwt-inline-err" hidden></p>
+                    <pre id="resignOut" class="jwt-colored jwt-out" hidden></pre>
+                    <button class="copy-btn sm-copy" data-copy="resignOut" id="resignCopy" hidden>Copy</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ABOUT -->
+    <section class="tool-about">
+      <h2>Everything you do with a JWT, in one page</h2>
+      <p>A <strong>JSON Web Token</strong> is three base64url parts joined by dots: a header, a payload of
+        claims, and a signature. This tool <strong>decodes</strong> one into readable JSON, <strong>verifies</strong>
+        its signature against a key, <strong>signs</strong> new tokens, <strong>generates</strong> the keys to do
+        so, and includes the <strong>attacks</strong> you reach for in a CTF or an authorised pentest.</p>
+      <h3>Algorithms</h3>
+      <ul>
+        <li><strong>HMAC</strong> — HS256, HS384, HS512 (one shared secret signs and verifies).</li>
+        <li><strong>RSA</strong> — RS256/384/512 (PKCS#1 v1.5) and PS256/384/512 (RSA-PSS).</li>
+        <li><strong>ECDSA</strong> — ES256 (P-256), ES384 (P-384), ES512 (P-521).</li>
+        <li><strong>none</strong> — included on purpose. A real server should reject it, but many don't, which is
+          exactly what the attacks section is for.</li>
+      </ul>
+      <p>All signing and verification uses the browser's built-in <strong>Web Crypto</strong> (SubtleCrypto), so
+        tokens, secrets and private keys <strong>never leave your machine</strong> — nothing is uploaded, and there
+        are no third-party requests. Keys are accepted as PEM (PKCS#8 private, SPKI public) or JWK; HMAC secrets as
+        text or base64url.</p>
+      <h3>For API work</h3>
+      <p>Building a request that needs a Bearer token? The
+        <a href="/tools/internet/curl-builder/">cURL Command Builder</a> and
+        <a href="/tools/internet/api-builder/">API Request Builder</a> let you attach one directly.</p>
+    </section>
+    <!-- /ABOUT -->
+
+    <footer class="tool-footer">
+        <p class="tool-footer-text">&copy; 2024 –<script>document.write(new Date().getFullYear());</script> Çağan Efe Çalıdağ (<a href="https://cagancalidag.com" target="_blank" rel="noopener">cagancalidag.com</a>). All rights reserved.</p>
+    </footer>
+
+    <script src="./js/jwt-tool.js"></script>
+</body>
+</html>

@@ -234,6 +234,20 @@
                         <label for="awsSecret" data-auth="aws" hidden>Secret access key</label>
                         <input type="password" id="awsSecret" class="tool-input" data-auth="aws" placeholder="your secret key" autocomplete="new-password" hidden>
                     </div>
+
+                    <!-- Quick peek at a bearer token (decode only; nothing is sent). -->
+                    <div class="cb-jwt" data-auth="bearer" id="jwtPeekWrap" hidden>
+                        <div class="cb-jwt-head">
+                            <span>Token contents</span>
+                            <a href="/tools/other-tools/jwt-tool/" target="_blank" rel="noopener">Full JWT Tool (verify / sign / attacks) &rarr;</a>
+                        </div>
+                        <p class="cb-jwt-empty" id="jwtPeekEmpty">Paste a JWT above to read its header and payload here. This only decodes it — a JWT is not encrypted, so anyone can read these.</p>
+                        <div class="cb-jwt-cols" id="jwtPeekCols" hidden>
+                            <div><div class="cb-jwt-label">Header</div><pre class="cb-jwt-json" id="jwtPeekHeader"></pre></div>
+                            <div><div class="cb-jwt-label">Payload</div><pre class="cb-jwt-json" id="jwtPeekPayload"></pre></div>
+                        </div>
+                        <p class="cb-jwt-exp" id="jwtPeekExp" hidden></p>
+                    </div>
                 </div>
             </div>
 
