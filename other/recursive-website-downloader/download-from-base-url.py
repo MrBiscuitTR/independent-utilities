@@ -917,13 +917,13 @@ class MetaLog:
             tot_s = sum(sum(v) for v in stats.values())
             lines.append(f"\n  {title}")
             lines.append(f"  {'Category':<18} {'Files':>8} {'Size':>14}")
-            lines.append("  " + "─" * 42)
+            lines.append("  " + "--" * 42)
             for cat in sorted(stats):
                 sz = stats[cat]
                 lines.append(
                     f"  {cat:<18} {len(sz):>8} {_fmt_bytes(sum(sz)):>14}"
                 )
-            lines.append("  " + "─" * 42)
+            lines.append("  " + "--" * 42)
             lines.append(f"  {'TOTAL':<18} {tot_f:>8} {_fmt_bytes(tot_s):>14}")
 
         lines.append("\n" + "-" * 72)
@@ -1056,7 +1056,7 @@ class Display:
             self._erase_bar()
 
         c1, c2, c3 = 18, 8, 14
-        div = "  " + C.DIM + "─" * (c1 + c2 + c3 + 2) + C.RST
+        div = "  " + C.DIM + "--" * (c1 + c2 + c3 + 2) + C.RST
 
         def _table(title: str, stats: dict, colour: str) -> None:
             if not stats:

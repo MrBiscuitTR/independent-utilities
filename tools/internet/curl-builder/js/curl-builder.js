@@ -169,7 +169,7 @@ document.querySelectorAll('input[name="bodyType"]').forEach(r => r.addEventListe
 $("authType").addEventListener("change", () => { syncAuthUI(); build(); });
 $("rawType").addEventListener("change", syncBodyUI);
 
-// ── Bearer token quick-decode (read-only; nothing is sent) ───────────────────
+// ---- Bearer token quick-decode (read-only; nothing is sent) --------------------------------------
 function jwtB64urlToStr(seg) {
     const s = seg.replace(/-/g, "+").replace(/_/g, "/").replace(/\s+/g, "");
     const bin = atob(s + "=".repeat((4 - s.length % 4) % 4));
